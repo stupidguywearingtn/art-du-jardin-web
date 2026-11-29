@@ -25,6 +25,7 @@ et à compléter en fin de run.
 > photos… » et 10 393 car. (= prod) ; seule erreur d'hydratation = attribut devtools
 > `data-tsd-source` du `__root` (dev uniquement, préexistant). Pas de `lastmod` / `llms.txt`
 > (texte inchangé). Build OK, `check:fige` OK. Archive : état + positions du 29/10.
+> ✅ Vérifié en prod (`7c6aef4`, `success`) : `<img>` servies 10 / 17 / 49 / 26 (= après JS), `"image":[` présent, 0 « Chargement des photos », aucune erreur d'hydratation (Playwright), 16/16 en 200. Coût : TTFB des dossiers ~0,8-1,3 s contre ~0,3-0,45 s ailleurs (2 requêtes base en série) — piste : une seule requête jointe un jour technique. IndexNow 16 URLs → 200.
 
 > ✅ **28/11/2026 — Déploiement OK** (`7de33af` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = banc 27/11 ; `"latitude":46.723401` servi). Chantier
@@ -1368,7 +1369,8 @@ de suite.**
 > `<img>` 10/17/49/26 environ, `"image":[` dans le `WebPage`, TTFB raisonnable ; si 0 `<img>`
 > alors que la page marche : la base n'est pas joignable au rendu serveur Vercel — variables
 > `VITE_SUPABASE_*` absentes du bundle serveur ? À noter, pas grave : rendu = avant).
-> 1. Lundi 30/11 : veille (étape 6) + vérif prod ci-dessus.
+> ✅ Vérifié en prod le 29/11 (img 10/17/49/26, IndexNow). TTFB +0,5-0,8 s : à réduire (1 requête jointe).
+> 1. Lundi 30/11 : veille (étape 6).
 > 2. Contenu suivant : `/realisations/preparation-terrassement` (lastmod 02/11), puis `parking-voirie-pro` (04/11).
 > 3. Alt des photos de galerie vides en base (alt = titre du dossier pour toutes) : à remplir
 >    via l'admin par le client/Yanis — pas d'invention possible sans voir chaque photo.

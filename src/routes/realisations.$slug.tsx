@@ -7,7 +7,12 @@ import { WhatsAppFAB } from "@/components/WhatsAppFAB";
 import { EditModeProvider, useEditMode } from "@/hooks/useEditMode";
 import { EditModeToolbar } from "@/components/EditModeToolbar";
 import { useAuth } from "@/hooks/useAuth";
-import { useGalleryByCategorySlug, fallbackCategoryBySlug } from "@/hooks/useGallery";
+import {
+  useGalleryByCategorySlug,
+  fallbackCategoryBySlug,
+  fetchServedPhotosBySlug,
+  type ServedPhoto,
+} from "@/hooks/useGallery";
 import { REAL_CAT_SLUGS, RELATED_SERVICES, titleCaseSlug } from "@/lib/realisations";
 import { useSiteContentFields } from "@/hooks/useSiteContentFields";
 import { supabase } from "@/integrations/supabase/client";
@@ -605,9 +610,14 @@ export const Route = createFileRoute("/realisations/$slug")({
      `REAL_CAT_SLUGS` (vérifié au rendu de l'accueil et du hub) ; aucune
      interface ne permet d'en créer une autre. Même mécanisme que
      `/services/$slug`. */
-  loader: ({ params }) => {
+  loader: async ({ params }): Promise<{ photos: ServedPhoto[] }> => {
     if (!isKnownSlug(params.slug)) throw notFound();
-    return null;
+    /* Photos lues au rendu serveur uniquement (29/11/2026) : c'est le HTML
+       servi qui manquait d'images. En navigation côté client, le hook
+       `useGalleryByCategorySlug` les charge comme avant — inutile de retarder
+       le changement de page d'un aller-retour à la base. */
+    if (typeof window !== "undefined") return { photos: [] };
+    return { photos: await fetchServedPhotosBySlug(params.slug) };
   },
   notFoundComponent: () => (
     <div className="min-h-screen flex items-center justify-center bg-background text-foreground px-6">
@@ -624,7 +634,7 @@ export const Route = createFileRoute("/realisations/$slug")({
     </div>
   ),
   component: RealisationsRoute,
-  head: ({ params }) => {
+  head: ({ params, loaderData }) => {
     if (!isKnownSlug(params.slug)) {
       return { meta: [{ title: "Page introuvable — HCE" }, { name: "robots", content: "noindex" }] };
     }
@@ -719,6 +729,18 @@ export const Route = createFileRoute("/realisations/$slug")({
                   ...(REAL_SAVOIR[params.slug]
                     ? { dateModified: REAL_SAVOIR[params.slug].updated.iso }
                     : {}),
+                  /* `image` (29/11/2026) : les photos réellement rendues dans
+                     la grille du HTML servi (même liste, même ordre), 12 au
+                     plus. Absent si la base n'a pas répondu. */
+                  ...(loaderData?.photos?.length
+                    ? {
+                        image: loaderData.photos
+                          .slice(0, 12)
+                          .map((p) =>
+                            p.url.startsWith("/") ? `https://www.hcetp.com${p.url}` : p.url,
+                          ),
+                      }
+                    : {}),
                 }),
               },
             ]
@@ -763,6 +785,7 @@ function RealisationsRoute() {
 function RealisationsPage() {
   const { slug } = Route.useParams();
   const { category, photos, loading, reload } = useGalleryByCategorySlug(slug);
+  const servedPhotos = Route.useLoaderData()?.photos ?? [];
   const { isAdmin } = useAuth();
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -909,7 +932,28 @@ function RealisationsPage() {
             </div>
           </section>
           <section className="relative w-full px-4 md:px-12 py-12 md:py-20 bg-background">
-            <div className="text-center label text-gold">Chargement des photos…</div>
+            {servedPhotos.length > 0 ? (
+              /* Même grille et mêmes vignettes que l'état chargé, sans les
+                 commandes (visionneuse, admin) qui arrivent avec le JS. */
+              <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                {servedPhotos.map((p) => (
+                  <div
+                    key={p.id}
+                    className="relative aspect-[4/5] overflow-hidden"
+                    style={{ background: "var(--surface)" }}
+                  >
+                    <img
+                      src={optimizeImageUrl(p.url, 700)}
+                      alt={p.alt_text ?? fb.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center label text-gold">Chargement des photos…</div>
+            )}
           </section>
           <CategorySavoir slug={slug} />
           <SeeAlso slug={slug} />

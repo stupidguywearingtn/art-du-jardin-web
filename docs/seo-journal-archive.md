@@ -5467,3 +5467,32 @@ impressions ; indexation de `/contact`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact`.
 
+### État des lieux — 29/10/2026
+
+> ✅ **29/10/2026 — Déploiement OK** (`445c79c` : statut GitHub `success`). Prod =
+> dernier commit (16/16 en 200 ; +63 car. du 28/10 visibles sur les 4 `/realisations/*`,
+> ex. `cour-allee-privee` 7 733). Chantier (**contenu**, après un jour technique) :
+> **`/realisations/cour-allee-privee`** (inchangée depuis le 23/09) +1 Q/R **« Les racines
+> d'un arbre peuvent-elles soulever une allée en enrobé, et que faire avant de goudronner ? »**
+> (« racine » absente du site hors une mention sur `/zone-intervention`). Sources : Smiley
+> 2008, *Arboriculture & Urban Forestry* 34(3) p. 179-183 (poussée liée à la surface de
+> contact racine/revêtement ; barrière verticale rigide 45 cm efficace, film PE 0,15 mm
+> franchi 3/5 ; essai US, trottoirs béton — présenté comme indication) ; INC fiche J 322
+> (code civil art. 671 : 2 m / 50 cm ; art. 673 : couper soi-même les racines du voisin à
+> la limite, droit imprescriptible). Rien d'affirmé sur la pratique d'HCE au-delà de
+> « signaler les arbres à la visite, devis détaillé ». Banc local : **10 081 car.**, FAQ
+> 6/6, lead « cinq » → « six », lastmod + `llms.txt` 29/10. Build OK, `check:fige` OK,
+> `verif-lastmod` : seul écart connu `/`. Archive : entrées du 29/09.
+> ✅ Vérifié en prod (`338be6b`, `success`) : `cour-allee-privee` 10 081 car., FAQ 6/6,
+> lastmod sitemap 2026-10-29, `llms.txt` à jour, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 29/10/2026
+
+| Contrôle | 29/10/2026 | vs 28/10 |
+|---|---|---|
+| Déploiement `main` (`445c79c`) | **`success`** | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, +63 car. sur les 4 `/realisations/*` (attendu) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact`.

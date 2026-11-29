@@ -87,6 +87,56 @@ export function fallbackCategoryBySlug(slug: string): GalleryCategory | null {
   return FALLBACK_CATS.find((c) => c.slug === slug) ?? null;
 }
 
+/** Photo minimale servie dans le HTML initial de `/realisations/{slug}`. */
+export type ServedPhoto = Pick<GalleryPhoto, "id" | "url" | "alt_text">;
+
+/**
+ * Photos publiques d'un dossier, lues AU RENDU SERVEUR (loader de
+ * `/realisations/$slug`, 29/11/2026). Jusque-là les photos n'arrivaient que
+ * dans un `useEffect` : le HTML servi ne contenait **aucune `<img>`** sur les
+ * quatre dossiers (0 contre 10 à 49 après exécution du JS, mesuré le
+ * 29/11/2026), donc rien pour les robots qui n'exécutent pas de JavaScript
+ * (la plupart des crawlers d'IA) ni pour la première vague d'indexation.
+ *
+ * Lecture seule, même client public et mêmes tables que
+ * `useGalleryByCategorySlug`. Ne lève jamais : à la moindre erreur, ou au-delà
+ * de `timeoutMs`, renvoie `[]` et la page retombe exactement sur son rendu
+ * précédent (« Chargement des photos… »).
+ */
+export async function fetchServedPhotosBySlug(
+  slug: string,
+  timeoutMs = 2500,
+): Promise<ServedPhoto[]> {
+  const work = (async () => {
+    const catRes = await supabase
+      .from("gallery_categories")
+      .select("id")
+      .eq("slug", slug)
+      .eq("active", true)
+      .maybeSingle();
+    if (!catRes.data) return [];
+    const phRes = await supabase
+      .from("gallery_photos")
+      .select("id,url,alt_text")
+      .eq("category_id", catRes.data.id)
+      .order("display_order");
+    return (phRes.data ?? []).filter((p) => typeof p.url === "string" && p.url.length > 0);
+  })();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      work,
+      new Promise<ServedPhoto[]>((resolve) => {
+        timer = setTimeout(() => resolve([]), timeoutMs);
+      }),
+    ]);
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* Galerie vidée : plus aucune photo par défaut. Les emplacements se
    remplissent via l'admin (5 slots minimum par catégorie, extensibles). */
 const FALLBACK_PHOTOS: Record<string, Omit<GalleryPhoto, "category_id">[]> = {};

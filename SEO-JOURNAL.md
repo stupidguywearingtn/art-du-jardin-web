@@ -8,6 +8,24 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **29/11/2026 — Déploiement OK** (`0d4f22a` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = banc 28/11 ; `maconnerie-generale` 13 012). Chantier
+> (**technique**, après un jour contenu) : **Hypothèse 16/11 tranchée** — rendu Playwright de la
+> prod : `chantier-en-cours` affiche **10 photos** (parking 17, cour 49, prépa 26) ; le « 0 » du
+> 16/11 n'est plus vrai (photos ajoutées depuis, ou chargement tardif). **Vrai défaut trouvé à la
+> place : le HTML servi ne contient AUCUNE `<img>` sur les 4 `/realisations/*`** (curl
+> Googlebot : 0) — les photos n'arrivent que dans un `useEffect`, donc invisibles pour les
+> crawlers d'IA sans JS. **Corrigé** : `loader` de `/realisations/$slug` lit les photos au rendu
+> serveur (`fetchServedPhotosBySlug`, `useGallery.tsx` : lecture seule, même client public et
+> mêmes tables que le hook, délai max 2,5 s, `[]` à la moindre erreur → rendu identique à
+> avant) ; l'état servi rend la même grille 4:5 (sans visionneuse/admin, qui arrivent avec le
+> JS) ; `WebPage.image` = 12 premières photos. En navigation client, rien ne change (le loader
+> renvoie `[]`, le hook charge comme avant). Banc local (photos simulées, la base n'est pas
+> joignable hors Vercel) : 3 `<img>` servies + `image` JSON-LD ; sans base : « Chargement des
+> photos… » et 10 393 car. (= prod) ; seule erreur d'hydratation = attribut devtools
+> `data-tsd-source` du `__root` (dev uniquement, préexistant). Pas de `lastmod` / `llms.txt`
+> (texte inchangé). Build OK, `check:fige` OK. Archive : état + positions du 29/10.
+
 > ✅ **28/11/2026 — Déploiement OK** (`7de33af` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = banc 27/11 ; `"latitude":46.723401` servi). Chantier
 > (**contenu**, après un jour technique) : **`/services/maconnerie-generale`** (lastmod 07/11,
@@ -443,23 +461,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`f487f71`, `success`) : arnaque 9 entrantes, zone 15, valeurs de car.
 > identiques au banc local, IndexNow 16 URLs → 200.
 
-> ✅ **29/10/2026 — Déploiement OK** (`445c79c` : statut GitHub `success`). Prod =
-> dernier commit (16/16 en 200 ; +63 car. du 28/10 visibles sur les 4 `/realisations/*`,
-> ex. `cour-allee-privee` 7 733). Chantier (**contenu**, après un jour technique) :
-> **`/realisations/cour-allee-privee`** (inchangée depuis le 23/09) +1 Q/R **« Les racines
-> d'un arbre peuvent-elles soulever une allée en enrobé, et que faire avant de goudronner ? »**
-> (« racine » absente du site hors une mention sur `/zone-intervention`). Sources : Smiley
-> 2008, *Arboriculture & Urban Forestry* 34(3) p. 179-183 (poussée liée à la surface de
-> contact racine/revêtement ; barrière verticale rigide 45 cm efficace, film PE 0,15 mm
-> franchi 3/5 ; essai US, trottoirs béton — présenté comme indication) ; INC fiche J 322
-> (code civil art. 671 : 2 m / 50 cm ; art. 673 : couper soi-même les racines du voisin à
-> la limite, droit imprescriptible). Rien d'affirmé sur la pratique d'HCE au-delà de
-> « signaler les arbres à la visite, devis détaillé ». Banc local : **10 081 car.**, FAQ
-> 6/6, lead « cinq » → « six », lastmod + `llms.txt` 29/10. Build OK, `check:fige` OK,
-> `verif-lastmod` : seul écart connu `/`. Archive : entrées du 29/09.
-> ✅ Vérifié en prod (`338be6b`, `success`) : `cour-allee-privee` 10 081 car., FAQ 6/6,
-> lastmod sitemap 2026-10-29, `llms.txt` à jour, IndexNow 16 URLs → 200.
-
 > 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
 > **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
 > bascule du 30/09/2026 (commit `f07b19f`). `hcebtp.com`, `www.hcebtp.com` et
@@ -631,6 +632,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 29/11/2026
+
+| Contrôle | 29/11/2026 | vs 28/11 |
+|---|---|---|
+| Déploiement `main` (`0d4f22a`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 28/11 | = |
+| `<img>` dans le HTML servi, `/realisations/*` | 0 / 0 / 0 / 0 (10-49 après JS) → loader SSR | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
+goudronnage / terrassement Jura) + « Performances IA ».
 
 ### Positions mesurées — 28/11/2026
 
@@ -955,18 +968,12 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 29/10/2026
-
-| Contrôle | 29/10/2026 | vs 28/10 |
-|---|---|---|
-| Déploiement `main` (`445c79c`) | **`success`** | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, +63 car. sur les 4 `/realisations/*` (attendu) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact`.
-
 ## Chantiers faits
+
+### 29/11/2026 — `/realisations/$slug` : photos dans le HTML servi (loader SSR)
+`fetchServedPhotosBySlug` (`useGallery.tsx`) appelé par le `loader` côté serveur seulement ;
+grille statique dans l'état `loading` ; `WebPage.image` (≤ 12). Échec base / > 2,5 s → `[]`.
+À vérifier en prod : `<img>` > 0 au curl Googlebot sur les 4 dossiers, `"image":[` présent.
 
 ### 28/11/2026 — `/services/maconnerie-generale` : Q/R sens de pose des pavés + contrôles de réception
 +2 Q/R (guide CERIB / FIB 2017), précision « pas de mortier dans les joints sur lit de sable ». 10 324 → 13 012 car., FAQ 10/10.
@@ -1355,6 +1362,19 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 29/11/2026 — prime sur tout ce qui suit.**
+> ✅ Photos des `/realisations/*` servies en SSR (à vérifier en prod : curl Googlebot →
+> `<img>` 10/17/49/26 environ, `"image":[` dans le `WebPage`, TTFB raisonnable ; si 0 `<img>`
+> alors que la page marche : la base n'est pas joignable au rendu serveur Vercel — variables
+> `VITE_SUPABASE_*` absentes du bundle serveur ? À noter, pas grave : rendu = avant).
+> 1. Lundi 30/11 : veille (étape 6) + vérif prod ci-dessus.
+> 2. Contenu suivant : `/realisations/preparation-terrassement` (lastmod 02/11), puis `parking-voirie-pro` (04/11).
+> 3. Alt des photos de galerie vides en base (alt = titre du dossier pour toutes) : à remplir
+>    via l'admin par le client/Yanis — pas d'invention possible sans voir chaque photo.
+> 4. « N chantiers livrés » sur les dossiers compte des **photos**, pas des chantiers
+>    (49 sur cour-allee-privee) : voir Hypothèses.
+> 5. Yanis/client : Search Console ; fiche Google Business Profile ; compteurs de la carte.
 
 > 🆕 **MISE À JOUR DU 28/11/2026 — prime sur tout ce qui suit.**
 > ✅ 2 Q/R sur `maconnerie-generale` (à vérifier en prod : ~13 012 car., FAQ 10/10, lastmod
@@ -2586,7 +2606,15 @@ que ~0,4 s. Bundle JS principal 1 Mo (non compressé). Piste : H1 visible sans d
 (animation réservée aux lignes GSAP). **Non touché** (rendu du hero = choix de design) →
 Yanis : valider, et regarder le LCP réel dans « Signaux Web essentiels ».
 
+### 29/11/2026 — « X chantiers livrés » = nombre de photos ?
+`realisations.$slug.tsx` affiche « {photos.length} chantiers livrés » sous le titre de chaque
+dossier (prod 29/11 : 10, 17, 49, 26). C'est le nombre de **photos**, pas de chantiers : plusieurs
+photos d'un même chantier gonflent le chiffre. Contenu existant, non touché (volontairement
+**pas** repris dans le HTML servi). Yanis : remplacer par « N photos » ou retirer.
+
 ### 16/11/2026 — `/realisations/chantier-en-cours` sert-il des photos ?
+✅ **Tranché le 29/11/2026** : oui, 10 photos après JS (Playwright prod). Mais 0 `<img>` dans le
+HTML servi sur les 4 dossiers → corrigé (loader SSR).
 Rendu Playwright de la prod (networkidle + 3 s) : **0 `<img>`** hors logo, contre 11 sur
 `parking-voirie-pro` avec le même script. Dossier vide en base, ou chargement plus tardif ?
 Non tranché, rien modifié ; Yanis peut regarder la page ou l'admin.

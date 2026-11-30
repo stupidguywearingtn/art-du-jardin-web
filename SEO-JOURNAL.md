@@ -22,6 +22,7 @@ et à compléter en fin de run.
 > (déjà sur `/services/preparation-terrain`). Lead « six » → « sept », +4 sources,
 > `PAGE_UPDATED` + `llms.txt` 30/11. Banc local : 11 124 → **13 779 car.**, FAQ 7/7, sitemap
 > lastmod 2026-11-30. Build OK, `check:fige` OK. Archive : état + positions du 30/10.
+> ✅ Vérifié en prod (`9406ef8`, `success`) : 13 756 car. (banc 13 779 : écart = bloc photos servi par la base en prod), FAQ 7/7, `llms.txt` 30/11, IndexNow 16 URLs → 200.
 
 > ✅ **29/11/2026 — Déploiement OK** (`0d4f22a` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = banc 28/11 ; `maconnerie-generale` 13 012). Chantier

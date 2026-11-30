@@ -5496,3 +5496,35 @@ impressions ; indexation de `/contact`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact`.
+
+
+## Archivé le 30/11/2026 (entrées du 30/10/2026)
+
+> ✅ **30/10/2026 — Déploiement OK** (`4e062af` : statut GitHub `success`). Prod =
+> dernier commit (16/16 en 200, valeurs du 29/10 : `cour-allee-privee` 10 081). Chantier
+> (**technique — maillage**, après un jour contenu) : graphe des liens servis (HTML sans JS,
+> 16 URLs) → `/arnaque-goudronnage` n'avait que **3 pages entrantes** ;
+> les 4 `/realisations/*` ne liaient pas
+> `/zone-intervention`. Ajouts : ligne « À lire aussi » (zone + arnaque) dans `SeeAlso` des
+> 4 `/realisations/*` (rendu dans les deux états) ; phrase de renvoi vers l'arnaque sous le
+> tableau de `/zone-intervention` ; lien arnaque étendu à `/services/preparation-terrain`
+> (motif : cour « goudronnée » sans fondation = signe cité sur la page arnaque).
+> ⚠️ `check:fige` a bloqué une 1re formulation commençant par « Avant de signer » (motif de
+> la section supprimée le 22/10) → reformulée. Banc local : arnaque **3 → 9** entrantes,
+> zone **11 → 15** ; `zone-intervention` 8 605 → 8 762, `preparation-terrain` 9 121 → 9 263,
+> `/realisations/*` +140 car. ; rendu sans JS à 390 px OK (pas de défilement horizontal ;
+> le rendu client local plante faute de variables Supabase, normal hors Vercel). `lastmod`
+> non modifié (maillage). Build OK, `check:fige` OK. Archive : entrées du 30/09.
+> ✅ Vérifié en prod (`f487f71`, `success`) : arnaque 9 entrantes, zone 15, valeurs de car.
+> identiques au banc local, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 30/10/2026
+
+| Contrôle | 30/10/2026 | vs 29/10 |
+|---|---|---|
+| Déploiement `main` (`4e062af`) | **`success`** | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, valeurs identiques au 29/10 | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

@@ -8,6 +8,21 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **30/11/2026 (lundi) — Déploiement OK** (`0b988bd` : statut GitHub `success`). Prod =
+> dernier commit (16/16 en 200, valeurs = banc 29/11). Veille (voir Techniques : **core update
+> de novembre terminée le 24/11**). Chantier (**contenu**, après un jour technique) :
+> **`/realisations/preparation-terrassement`** (lastmod 02/11, la plus ancienne) +1 Q/R
+> **« On tombe sur un trou ou une cavité en terrassant : que faut-il faire ? »** — art. L563-6
+> C. env. (informer le maire, qui transmet au préfet et au département ; cité via les plaquettes
+> DDTM Manche / FAQ Grand Arras, Légifrance refusé au fetch), SDES « Chiffres clés des risques
+> naturels » 2023 (173 800 cavités, Jura cité parmi les zones calcaires), **donnée propre :
+> API Géorisques relevée le 30/11 — 5 cavités naturelles à Cize (39153), 4 à Champagnole
+> (39097, dont 2 carrières), 134 dans 10 km du 40 av. Etienne Lamy**, INERIS NaTech n° 9 (juin
+> 2026 : fontis < 1 m à > 10 m). Rien affirmé sur une pratique d'HCE. **Écarté** : Q/R DT-DICT
+> (déjà sur `/services/preparation-terrain`). Lead « six » → « sept », +4 sources,
+> `PAGE_UPDATED` + `llms.txt` 30/11. Banc local : 11 124 → **13 779 car.**, FAQ 7/7, sitemap
+> lastmod 2026-11-30. Build OK, `check:fige` OK. Archive : état + positions du 30/10.
+
 > ✅ **29/11/2026 — Déploiement OK** (`0d4f22a` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = banc 28/11 ; `maconnerie-generale` 13 012). Chantier
 > (**technique**, après un jour contenu) : **Hypothèse 16/11 tranchée** — rendu Playwright de la
@@ -444,23 +459,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`a4550c0`) : `chantier-en-cours` 9 956 car., FAQ 6/6, `llms.txt` à
 > jour, IndexNow 16 URLs → 200.
 
-> ✅ **30/10/2026 — Déploiement OK** (`4e062af` : statut GitHub `success`). Prod =
-> dernier commit (16/16 en 200, valeurs du 29/10 : `cour-allee-privee` 10 081). Chantier
-> (**technique — maillage**, après un jour contenu) : graphe des liens servis (HTML sans JS,
-> 16 URLs) → `/arnaque-goudronnage` n'avait que **3 pages entrantes** ;
-> les 4 `/realisations/*` ne liaient pas
-> `/zone-intervention`. Ajouts : ligne « À lire aussi » (zone + arnaque) dans `SeeAlso` des
-> 4 `/realisations/*` (rendu dans les deux états) ; phrase de renvoi vers l'arnaque sous le
-> tableau de `/zone-intervention` ; lien arnaque étendu à `/services/preparation-terrain`
-> (motif : cour « goudronnée » sans fondation = signe cité sur la page arnaque).
-> ⚠️ `check:fige` a bloqué une 1re formulation commençant par « Avant de signer » (motif de
-> la section supprimée le 22/10) → reformulée. Banc local : arnaque **3 → 9** entrantes,
-> zone **11 → 15** ; `zone-intervention` 8 605 → 8 762, `preparation-terrain` 9 121 → 9 263,
-> `/realisations/*` +140 car. ; rendu sans JS à 390 px OK (pas de défilement horizontal ;
-> le rendu client local plante faute de variables Supabase, normal hors Vercel). `lastmod`
-> non modifié (maillage). Build OK, `check:fige` OK. Archive : entrées du 30/09.
-> ✅ Vérifié en prod (`f487f71`, `success`) : arnaque 9 entrantes, zone 15, valeurs de car.
-> identiques au banc local, IndexNow 16 URLs → 200.
 
 > 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
 > **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
@@ -633,6 +631,19 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 30/11/2026
+
+| Contrôle | 30/11/2026 | vs 29/11 |
+|---|---|---|
+| Déploiement `main` (`0b988bd`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 29/11 | = |
+| `/realisations/preparation-terrassement` | 11 124 → 13 779 au banc | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Core update finie le 24/11 → à partir du 01/12, Yanis peut
+relever** « Performances » (comparer 7 j après le 24/11 vs 7 j avant le 10/11 : enrobé /
+goudronnage / terrassement Jura) + « Performances IA ».
 
 ### Positions mesurées — 29/11/2026
 
@@ -958,18 +969,11 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 30/10/2026
-
-| Contrôle | 30/10/2026 | vs 29/10 |
-|---|---|---|
-| Déploiement `main` (`4e062af`) | **`success`** | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, valeurs identiques au 29/10 | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 30/11/2026 — `/realisations/preparation-terrassement` : Q/R cavité découverte en terrassant (L563-6, Géorisques)
+Q/R n° 7, FAQ 7/7, +4 sources. Chiffres Géorisques relevés via l'API `georisques.gouv.fr/api/v1/cavites`
+(`code_insee=39153` / `39097` ; `latlon=5.918576,46.723401&rayon=10000`). 11 124 → 13 779 car. (banc).
 
 ### 29/11/2026 — `/realisations/$slug` : photos dans le HTML servi (loader SSR)
 `fetchServedPhotosBySlug` (`useGallery.tsx`) appelé par le `loader` côté serveur seulement ;
@@ -1363,6 +1367,15 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 30/11/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R cavités sur `preparation-terrassement` (à vérifier en prod : ~13 779 car., FAQ 7/7,
+> lastmod 2026-11-30, `llms.txt` 30/11 ; puis IndexNow).
+> 1. Technique demain : TTFB des `/realisations/*` (+0,5-0,8 s depuis le loader SSR) — une
+>    seule requête jointe, sans toucher à Supabase ni aux dépendances.
+> 2. Contenu suivant : `/realisations/parking-voirie-pro` (lastmod 04/11).
+> 3. Dès le 01/12 : relevé Search Console par Yanis (core update finie le 24/11).
+> 4. Alt des photos de galerie / « N chantiers livrés » = photos (voir 29/11) ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 29/11/2026 — prime sur tout ce qui suit.**
 > ✅ Photos des `/realisations/*` servies en SSR (à vérifier en prod : curl Googlebot →
@@ -3411,6 +3424,24 @@ récupérer sans rien réécrire. **Sans cette requête, le travail restait perd
 ---
 
 ## Techniques apprises
+
+### 30/11/2026 (lundi) — 📚 Core update de novembre 2026 terminée le 24/11 ; ⚙️ API Géorisques = donnée locale propre
+- **Core update de novembre 2026 : déploiement terminé le 24/11/2026** (~14 h 03 UTC, 13 j
+  20 h ; « The rollout was complete as of November 24, 2026 », Search Status Dashboard cité
+  par Keywords Everywhere, MAJ 24/11 :
+  https://keywordseverywhere.com/news/google-algorithm-updates/november-2026-core-update/ ;
+  idem Momentic : https://momenticmarketing.com/google-updates/november-2026-core-update).
+  Google demande d'attendre la fin « plus at least a week » de données (cité par Keywords
+  Everywhere, non relu chez Google). **Applicable** : relevé Search Console possible dès le
+  01/12, en comparant des fenêtres de 7 j ; pas d'autre nouveauté AI Overviews / local trouvée
+  sur 18-30/11 (récap SER du 18/11 en erreur au fetch).
+- ⚙️ **L'API Géorisques répond en curl depuis le runner** (`/api/v1/cavites?code_insee=…`,
+  `?latlon=lon,lat&rayon=10000`) : comptages locaux vérifiables = « données propres » citables
+  par les IA. Même API pour d'autres risques (argiles, radon, inondation) à exploiter un jour,
+  toujours avec la date de relevé.
+- Méthode : `WebFetch` refuse une URL qui n'est pas sortie d'une recherche (Légifrance,
+  Géorisques) → toujours `WebSearch` d'abord, puis fetch des URL renvoyées.
+- Skills claude-seo / geo-seo-claude : pas re-vérifié (canal inutile, cf. 19/10).
 
 ### 23/11/2026 (lundi) — 📚 Core update de novembre : fin non annoncée au 23/11 ; 📚 Test d'un pack local IA sans boutons d'action
 - **Core update de novembre 2026** : démarrée le 10/11 à 10 h 06 (heure du Pacifique), toutes

@@ -5528,3 +5528,36 @@ impressions ; indexation de `/contact`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+
+<!-- archivé le 01/12/2026 -->
+> ✅ **31/10/2026 — Déploiement OK** (`573396f` : Vercel `READY`, production). Prod =
+> dernier commit (16/16 en 200, valeurs identiques au 30/10). Chantier (**contenu**, après
+> un jour technique) : **`/realisations/chantier-en-cours`** (la plus maigre des
+> réalisations, 7 648 car.) +1 Q/R **« Pourquoi voit-on une ligne entre deux bandes
+> d'enrobé, et est-ce un défaut ? »** (« joint » absent du site). Sources : P. Langlois,
+> Laboratoire des chaussées, « Confection des joints longitudinaux et transversaux »
+> (archive Bitume Québec : compacité du joint 4 à 10 % plus faible, chevauchement 25-50 mm,
+> liant d'accrochage sur le joint, compactage côté chaud à 150 mm puis recouvrement 150 mm,
+> objectif 1-2 %) ; bulletin MTQ vol. 7 n° 8, août 2002 (joint transversal dès un arrêt
+> d'une quinzaine de minutes). Sources « route au finisseur » dites comme telles ; rien
+> affirmé sur HCE au-delà de « posé à la main, 150 °C ». Banc local (`vite dev`) :
+> **9 956 car.**, FAQ 6/6, lead « cinq » → « six », lastmod + `llms.txt` 31/10.
+> Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu `/`. Archive : entrées du 01/10.
+> ⚠️ WebFetch d'une URL non issue d'une recherche (PDF MTQ 2009 déjà cité) = refusée en run
+> automatique ; passer par WebSearch puis WebFetch des URL renvoyées.
+> ✅ Vérifié en prod (`a4550c0`) : `chantier-en-cours` 9 956 car., FAQ 6/6, `llms.txt` à
+> jour, IndexNow 16 URLs → 200.
+
+
+
+### Positions mesurées — 31/10/2026
+
+| Contrôle | 31/10/2026 | vs 30/10 |
+|---|---|---|
+| Déploiement `main` (`573396f`) | **`READY`** (Vercel, production) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, valeurs identiques au 30/10 | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

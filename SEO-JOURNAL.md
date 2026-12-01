@@ -8,6 +8,20 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **01/12/2026 — Déploiement OK** (`bd0b6ab` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = banc 30/11 ; `preparation-terrassement` 13 756 ; `<img>`
+> servies 49/17/26/10). Chantier (**technique**, après un jour contenu) : **TTFB des
+> `/realisations/*`** — mesuré 0,55-1,48 s (3 essais × 4 dossiers) contre 0,19-0,46 s sur
+> `/services/enrobe-a-chaud`. `fetchServedPhotosBySlug` (`useGallery.tsx`) passe de **2 requêtes
+> en série à 1 requête jointe** (`gallery_photos` + `gallery_categories!inner(slug,active)`,
+> filtre sur le slug, clé étrangère `gallery_photos_category_id_fkey` présente dans `types.ts` et
+> les migrations). Si la jointure renvoie une erreur → **repli sur l'ancien chemin en 2 requêtes**
+> (jamais pire qu'avant). Aucun changement Supabase, dépendances ni texte (pas de lastmod /
+> `llms.txt`). Requête non testable au banc (base injoignable hors Vercel) → à vérifier en prod.
+> **Constat** : fonction servie depuis **`iad1` (Washington)** (`x-vercel-id`), pages en
+> `max-age=0, must-revalidate`, `x-vercel-cache: MISS` → voir Hypothèses (région, cache CDN).
+> Build OK, `check:fige` OK. Archive : état + positions du 31/10.
+
 > ✅ **30/11/2026 (lundi) — Déploiement OK** (`0b988bd` : statut GitHub `success`). Prod =
 > dernier commit (16/16 en 200, valeurs = banc 29/11). Veille (voir Techniques : **core update
 > de novembre terminée le 24/11**). Chantier (**contenu**, après un jour technique) :
@@ -442,25 +456,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`e5e2f98`, `success`) : `preparation-terrassement` 10 703 car., FAQ 6/6,
 > `llms.txt` 02/11, IndexNow 16 URLs → 200.
 
-> ✅ **31/10/2026 — Déploiement OK** (`573396f` : Vercel `READY`, production). Prod =
-> dernier commit (16/16 en 200, valeurs identiques au 30/10). Chantier (**contenu**, après
-> un jour technique) : **`/realisations/chantier-en-cours`** (la plus maigre des
-> réalisations, 7 648 car.) +1 Q/R **« Pourquoi voit-on une ligne entre deux bandes
-> d'enrobé, et est-ce un défaut ? »** (« joint » absent du site). Sources : P. Langlois,
-> Laboratoire des chaussées, « Confection des joints longitudinaux et transversaux »
-> (archive Bitume Québec : compacité du joint 4 à 10 % plus faible, chevauchement 25-50 mm,
-> liant d'accrochage sur le joint, compactage côté chaud à 150 mm puis recouvrement 150 mm,
-> objectif 1-2 %) ; bulletin MTQ vol. 7 n° 8, août 2002 (joint transversal dès un arrêt
-> d'une quinzaine de minutes). Sources « route au finisseur » dites comme telles ; rien
-> affirmé sur HCE au-delà de « posé à la main, 150 °C ». Banc local (`vite dev`) :
-> **9 956 car.**, FAQ 6/6, lead « cinq » → « six », lastmod + `llms.txt` 31/10.
-> Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu `/`. Archive : entrées du 01/10.
-> ⚠️ WebFetch d'une URL non issue d'une recherche (PDF MTQ 2009 déjà cité) = refusée en run
-> automatique ; passer par WebSearch puis WebFetch des URL renvoyées.
-> ✅ Vérifié en prod (`a4550c0`) : `chantier-en-cours` 9 956 car., FAQ 6/6, `llms.txt` à
-> jour, IndexNow 16 URLs → 200.
-
-
 > 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
 > **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
 > bascule du 30/09/2026 (commit `f07b19f`). `hcebtp.com`, `www.hcebtp.com` et
@@ -632,6 +627,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 01/12/2026
+
+| Contrôle | 01/12/2026 | vs 30/11 |
+|---|---|---|
+| Déploiement `main` (`bd0b6ab`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 30/11 | = |
+| TTFB `/realisations/*` (curl, 3 essais) | 0,55-1,48 s (`/services/enrobe-a-chaud` 0,19-0,46 s) | 🆕 base de comparaison |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis, dès aujourd'hui** : « Performances » 7 j après le 24/11 vs
+7 j avant le 10/11 (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
 
 ### Positions mesurées — 30/11/2026
 
@@ -959,18 +966,11 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 31/10/2026
-
-| Contrôle | 31/10/2026 | vs 30/10 |
-|---|---|---|
-| Déploiement `main` (`573396f`) | **`READY`** (Vercel, production) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, valeurs identiques au 30/10 | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 01/12/2026 — `fetchServedPhotosBySlug` : 2 requêtes en série → 1 requête jointe
+`gallery_photos` + `gallery_categories!inner(slug,active)` ; repli sur 2 requêtes si erreur.
+À vérifier en prod : `<img>` toujours 49/17/26/10, TTFB des dossiers en baisse (base 0,55-1,48 s).
 
 ### 30/11/2026 — `/realisations/preparation-terrassement` : Q/R cavité découverte en terrassant (L563-6, Géorisques)
 Q/R n° 7, FAQ 7/7, +4 sources. Chiffres Géorisques relevés via l'API `georisques.gouv.fr/api/v1/cavites`
@@ -1368,6 +1368,12 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 01/12/2026 — prime sur tout ce qui suit.**
+> ✅ Requête jointe des photos SSR (à vérifier en prod : `<img>` 49/17/26/10, TTFB).
+> 1. Contenu demain : `/realisations/parking-voirie-pro` (lastmod 04/11).
+> 2. Hypothèse 01/12 (région `iad1` / cache CDN) : décision Yanis, ne pas toucher seul.
+> 3. Yanis : relevé Search Console (core update finie le 24/11) ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 30/11/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R cavités sur `preparation-terrassement` (à vérifier en prod : ~13 779 car., FAQ 7/7,
@@ -2606,6 +2612,15 @@ de suite.**
 ---
 
 ## Hypothèses à vérifier
+
+### 01/12/2026 — Fonctions servies depuis `iad1` (Washington), aucune mise en cache CDN
+`x-vercel-id: …::iad1::…` sur toutes les pages, `cache-control: public, max-age=0,
+must-revalidate`, `x-vercel-cache: MISS` : chaque visite française traverse l'Atlantique pour le
+rendu. Deux leviers, **non touchés** (configuration de déploiement / comportement admin) :
+(a) région des fonctions → `cdg1` (Paris) dans Vercel › Settings › Functions — **seulement si
+la base Supabase est en Europe** (sinon chaque requête base traverserait l'Atlantique : pire) ;
+(b) `s-maxage` + `stale-while-revalidate` sur les pages publiques — mais une photo ajoutée par
+l'admin mettrait jusqu'à N minutes à apparaître. Décision Yanis.
 
 ### 23/11/2026 — Le slash final redirige en 307 (temporaire), pas en 308
 ✅ **Corrigé le 25/11/2026** (route Vercel 308 dans `vite.config.ts`) — vérifié en prod.

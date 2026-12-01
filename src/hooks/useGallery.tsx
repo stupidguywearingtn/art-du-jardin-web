@@ -108,6 +108,26 @@ export async function fetchServedPhotosBySlug(
   timeoutMs = 2500,
 ): Promise<ServedPhoto[]> {
   const work = (async () => {
+    /* Une seule requête jointe (01/12/2026) : les photos du dossier, filtrées
+       par le slug et l'état `active` de leur catégorie via la clé étrangère
+       `gallery_photos_category_id_fkey` (jointure interne PostgREST). Avant,
+       deux requêtes en série (catégorie puis photos) : TTFB des dossiers
+       ~0,7-1,0 s contre ~0,2-0,45 s pour les `/services/*` (mesuré le 01/12,
+       fonction Vercel en iad1). Si la jointure échoue pour une raison
+       quelconque (relation renommée, cache de schéma), on retombe sur
+       l'ancien chemin en deux requêtes — jamais sur moins que le rendu
+       d'avant. */
+    const joined = await supabase
+      .from("gallery_photos")
+      .select("id,url,alt_text,gallery_categories!inner(slug,active)")
+      .eq("gallery_categories.slug", slug)
+      .eq("gallery_categories.active", true)
+      .order("display_order");
+    if (!joined.error && Array.isArray(joined.data)) {
+      return joined.data
+        .map(({ id, url, alt_text }) => ({ id, url, alt_text }))
+        .filter((p) => typeof p.url === "string" && p.url.length > 0);
+    }
     const catRes = await supabase
       .from("gallery_categories")
       .select("id")

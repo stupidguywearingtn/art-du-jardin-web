@@ -21,6 +21,7 @@ et à compléter en fin de run.
 > **Constat** : fonction servie depuis **`iad1` (Washington)** (`x-vercel-id`), pages en
 > `max-age=0, must-revalidate`, `x-vercel-cache: MISS` → voir Hypothèses (région, cache CDN).
 > Build OK, `check:fige` OK. Archive : état + positions du 31/10.
+> ✅ Vérifié en prod (`f963c87`, `success`) : `<img>` 49/17/26/10 (inchangé), TTFB 0,24-0,98 s (médiane ~0,48 s, contre ~0,85 s avant). Pas d'IndexNow (texte inchangé).
 
 > ✅ **30/11/2026 (lundi) — Déploiement OK** (`0b988bd` : statut GitHub `success`). Prod =
 > dernier commit (16/16 en 200, valeurs = banc 29/11). Veille (voir Techniques : **core update

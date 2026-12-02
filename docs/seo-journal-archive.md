@@ -5561,3 +5561,16 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 01/11/2026
+
+| Contrôle | 01/11/2026 | vs 31/10 |
+|---|---|---|
+| Déploiement `main` (`93549fe`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `chantier-en-cours` 9 956 (Q/R joints du 31/10 en ligne) | = |
+| Liens entrants vers `/services/maconnerie-generale` (prod, avant run) | 2 pages (accueil ×2, `bordures-murets`) | — |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

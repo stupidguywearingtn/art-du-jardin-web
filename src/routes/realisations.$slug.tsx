@@ -155,7 +155,7 @@ const REAL_SAVOIR: Record<
   },
   "parking-voirie-pro": {
     heading: "Refaire un parking professionnel : ce qui se décide avant la première tonne d'enrobé",
-    lead: "Un parking d'entreprise ne se traite pas comme une cour de maison : ce sont le trafic poids lourds, l'accessibilité des places et, depuis 2023, l'ombrage qui commandent le projet — pas la surface à couvrir. Voici sept questions qui se posent avant un chantier de réfection, avec les textes qui s'appliquent — la dernière porte sur l'eau de pluie qui ruisselle sur l'enrobé.",
+    lead: "Un parking d'entreprise ne se traite pas comme une cour de maison : ce sont le trafic poids lourds, l'accessibilité des places et, depuis 2023, l'ombrage qui commandent le projet — pas la surface à couvrir. Voici huit questions qui se posent avant un chantier de réfection, avec les textes qui s'appliquent — les deux dernières portent sur l'eau de pluie qui ruisselle sur l'enrobé et sur le marquage des places.",
     updated: PAGE_UPDATED["/realisations/parking-voirie-pro"],
     qa: [
       {
@@ -185,6 +185,10 @@ const REAL_SAVOIR: Record<
       {
         q: "Un parking en enrobé doit-il avoir un séparateur d'hydrocarbures et un dossier « loi sur l'eau » ?",
         a: "Le dossier dépend de la surface, le séparateur dépend du risque — et ni l'un ni l'autre n'est automatique. Côté procédure, l'eau de pluie qui ruisselle sur un parking puis rejoint un cours d'eau, le sol ou le sous-sol relève de la rubrique 2.1.5.0 de la nomenclature de l'article R214-1 du code de l'environnement, qui vise les « rejets d'eaux pluviales dans les eaux douces superficielles ou sur le sol ou dans le sous-sol » : déclaration quand la surface totale du projet, « augmentée de la surface correspondant à la partie du bassin naturel dont les écoulements sont interceptés par le projet », est supérieure à 1 hectare, autorisation à partir de 20 hectares. Le seuil ne se lit donc pas sur la seule surface d'enrobé : un parking de 8 000 m² qui reçoit en plus l'eau d'un champ situé au-dessus peut le franchir. Les services de l'État précisent ensuite leurs attentes par département ; la doctrine publiée par la préfecture du Var sur cette rubrique, par exemple, demande une attention particulière au traitement des eaux au-delà de 30 places et précise que même un parking non revêtu, en simple couche de forme, entre dans le calcul. Côté traitement, le séparateur d'hydrocarbures n'est pas la réponse par défaut. Lors d'une journée technique du GRAIE (groupe de recherche Rhône-Alpes sur les infrastructures et l'eau) tenue à Annemasse le 8 décembre 2004, les mesures présentées montraient des eaux de ruissellement à moins de 5 mg/l d'hydrocarbures, le plus souvent moins de 1 mg/l sur le Grand Lyon, et une pollution « essentiellement particulaire, y compris pour les hydrocarbures qui sont majoritairement fixés aux particules » ; des séparateurs suivis à Vénissieux en 1995 affichaient des rendements de +14 % à -71 % sur le gazole. Les participants recommandaient de réserver le séparateur aux zones exposées à une pollution accidentelle — aire de distribution de carburant, de lavage, d'entretien de véhicules — et de traiter le reste par décantation, bandes végétalisées ou infiltration à travers un massif filtrant, qui retiennent les particules et ce qui y est fixé. Pour l'enrobé, la conséquence se joue au plan : la pente du parking doit conduire l'eau vers l'ouvrage retenu, et cet ouvrage se décide avant le décaissement, avec le bureau d'études ou la collectivité quand un dossier est nécessaire.",
+      },
+      {
+        q: "Comment se tracent les places d'un parking en enrobé, et quand peut-on les marquer ?",
+        a: "En blanc, en lignes continues de largeur « 2u », et sur un enrobé sec et pas trop froid. La référence française des marquages sur chaussée est la 7e partie de l'instruction interministérielle sur la signalisation routière (IISR, version consolidée au 4 avril 2025). Elle pose que « le blanc est la couleur utilisée pour les marquages sur chaussées » (article 113-1) et que, pour un stationnement en bataille ou en épi, « les limites sont matérialisées à l'aide des lignes de couleur blanches, continues de largeur 2u » (article 118-2). L'unité « u » dépend de la route : 7,5 cm sur les autoroutes et routes à chaussées séparées, 6 cm sur les routes importantes, 5 cm sur toutes les autres — soit des lignes de 10 cm sur la plupart des voies. Le jaune est réservé aux interdictions d'arrêt et de stationnement, et le bleu peut remplacer le blanc en zone bleue. La place adaptée a ses propres règles : l'arrêté du 20 avril 2017 (article 3) veut que « chaque place adaptée destinée au public » soit « repérée par un marquage au sol ainsi qu'une signalisation verticale » ; l'IISR fixe le pictogramme, peint en blanc, à 0,50 × 0,60 m ou 0,25 × 0,30 m sur la limite ou le long de la place, ou à 1 × 1,2 m au milieu de la place. Côté chantier, deux contraintes comptent dans le Jura. Les produits de marquage ont une plage d'application : la fiche d'un enduit à froid de marquage diffusée par Vinci Construction demande un support entre 5 °C et 40 °C et une humidité relative inférieure à 80 % — un parking posé en fin d'automne peut donc devoir attendre un jour sec et doux pour être tracé. Et la même fiche prévoit, « sur support neuf », un voile de peinture préalable « afin de bloquer les remontées grasses » du liant d'un enrobé frais. Le calepinage, lui, se fixe au plan avant la pose, en même temps que les places adaptées, les pentes et les fourreaux : que le traçage soit fait par l'entreprise d'enrobé ou par un spécialiste de la signalisation, demandez que le devis détaillé dise qui le fait, avec quel produit et à quel moment.",
       },
     ],
     sources: [
@@ -219,6 +223,20 @@ const REAL_SAVOIR: Record<
         label:
           "GRAIE — « Les hydrocarbures dans les eaux pluviales : solutions de traitement et perspectives », rendez-vous du 8 décembre 2004, Annemasse",
         url: "https://www.graie.org/graie/graiedoc/doc_telech/actesyntheses/RDV/RDV11hydrocarburessupports.pdf",
+      },
+      {
+        label:
+          "IISR, 7e partie « Marques sur chaussées », version consolidée au 4 avril 2025 (Cerema, équipements de la route)",
+        url: "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_7epartie_vc_20250404.pdf",
+      },
+      {
+        label:
+          "Arrêté du 20 avril 2017 relatif à l'accessibilité des ERP et IOP, texte intégral (préfecture de la Drôme)",
+        url: "https://www.drome.gouv.fr/contenu/telechargement/10291/82403/file/arrete_du_20_avril_2017_relatif_a_l_accessibilite_aux_personnes_handicapees_des_erp_lors_de_leur_construction_et_des_iop.pdf",
+      },
+      {
+        label: "Fiche d'application d'un enduit à froid de marquage routier (Vinci Construction)",
+        url: "https://vinci-construction.com/wp-content/uploads/2024/12/fiche-application-ea.pdf",
       },
     ],
   },

@@ -8,6 +8,23 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **02/12/2026 — Déploiement OK** (`b28f9bf` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = 01/12). Chantier (**contenu**, après un jour technique) :
+> **`/realisations/parking-voirie-pro`** (lastmod 04/11) +1 Q/R **« Comment se tracent les
+> places d'un parking en enrobé, et quand peut-on les marquer ? »** — IISR 7e partie (version
+> consolidée au 4 avril 2025, PDF Cerema relu le 02/12) : blanc = couleur des marquages
+> (art. 113-1), limites de places en lignes blanches continues de 2u (art. 118-2), u = 7,5 / 6 /
+> 5 cm selon la route, jaune = interdictions, bleu possible en zone bleue, pictogramme place
+> adaptée 0,50 × 0,60 / 0,25 × 0,30 / 1 × 1,2 m ; arrêté du 20/04/2017 art. 3 II 2° (marquage
+> au sol + signalisation verticale, texte intégral préfecture Drôme) ; fiche d'application d'un
+> enduit à froid (Vinci Construction) : support 5-40 °C, HR < 80 %, voile préalable « sur support
+> neuf » contre les remontées grasses. **Rien affirmé sur une pratique d'HCE** (le site ne propose
+> pas de marquage : renvoi au devis détaillé). **Écarté** : dimensions des places NF P91-100
+> (norme payante, sources secondaires seulement). Lead « sept » → « huit », +3 sources,
+> `PAGE_UPDATED` + `llms.txt` 02/12. Banc local : 11 644 → **14 130 car.**, FAQ 8/8. Build OK,
+> `check:fige` OK, `verif-lastmod` : seul écart = `/` sans date visible (décision client 22/10,
+> connu). Archive : positions du 01/11.
+
 > ✅ **01/12/2026 — Déploiement OK** (`bd0b6ab` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = banc 30/11 ; `preparation-terrassement` 13 756 ; `<img>`
 > servies 49/17/26/10). Chantier (**technique**, après un jour contenu) : **TTFB des
@@ -629,6 +646,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
 
+### Positions mesurées — 02/12/2026
+
+| Contrôle | 02/12/2026 | vs 01/12 |
+|---|---|---|
+| Déploiement `main` (`b28f9bf`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = 01/12 | = |
+| `/realisations/parking-voirie-pro` | 11 644 → 14 130 au banc | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 vs 7 j avant le
+10/11 (enrobé / goudronnage / terrassement / réfection parking Jura) + « Performances IA ».
+
 ### Positions mesurées — 01/12/2026
 
 | Contrôle | 01/12/2026 | vs 30/11 |
@@ -950,18 +979,6 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 |---|---|---|
 | Déploiement `main` (`d754824`) | **`success`** (Vercel) | = |
 | Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `maconnerie-generale` 8 040, `enrobe-a-chaud` 12 937 (maillage du 01/11 en ligne) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
-### Positions mesurées — 01/11/2026
-
-| Contrôle | 01/11/2026 | vs 31/10 |
-|---|---|---|
-| Déploiement `main` (`93549fe`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `chantier-en-cours` 9 956 (Q/R joints du 31/10 en ligne) | = |
-| Liens entrants vers `/services/maconnerie-generale` (prod, avant run) | 2 pages (accueil ×2, `bordures-murets`) | — |
 | SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
@@ -1369,6 +1386,15 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 02/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R marquage des places sur `parking-voirie-pro` (à vérifier en prod : ~14 130 car., FAQ
+> 8/8, lastmod 2026-12-02, `llms.txt` 02/12 ; puis IndexNow).
+> 1. Technique demain (au choix) : Hypothèse 01/12 région `iad1` / cache CDN (décision Yanis,
+>    ne pas toucher seul) → à défaut, autre contrôle technique (`seo-technical`).
+> 2. Contenu suivant : `/realisations/cour-allee-privee` (lastmod 29/10, la plus ancienne), puis
+>    `chantier-en-cours` (31/10).
+> 3. Yanis : relevé Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 01/12/2026 — prime sur tout ce qui suit.**
 > ✅ Requête jointe des photos SSR (à vérifier en prod : `<img>` 49/17/26/10, TTFB).

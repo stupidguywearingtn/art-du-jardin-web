@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 30 novembre 2026
+Dernière mise à jour : 2 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -241,6 +241,19 @@ point de recharge sur place accessible plus un par tranche de 20 places supplém
 de la recharge supérieur à 7 % du coût de la rénovation (L113-14). Une tranchée ouverte
 après la pose laisse une reprise visible : le tracé se décide au plan, avant le décaissement.
 Source : https://entreprendre.service-public.gouv.fr/vosdroits/F38491
+
+### Comment se tracent les places d'un parking en enrobé, et quand peut-on les marquer ?
+En blanc, en lignes continues de largeur 2u (IISR, 7e partie, article 118-2 ; u = 5 cm sur
+la plupart des voies, soit 10 cm). Le jaune est réservé aux interdictions d'arrêt et de
+stationnement, le bleu peut remplacer le blanc en zone bleue. Chaque place adaptée
+destinée au public est repérée par un marquage au sol et une signalisation verticale
+(arrêté du 20 avril 2017, article 3) ; pictogramme blanc de 0,50 × 0,60 m ou
+0,25 × 0,30 m sur la limite, ou 1 × 1,2 m au milieu de la place. Les produits de marquage
+demandent un support entre 5 °C et 40 °C et une humidité relative < 80 % (fiche d'un
+enduit à froid, Vinci Construction), et un voile de peinture préalable sur enrobé neuf
+contre les remontées grasses : un parking posé en fin d'automne dans le Jura peut devoir
+attendre un jour sec et doux pour être tracé. Le calepinage se fixe au plan avant la pose.
+Source : https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_7epartie_vc_20250404.pdf
 
 ### Faut-il un drain, ou la pente suffit-elle ?
 Les deux ne traitent pas la même eau. La pente évacue l'eau de surface qui tombe sur la
@@ -682,7 +695,9 @@ de l'eau ne s'évaluent pas autrement.
   intercepté), autorisation à partir de 20 ha (rubrique 2.1.5.0, article R214-1 du code de
   l'environnement), séparateur d'hydrocarbures réservé aux zones à risque de pollution
   accidentelle, les hydrocarbures du ruissellement étant surtout fixés aux particules
-  (GRAIE, 2004) — avec leurs sources.
+  (GRAIE, 2004), et le marquage des places : lignes blanches continues de 2u (IISR, 7e
+  partie), marquage au sol et panneau pour chaque place adaptée, application sur support
+  entre 5 °C et 40 °C — avec leurs sources.
 - [Préparation & terrassement](https://www.hcetp.com/realisations/preparation-terrassement) :
   décaissement, nivellement, drainage, préparation de plateformes. Contient aussi les
   réponses détaillées sur ce qui se joue sous la surface d'un terrassement — quand un

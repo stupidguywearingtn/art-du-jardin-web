@@ -24,6 +24,7 @@ et à compléter en fin de run.
 > `PAGE_UPDATED` + `llms.txt` 02/12. Banc local : 11 644 → **14 130 car.**, FAQ 8/8. Build OK,
 > `check:fige` OK, `verif-lastmod` : seul écart = `/` sans date visible (décision client 22/10,
 > connu). Archive : positions du 01/11.
+> ✅ Vérifié en prod (`4f81a2f`, `success`) : 14 107 car. (banc 14 130 : écart = bloc photos servi par la base), FAQ 8/8, lastmod 2026-12-02, `llms.txt` 02/12, IndexNow 16 URLs → 200.
 
 > ✅ **01/12/2026 — Déploiement OK** (`bd0b6ab` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = banc 30/11 ; `preparation-terrassement` 13 756 ; `<img>`

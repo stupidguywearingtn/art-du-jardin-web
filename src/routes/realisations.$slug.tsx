@@ -18,7 +18,7 @@ import { useSiteContentFields } from "@/hooks/useSiteContentFields";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Pencil, Trash2, Plus, Loader2, ImagePlus } from "lucide-react";
-import { optimizeImageUrl } from "@/lib/optimizeImage";
+import { optimizeGalleryThumbUrl, optimizeImageUrl } from "@/lib/optimizeImage";
 import { resizeKeepRatio } from "@/lib/cropImage";
 import { PAGE_UPDATED, type PageUpdate } from "@/lib/lastmod";
 
@@ -678,7 +678,9 @@ export const Route = createFileRoute("/realisations/$slug")({
   component: RealisationsRoute,
   head: ({ params, loaderData }) => {
     if (!isKnownSlug(params.slug)) {
-      return { meta: [{ title: "Page introuvable — HCE" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: "Page introuvable — HCE" }, { name: "robots", content: "noindex" }],
+      };
     }
     const cat = fallbackCategoryBySlug(params.slug);
     const meta = REAL_META[params.slug] ?? {
@@ -985,9 +987,15 @@ function RealisationsPage() {
                     style={{ background: "var(--surface)" }}
                   >
                     <img
-                      src={optimizeImageUrl(p.url, 700)}
+                      src={optimizeGalleryThumbUrl(p.url, 700)}
                       alt={p.alt_text ?? fb.title}
                       loading="lazy"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.original) return;
+                        img.dataset.original = "1";
+                        img.src = p.url;
+                      }}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -1141,9 +1149,15 @@ function RealisationsPage() {
                       aria-label={`Ouvrir la photo ${idx + 1}`}
                     >
                       <img
-                        src={optimizeImageUrl(p.url, 700)}
+                        src={optimizeGalleryThumbUrl(p.url, 700)}
                         alt={p.alt_text ?? category.title}
                         loading="lazy"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (img.dataset.original) return;
+                          img.dataset.original = "1";
+                          img.src = p.url;
+                        }}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover/photo:scale-105"
                       />
                     </button>

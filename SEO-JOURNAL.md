@@ -8,6 +8,23 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **03/12/2026 — Déploiement OK** (`222daaa` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = 02/12 ; `parking-voirie-pro` 14 107). Chantier
+> (**technique**, après un jour contenu ; `seo-technical` › images/performance) : **poids des
+> galeries `/realisations/*`** — mesuré en prod (curl de chaque `<img>` servie) : **61 Mo**
+> pour 49 vignettes (cour-allee-privee), 21 Mo / 17 (parking), 33 Mo / 26 (prépa), 11 Mo / 10
+> (chantier) ; jusqu'à 2 Mo par vignette affichée en ~300 px. Cause : `optimizeImageUrl` ne
+> traite que `/assets/`, les photos de dossier (originaux de téléphone dans le stockage
+> Supabase + `/photos/*.jpg`) partaient brutes. **Corrigé** : `optimizeGalleryThumbUrl`
+> (`optimizeImage.ts`) fait passer par **wsrv.nl** (même proxy que le reste du site, 700 px,
+> q75, WebP) les seules URLs `/photos/` et `*.supabase.co/storage/v1/object/public/` ; utilisée
+> sur les 2 grilles de `realisations.$slug.tsx` (état servi + état chargé), avec `onError` →
+> original une seule fois. Test wsrv : vignette Supabase 2 Mo → **207 Ko**, `/photos/12-…jpg`
+> 598 Ko → **69 Ko**. **Non touché** : visionneuse (original), JSON-LD `WebPage.image`
+> (originaux), admin, Supabase, dépendances, texte (pas de lastmod / `llms.txt` / IndexNow).
+> Non testable au banc (base injoignable hors Vercel). Build OK, `tsc` sans erreur sur les 2
+> fichiers, `check:fige` OK. Archive : état + positions du 02/11.
+
 > ✅ **02/12/2026 — Déploiement OK** (`b28f9bf` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = 01/12). Chantier (**contenu**, après un jour technique) :
 > **`/realisations/parking-voirie-pro`** (lastmod 04/11) +1 Q/R **« Comment se tracent les
@@ -457,24 +474,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`1faa4a7`, `success`) : 4/4 `/realisations/*` servent 4 JSON-LD, texte
 > inchangé, IndexNow 16 URLs → 200.
 
-> ✅ **02/11/2026 — Déploiement OK** (`d754824` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs identiques au 01/11 ; maillage maçonnerie en ligne).
-> Lundi : veille (voir « Techniques apprises »). Chantier (**contenu**, après un jour
-> maillage) : **`/realisations/preparation-terrassement`** (la plus maigre des réalisations,
-> 8 359 car., inchangée depuis le 25/09) +1 Q/R **« Le fond du terrassement est argileux et
-> détrempé : que fait-on avant de remblayer ? »** (« chaux » absente du site ; question de
-> saison : novembre-décembre = mois les plus pluvieux à Champagnole). Trois issues (attendre /
-> purger-substituer sur géotextile / traiter à la chaux). Sources : guide FRTP Normandie
-> sept. 2019 (chaux vive : baisse de la teneur en eau, floculation, IPI en hausse ; « pas de
-> mise en œuvre sous 5 °C » ; renvoie au GTS SETRA/LCPC 2000 et à NF P94-100) ; Chambre
-> d'agriculture nov. 2016 (analyse préalable obligatoire, terre végétale exclue). **Rien
-> d'affirmé sur la pratique d'HCE** (pas dit qu'HCE traite à la chaux) : renvoi au devis
-> détaillé. Banc local : **10 703 car.**, FAQ 6/6, lead « cinq » → « six », lastmod +
-> `llms.txt` 02/11. Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu `/`.
-> Archive : bloc d'état du 02/10.
-> ✅ Vérifié en prod (`e5e2f98`, `success`) : `preparation-terrassement` 10 703 car., FAQ 6/6,
-> `llms.txt` 02/11, IndexNow 16 URLs → 200.
-
 > 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
 > **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
 > bascule du 30/09/2026 (commit `f07b19f`). `hcebtp.com`, `www.hcebtp.com` et
@@ -646,6 +645,19 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 03/12/2026
+
+| Contrôle | 03/12/2026 | vs 02/12 |
+|---|---|---|
+| Déploiement `main` (`222daaa`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = 02/12 | = |
+| Poids des vignettes servies `/realisations/*` | 61 / 21 / 33 / 11 Mo (cour / parking / prépa / chantier) | 🆕 base de comparaison |
+| En-têtes | HSTS présent ; pas de `X-Content-Type-Options` ni `Referrer-Policy` (non touché, gain SEO nul) | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 vs 7 j avant le
+10/11 + « Signaux Web essentiels » mobile (LCP des `/realisations/*` avant/après ce run).
 
 ### Positions mesurées — 02/12/2026
 
@@ -974,18 +986,11 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 02/11/2026
-
-| Contrôle | 02/11/2026 | vs 01/11 |
-|---|---|---|
-| Déploiement `main` (`d754824`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `maconnerie-generale` 8 040, `enrobe-a-chaud` 12 937 (maillage du 01/11 en ligne) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 03/12/2026 — Vignettes des galeries `/realisations/*` : originaux bruts → WebP 700 px via wsrv.nl
+`optimizeGalleryThumbUrl` (`/photos/` + stockage public Supabase seulement), `onError` → original.
+À vérifier en prod : `<img>` servies toujours 49/17/26/10, `src` en `https://wsrv.nl/?url=…`, total < 10 Mo/page.
 
 ### 01/12/2026 — `fetchServedPhotosBySlug` : 2 requêtes en série → 1 requête jointe
 `gallery_photos` + `gallery_categories!inner(slug,active)` ; repli sur 2 requêtes si erreur.
@@ -1387,6 +1392,15 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 03/12/2026 — prime sur tout ce qui suit.**
+> ✅ Vignettes des galeries en WebP via wsrv.nl (à vérifier en prod : `<img>` 49/17/26/10,
+> `src` wsrv, poids total par dossier ; si une vignette casse → `onError` sert l'original).
+> 1. Contenu demain : `/realisations/cour-allee-privee` (lastmod 29/10, la plus ancienne), puis
+>    `chantier-en-cours` (31/10).
+> 2. Technique suivant : Hypothèse 01/12 (`iad1` / cache CDN, décision Yanis) ; `max-age=0` sur
+>    `/photos/` et `/videos/` (revalidation à chaque visite, faible enjeu).
+> 3. Yanis : relevé Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 02/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R marquage des places sur `parking-voirie-pro` (à vérifier en prod : ~14 130 car., FAQ

@@ -29,3 +29,29 @@ export function optimizeImageUrl(src: string, width = 1200): string {
   });
   return `https://wsrv.nl/?${params.toString()}`;
 }
+
+/**
+ * Vignettes des galeries `/realisations/$slug` (grille 4:5, ≤ ~540 px réels
+ * sur mobile 3x). Les photos de dossier sont des originaux de téléphone —
+ * mesuré le 03/12/2026 en prod : 49 photos = 61 Mo sur cour-allee-privee,
+ * jusqu'à 2 Mo par vignette — servis bruts car `optimizeImageUrl` ne traite
+ * que /assets/. Ici on fait passer par wsrv.nl (même proxy que le reste du
+ * site) les photos /photos/ du domaine et celles du stockage public Supabase.
+ * Toute autre URL est rendue telle quelle. L'original reste l'URL de la
+ * visionneuse et du JSON-LD (`WebPage.image`).
+ */
+export function optimizeGalleryThumbUrl(src: string, width = 700): string {
+  if (!src) return src;
+  let absolute: string | null = null;
+  if (src.startsWith("/photos/")) absolute = `${PUBLIC_ORIGIN}${src}`;
+  else if (/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\//.test(src))
+    absolute = src;
+  if (!absolute) return optimizeImageUrl(src, width);
+  const params = new URLSearchParams({
+    url: absolute,
+    w: String(width),
+    q: "75",
+    output: "webp",
+  });
+  return `https://wsrv.nl/?${params.toString()}`;
+}

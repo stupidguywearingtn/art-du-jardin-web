@@ -5574,3 +5574,34 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+## Archivé le 03/12/2026 (entrées du 02/11/2026)
+
+> ✅ **02/11/2026 — Déploiement OK** (`d754824` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs identiques au 01/11 ; maillage maçonnerie en ligne).
+> Lundi : veille (voir « Techniques apprises »). Chantier (**contenu**, après un jour
+> maillage) : **`/realisations/preparation-terrassement`** (la plus maigre des réalisations,
+> 8 359 car., inchangée depuis le 25/09) +1 Q/R **« Le fond du terrassement est argileux et
+> détrempé : que fait-on avant de remblayer ? »** (« chaux » absente du site ; question de
+> saison : novembre-décembre = mois les plus pluvieux à Champagnole). Trois issues (attendre /
+> purger-substituer sur géotextile / traiter à la chaux). Sources : guide FRTP Normandie
+> sept. 2019 (chaux vive : baisse de la teneur en eau, floculation, IPI en hausse ; « pas de
+> mise en œuvre sous 5 °C » ; renvoie au GTS SETRA/LCPC 2000 et à NF P94-100) ; Chambre
+> d'agriculture nov. 2016 (analyse préalable obligatoire, terre végétale exclue). **Rien
+> d'affirmé sur la pratique d'HCE** (pas dit qu'HCE traite à la chaux) : renvoi au devis
+> détaillé. Banc local : **10 703 car.**, FAQ 6/6, lead « cinq » → « six », lastmod +
+> `llms.txt` 02/11. Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu `/`.
+> Archive : bloc d'état du 02/10.
+> ✅ Vérifié en prod (`e5e2f98`, `success`) : `preparation-terrassement` 10 703 car., FAQ 6/6,
+> `llms.txt` 02/11, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 02/11/2026
+
+| Contrôle | 02/11/2026 | vs 01/11 |
+|---|---|---|
+| Déploiement `main` (`d754824`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `maconnerie-generale` 8 040, `enrobe-a-chaud` 12 937 (maillage du 01/11 en ligne) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

@@ -24,6 +24,7 @@ et à compléter en fin de run.
 > (originaux), admin, Supabase, dépendances, texte (pas de lastmod / `llms.txt` / IndexNow).
 > Non testable au banc (base injoignable hors Vercel). Build OK, `tsc` sans erreur sur les 2
 > fichiers, `check:fige` OK. Archive : état + positions du 02/11.
+> ✅ Vérifié en prod (`417c70e`, `success`) : 49/17/26/10 `<img>` servies, toutes en wsrv, 0 non-200 ; poids **61 → 7,0 Mo**, 21 → 2,4, 33 → 3,9, 11 → 1,5 Mo ; Playwright `parking` : 17/17 affichées, 0 repli, 0 erreur console.
 
 > ✅ **02/12/2026 — Déploiement OK** (`b28f9bf` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = 01/12). Chantier (**contenu**, après un jour technique) :

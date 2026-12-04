@@ -39,7 +39,7 @@ export const PAGE_UPDATED = {
   "/services/finitions-soignees": { iso: "2026-11-20", label: "20 novembre 2026" },
   "/realisations": { iso: "2026-11-26", label: "26 novembre 2026" },
   "/zone-intervention": { iso: "2026-11-11", label: "11 novembre 2026" },
-  "/realisations/cour-allee-privee": { iso: "2026-10-29", label: "29 octobre 2026" },
+  "/realisations/cour-allee-privee": { iso: "2026-12-04", label: "4 décembre 2026" },
   "/realisations/parking-voirie-pro": { iso: "2026-12-02", label: "2 décembre 2026" },
   "/realisations/preparation-terrassement": { iso: "2026-11-30", label: "30 novembre 2026" },
   "/mentions-legales": { iso: "2026-10-22", label: "22 octobre 2026" },

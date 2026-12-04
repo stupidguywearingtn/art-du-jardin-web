@@ -8,6 +8,24 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **04/12/2026 — Déploiement OK** (`de35105` : statut GitHub `success`). Prod = dernier
+> commit. Chantier (**contenu**, après un jour technique) : **`/realisations/cour-allee-privee`**
+> (lastmod 29/10, la plus ancienne) +1 Q/R **« Le plan local d'urbanisme peut-il limiter la
+> surface goudronnée d'une cour ? »** (aucune Q/R du site ne couvrait PLU / imperméabilisation).
+> Sources lues le 04/12 : fiche DRIEAT « Pleine terre » (sept. 2025 : L151-22 « part minimale
+> de surfaces non imperméabilisées ou éco-aménageables, éventuellement pondérées », R151-43 =
+> proportion de l'unité foncière) ; justice.fr (20/11/2025 : terrasse de plain-pied dispensée
+> mais « dans tous les cas, vous devez respecter les règles du PLU », DP en secteur protégé) ;
+> **donnée locale : règlement du PLU de Lons-le-Saunier** (modif. simplifiée n° 5 du 22/11/2021,
+> PDF de la ville, art. UB 13 / UC 13 : « toutes les surfaces doivent être perméables, sauf
+> incapacité technique ou pollution des sols à démontrer », espaces libres ≥ 15 % (UB) / 30 %
+> (UC) de l'unité foncière dont moitié en pleine terre, accès imperméabilisé seulement PMR
+> ≤ 1,40 m). Formulé « version publiée par la ville, relue le 04/12 » : le PLUi d'ECLA est en
+> élaboration (PADD 2025), le PLU communal a pu être modifié depuis. **Écarté** : PLU de
+> Champagnole zone UB (PDF de 2011, zone d'immeubles collectifs). Rien affirmé sur une pratique
+> d'HCE. Lead « six » → « sept », +3 sources, `PAGE_UPDATED` + `llms.txt` 04/12. Banc local :
+> FAQ 7/7, sitemap lastmod 2026-12-04. Build OK, `check:fige` OK. Archive : état + positions du 03/11.
+
 > ✅ **03/12/2026 — Déploiement OK** (`222daaa` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = 02/12 ; `parking-voirie-pro` 14 107). Chantier
 > (**technique**, après un jour contenu ; `seo-technical` › images/performance) : **poids des
@@ -459,22 +477,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`086ca80`, `success`) : `parking-voirie-pro` 11 212 car., FAQ 7/7,
 > `llms.txt` 04/11, IndexNow 16 URLs → 200.
 
-> ✅ **03/11/2026 — Déploiement OK** (`9899c8f` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; `preparation-terrassement` 10 703, valeurs identiques au 02/11).
-> Chantier (**technique — données structurées**, après un jour contenu) : relecture
-> `seo-schema` des JSON-LD servis sur les 16 URLs. Réponse à la question ouverte depuis le
-> 29/10 : les 4 `/realisations/*` ont **déjà** un `BreadcrumbList` ; le bloc manquant était
-> un **nœud de page** (toutes les autres URLs portent WebPage / CollectionPage / ContactPage /
-> Article / Service). Ajout d'un `WebPage` (`@id` = URL, `name`/`description` = meta,
-> `inLanguage`, `isPartOf` → `@id` du CollectionPage `/realisations`, `publisher` →
-> `#business`, `dateModified` lu dans `PAGE_UPDATED` = date visible, émis seulement si le bloc
-> daté est rendu ; rien pour un slug inconnu). Pas d'`about` vers les services : leurs blocs
-> `Service` n'ont pas d'`@id` (pointeur mort). Banc local : 4/4 pages **3 → 4 JSON-LD**,
-> texte servi inchangé, slug inconnu = Organization seul. `lastmod` non modifié (pas de
-> contenu). Build OK, `check:fige` OK. Archive : rien (pas d'entrée du 03/10).
-> ✅ Vérifié en prod (`1faa4a7`, `success`) : 4/4 `/realisations/*` servent 4 JSON-LD, texte
-> inchangé, IndexNow 16 URLs → 200.
-
 > 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
 > **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
 > bascule du 30/09/2026 (commit `f07b19f`). `hcebtp.com`, `www.hcebtp.com` et
@@ -646,6 +648,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 04/12/2026
+
+| Contrôle | 04/12/2026 | vs 03/12 |
+|---|---|---|
+| Déploiement `main` (`de35105`) | **`success`** (Vercel) | = |
+| Vignettes `/realisations/*` | en WebP wsrv (vérifié le 03/12, 61 → 7 Mo) | = |
+| `/realisations/cour-allee-privee` | FAQ 6 → 7 au banc | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : « Performances » requête « enrobé Lons-le-Saunier » et
+« goudronnage cour Jura » (pages + impressions), 28 derniers jours.
 
 ### Positions mesurées — 03/12/2026
 
@@ -975,19 +989,11 @@ impressions sur « enrobé Jura », « goudronnage » ; indexation de `/contact`
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 03/11/2026
-
-| Contrôle | 03/11/2026 | vs 02/11 |
-|---|---|---|
-| Déploiement `main` (`9899c8f`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `preparation-terrassement` 10 703 (Q/R du 02/11 en ligne) | = |
-| JSON-LD `/realisations/*` (prod, avant run) | 3 blocs (Organization, BreadcrumbList, FAQPage) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 04/12/2026 — `/realisations/cour-allee-privee` : Q/R PLU et surfaces imperméabilisées (L151-22, PLU de Lons)
+Q/R n° 7, FAQ 7/7, +3 sources (DRIEAT, justice.fr, règlement PLU Lons modif. 5). Règle Lons citée
+« version publiée par la ville, relue le 04/12 » — à revérifier si le PLUi d'ECLA est approuvé.
 
 ### 03/12/2026 — Vignettes des galeries `/realisations/*` : originaux bruts → WebP 700 px via wsrv.nl
 `optimizeGalleryThumbUrl` (`/photos/` + stockage public Supabase seulement), `onError` → original.
@@ -1393,6 +1399,15 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 04/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R PLU / imperméabilisation sur `cour-allee-privee` (à vérifier en prod : FAQ 7/7, lastmod
+> 2026-12-04, `llms.txt` 04/12 ; puis IndexNow).
+> 1. Technique demain : `max-age=0` sur `/photos/` et `/videos/` (revalidation à chaque visite)
+>    ou autre contrôle `seo-technical` ; Hypothèse 01/12 (`iad1`) = décision Yanis.
+> 2. Contenu suivant : `/realisations/chantier-en-cours` (lastmod 31/10, la plus ancienne).
+> 3. Lundi 07/12 : veille (étape 6).
+> 4. Yanis : relevé Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 03/12/2026 — prime sur tout ce qui suit.**
 > ✅ Vignettes des galeries en WebP via wsrv.nl (à vérifier en prod : `<img>` 49/17/26/10,

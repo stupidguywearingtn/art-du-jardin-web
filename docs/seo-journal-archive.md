@@ -5605,3 +5605,33 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+## Archivé le 04/12/2026 (entrées du 03/11/2026)
+
+> ✅ **03/11/2026 — Déploiement OK** (`9899c8f` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; `preparation-terrassement` 10 703, valeurs identiques au 02/11).
+> Chantier (**technique — données structurées**, après un jour contenu) : relecture
+> `seo-schema` des JSON-LD servis sur les 16 URLs. Réponse à la question ouverte depuis le
+> 29/10 : les 4 `/realisations/*` ont **déjà** un `BreadcrumbList` ; le bloc manquant était
+> un **nœud de page** (toutes les autres URLs portent WebPage / CollectionPage / ContactPage /
+> Article / Service). Ajout d'un `WebPage` (`@id` = URL, `name`/`description` = meta,
+> `inLanguage`, `isPartOf` → `@id` du CollectionPage `/realisations`, `publisher` →
+> `#business`, `dateModified` lu dans `PAGE_UPDATED` = date visible, émis seulement si le bloc
+> daté est rendu ; rien pour un slug inconnu). Pas d'`about` vers les services : leurs blocs
+> `Service` n'ont pas d'`@id` (pointeur mort). Banc local : 4/4 pages **3 → 4 JSON-LD**,
+> texte servi inchangé, slug inconnu = Organization seul. `lastmod` non modifié (pas de
+> contenu). Build OK, `check:fige` OK. Archive : rien (pas d'entrée du 03/10).
+> ✅ Vérifié en prod (`1faa4a7`, `success`) : 4/4 `/realisations/*` servent 4 JSON-LD, texte
+> inchangé, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 03/11/2026
+
+| Contrôle | 03/11/2026 | vs 02/11 |
+|---|---|---|
+| Déploiement `main` (`9899c8f`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `preparation-terrassement` 10 703 (Q/R du 02/11 en ligne) | = |
+| JSON-LD `/realisations/*` (prod, avant run) | 3 blocs (Organization, BreadcrumbList, FAQPage) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

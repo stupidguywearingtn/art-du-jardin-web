@@ -89,7 +89,7 @@ const REAL_SAVOIR: Record<
   "cour-allee-privee": {
     heading:
       "Goudronner une cour ou une allée de maison : les questions qui se posent avant le devis",
-    lead: "Une cour privée s'arrête rarement à la limite de la propriété : elle se raccorde à une route, traverse parfois un fossé, et dessert quelquefois plusieurs maisons. Ces trois points relèvent de textes précis, et ce sont eux qui décident du calendrier du chantier bien plus que la météo. Voici six questions à trancher avant de signer, avec les textes applicables — la dernière porte sur les arbres qui bordent l'allée.",
+    lead: "Une cour privée s'arrête rarement à la limite de la propriété : elle se raccorde à une route, traverse parfois un fossé, et dessert quelquefois plusieurs maisons. Ces trois points relèvent de textes précis, et ce sont eux qui décident du calendrier du chantier bien plus que la météo. Voici sept questions à trancher avant de signer, avec les textes applicables — les deux dernières portent sur les arbres qui bordent l'allée et sur la part de terrain que le plan local d'urbanisme peut interdire de goudronner.",
     updated: PAGE_UPDATED["/realisations/cour-allee-privee"],
     qa: [
       {
@@ -115,6 +115,10 @@ const REAL_SAVOIR: Record<
       {
         q: "Les racines d'un arbre peuvent-elles soulever une allée en enrobé, et que faire avant de goudronner ?",
         a: "Oui : une racine qui passe sous le revêtement grossit année après année et finit par le bomber puis le fissurer, souvent en ligne depuis l'arbre. Elle ne pousse pas l'enrobé à distance : elle le soulève là où elle est en contact avec lui, et plus ce contact est étendu, plus la poussée est forte. C'est la conclusion d'un essai comparatif publié en 2008 dans la revue Arboriculture & Urban Forestry (E. T. Smiley, vol. 34, n° 3, p. 179-183) : sur les trottoirs testés, la force verticale exercée sur le revêtement était directement liée à la surface de racine en contact avec sa face inférieure. Le même essai, conduit aux États-Unis sur un sol argilo-limoneux et des dalles en béton — à lire comme une indication, pas comme une règle pour le Jura —, a comparé plusieurs parades : une barrière verticale rigide de 45 cm de profondeur posée le long du bord a empêché les racines de passer, alors qu'un simple film polyéthylène de 0,15 mm, trop souple, a été franchi par le dessus dans trois cas sur cinq ; une couche de 10 cm de gravier ou un bloc de mousse isolante sous le revêtement ont aussi limité les dégâts. Côté voisinage, le code civil fixe deux règles utiles avant un chantier. Sauf règlement ou usage local, un arbre de plus de deux mètres de haut doit être planté à au moins deux mètres de la limite, et les autres plantations à au moins 50 cm (article 671). Et si les racines d'un arbre voisin avancent sous votre terrain, vous avez le droit de les couper vous-même à la limite séparative, droit qui ne se perd pas avec le temps (article 673), alors que pour les branches vous ne pouvez qu'obliger le voisin à les couper. En pratique, le moment d'agir est le décaissement : une racine se traite quand la cour est ouverte, pas une fois l'enrobé compacté par-dessus. Les arbres proches de l'emprise, chez vous comme chez le voisin, se signalent donc à la visite, pour être pris en compte dans le devis détaillé.",
+      },
+      {
+        q: "Le plan local d'urbanisme peut-il limiter la surface goudronnée d'une cour ?",
+        a: "Oui. Même quand aucune autorisation n'est à déposer, le règlement du plan local d'urbanisme (PLU) de la commune s'applique, et il peut réserver une part du terrain à des surfaces qui laissent passer l'eau. L'article L151-22 du code de l'urbanisme permet au règlement d'« imposer une part minimale de surfaces non imperméabilisées ou éco-aménageables, éventuellement pondérées en fonction de leur nature » ; selon l'article R151-43, cette part se calcule en proportion de l'unité foncière, c'est-à-dire de l'ensemble du terrain. La dispense d'autorisation n'est pas une dispense de règles : la fiche de justice.fr sur les terrasses de plain-pied, mise à jour le 20 novembre 2025, rappelle que « dans tous les cas, vous devez respecter les règles du PLU de votre commune », et qu'en secteur protégé (abords d'un monument historique, site patrimonial remarquable, site classé) une terrasse de plain-pied est soumise à déclaration préalable quelle que soit sa surface. Exemple concret dans le Jura : le règlement du PLU de Lons-le-Saunier, dans la version publiée par la ville (modification simplifiée n° 5 approuvée le 22 novembre 2021, relue le 4 décembre 2026), pose dans ses zones UB et UC que « toutes les surfaces doivent être perméables, sauf en cas d'incapacité technique ou pollution des sols à démontrer », recommande pour les espaces non végétalisés des « matériaux perméables type sable, graviers », et fixe une surface minimale d'espaces libres de 15 % de l'unité foncière en UB et de 30 % en UC, dont la moitié maintenue en pleine terre ; l'imperméabilisation n'y est admise sur les voiries d'accès que pour l'accessibilité des personnes à mobilité réduite, sur 1,40 m de large au plus. Toutes les communes n'ont pas de telles règles, et un règlement évolue : c'est celui de la zone où se trouve le terrain, consultable en mairie ou sur le Géoportail de l'urbanisme, qui fait foi. En pratique, avant de chiffrer un enrobé sur toute la surface d'une cour, ce règlement se lit à la visite ; s'il l'impose, on garde une bande de pleine terre ou une partie en matériau perméable, et le devis détaillé le dit noir sur blanc.",
       },
     ],
     sources: [
@@ -150,6 +154,20 @@ const REAL_SAVOIR: Record<
         label:
           "Les règles applicables aux arbres, arbustes et arbrisseaux — articles 671 et 673 du code civil (Institut national de la consommation)",
         url: "https://www.inc-conso.fr/content/les-regles-applicables-aux-arbres-aux-arbustes-et-aux-arbrisseaux",
+      },
+      {
+        label:
+          "Fiche « Pleine terre » — articles L151-22 et R151-43 du code de l'urbanisme (DRIEAT Île-de-France, septembre 2025)",
+        url: "https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/fiche_plu_pleine_terre_vfinale.pdf",
+      },
+      {
+        label: "Faut-il une autorisation d'urbanisme pour faire une terrasse ? (justice.fr, 20 novembre 2025)",
+        url: "https://www.justice.fr/fiche/autorisation-urbanisme-faut-deposer-faire-terrasse",
+      },
+      {
+        label:
+          "Règlement du PLU de Lons-le-Saunier, modification simplifiée n° 5 — articles UB 13 et UC 13 (ville de Lons-le-Saunier)",
+        url: "https://lonslesaunier.fr/wp-content/uploads/2024/07/4-Reglement-suite-approbation-modif-5.pdf",
       },
     ],
   },

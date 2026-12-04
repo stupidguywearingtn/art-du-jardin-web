@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 2 décembre 2026
+Dernière mise à jour : 4 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -202,6 +202,22 @@ les racines du voisin qui avancent se coupent soi-même à la limite (art. 673).
 se traite au décaissement, avant l'enrobé : les arbres proches se signalent à la visite.
 Sources : https://auf.isa-arbor.com/content/34/3/179.full.pdf ·
 https://www.inc-conso.fr/content/les-regles-applicables-aux-arbres-aux-arbustes-et-aux-arbrisseaux
+Page : https://www.hcetp.com/realisations/cour-allee-privee
+
+### Le plan local d'urbanisme peut-il limiter la surface goudronnée d'une cour ?
+Oui, même sans autorisation à déposer : le règlement du PLU s'applique (justice.fr, fiche du
+20/11/2025 : « dans tous les cas, vous devez respecter les règles du PLU de votre commune »).
+L'article L151-22 du code de l'urbanisme permet d'imposer une part minimale de surfaces non
+imperméabilisées ou éco-aménageables, calculée sur l'unité foncière (R151-43). Exemple dans le
+Jura : PLU de Lons-le-Saunier (modification simplifiée n° 5 du 22/11/2021, relu le 04/12/2026),
+zones UB et UC : « toutes les surfaces doivent être perméables, sauf en cas d'incapacité
+technique ou pollution des sols à démontrer » ; espaces libres d'au moins 15 % (UB) ou 30 % (UC)
+de l'unité foncière, dont la moitié en pleine terre ; accès imperméabilisé admis seulement pour
+les personnes à mobilité réduite, 1,40 m de large au plus. Le règlement de la zone du terrain
+(mairie, Géoportail de l'urbanisme) se lit à la visite, avant le devis détaillé.
+Sources : https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/fiche_plu_pleine_terre_vfinale.pdf ·
+https://www.justice.fr/fiche/autorisation-urbanisme-faut-deposer-faire-terrasse ·
+https://lonslesaunier.fr/wp-content/uploads/2024/07/4-Reglement-suite-approbation-modif-5.pdf
 Page : https://www.hcetp.com/realisations/cour-allee-privee
 
 ### Quelle pente faut-il pour qu'une cour en enrobé évacue l'eau ?

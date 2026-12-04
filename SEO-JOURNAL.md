@@ -25,6 +25,7 @@ et à compléter en fin de run.
 > Champagnole zone UB (PDF de 2011, zone d'immeubles collectifs). Rien affirmé sur une pratique
 > d'HCE. Lead « six » → « sept », +3 sources, `PAGE_UPDATED` + `llms.txt` 04/12. Banc local :
 > FAQ 7/7, sitemap lastmod 2026-12-04. Build OK, `check:fige` OK. Archive : état + positions du 03/11.
+> ✅ Vérifié en prod (`38f7909`, `success`) : FAQ 7/7, lastmod 2026-12-04, `llms.txt` 04/12, IndexNow 16 URLs → 200.
 
 > ✅ **03/12/2026 — Déploiement OK** (`222daaa` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, valeurs = 02/12 ; `parking-voirie-pro` 14 107). Chantier

@@ -38,6 +38,15 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // n'accepte que [A-Za-z0-9/_.-] et un premier caractere alphanumerique : pas
 // de `//` ni de `\` en tete de Location (pas de redirection ouverte). La racine
 // `/` n'est pas concernee (au moins un caractere avant le slash final).
+//
+// Deuxieme route (06/12/2026) : `public/photos/` et `public/videos/` (photos
+// de l'accueil, originaux repris par wsrv.nl, hero.mp4 2 Mo,
+// transformation.mp4 1,5 Mo) etaient servis en `max-age=0, must-revalidate`
+// (defaut Vercel des fichiers statiques) : revalidation a chaque visite. Noms
+// non hashes -> pas d'`immutable` comme `/assets/` : 1 jour de cache navigateur
+// + 7 jours de stale-while-revalidate, pour qu'une photo remplacee sous le meme
+// nom reapparaisse vite. Meme forme que la route `/assets/` emise par Nitro
+// (en-tetes seuls, sans `dest`), eprouvee en production.
 const nitroConfig = {
   preset: "vercel",
   vercel: {
@@ -48,6 +57,12 @@ const nitroConfig = {
           src: "^/([A-Za-z0-9][A-Za-z0-9/_.-]*)/$",
           status: 308,
           headers: { Location: "/$1" },
+        },
+        {
+          src: "^/(photos|videos)/(.*)$",
+          headers: {
+            "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
+          },
         },
       ],
     },

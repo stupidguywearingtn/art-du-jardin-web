@@ -5635,3 +5635,35 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+## Archivé le 06/12/2026 (état + positions du 04/11/2026)
+
+> ✅ **04/11/2026 — Déploiement OK** (`34d4a0c` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; les 4 `/realisations/*` servent bien 4 JSON-LD : WebPage du 03/11 en
+> ligne). Chantier (**contenu**, après un jour technique) : **`/realisations/parking-voirie-pro`**
+> (la plus maigre des réalisations, 8 468 car.) +1 Q/R **« Un parking en enrobé doit-il avoir
+> un séparateur d'hydrocarbures et un dossier « loi sur l'eau » ? »** (« hydrocarbure » n'était
+> sur le site que pour les taches sur cour ; « 2.1.5.0 » absent). Sources : doctrine 2.1.5.0 de
+> la préfecture du Var / DDTM (libellé de la rubrique cité verbatim : déclaration > 1 ha projet
+> + bassin amont intercepté, autorisation ≥ 20 ha ; attention particulière > 30 places ;
+> parking non revêtu compté) — présentée comme exemple départemental, pas comme règle du Jura ;
+> GRAIE, rendez-vous du 08/12/2004 à Annemasse (ruissellement < 5 mg/l, souvent < 1 mg/l
+> Grand Lyon ; pollution « essentiellement particulaire » ; séparateurs Vénissieux 1995 :
+> +14 % à -71 % sur gazole ; séparateur réservé aux zones à risque accidentel). **Rien
+> d'affirmé sur la pratique d'HCE.** Banc local (`vite dev --host 127.0.0.1`) : **11 212 car.**,
+> FAQ 7/7, lead « six » → « sept », lastmod + `llms.txt` 04/11. Build OK, `check:fige` OK,
+> `verif-lastmod` : seul écart connu `/`. Archive : bloc d'état du 04/10.
+> ✅ Vérifié en prod (`086ca80`, `success`) : `parking-voirie-pro` 11 212 car., FAQ 7/7,
+> `llms.txt` 04/11, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 04/11/2026
+
+| Contrôle | 04/11/2026 | vs 03/11 |
+|---|---|---|
+| Déploiement `main` (`34d4a0c`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `/realisations/*` 4 JSON-LD (WebPage du 03/11 en ligne) | +1 bloc ×4 |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+

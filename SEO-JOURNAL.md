@@ -8,6 +8,19 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **06/12/2026 — Déploiement OK** (`1fd340f` : statut GitHub `success`). Prod = dernier
+> commit. Contrôle `seo-technical` des 16 URLs du sitemap (curl Googlebot) : 16/16 en 200,
+> 1 H1, canonical = URL, JSON-LD tous valides, `og:image` partout, 0 `<img>` sans alt — rien à
+> corriger. Chantier (**technique**, après un jour contenu) : **cache des fichiers statiques
+> non hashés** — `/photos/*` et `/videos/*` (hero.mp4 2,0 Mo, transformation.mp4 1,5 Mo,
+> photos de l'accueil) servis en `max-age=0, must-revalidate` (défaut Vercel), revalidation à
+> chaque visite ; `/assets/*` déjà en `immutable`. Ajout d'une route Vercel dans
+> `vite.config.ts` (`vercel.config.routes`, même forme que la route `/assets/` de Nitro) :
+> `public, max-age=86400, stale-while-revalidate=604800` (pas d'`immutable` : noms non hashés,
+> une photo remplacée sous le même nom revient en 1 jour). `.vercel/output/config.json` vérifié :
+> route avant `handle: filesystem`. Aucun texte, Supabase ni dépendance touché (pas de lastmod,
+> `llms.txt`, IndexNow). Build OK, `check:fige` OK. Archive : état + positions du 04/11.
+
 > ✅ **04/12/2026 — Déploiement OK** (`de35105` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**contenu**, après un jour technique) : **`/realisations/cour-allee-privee`**
 > (lastmod 29/10, la plus ancienne) +1 Q/R **« Le plan local d'urbanisme peut-il limiter la
@@ -460,24 +473,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`e5dba9c`, `success`) : `@id` servi sur `/services/enrobe-a-chaud`,
 > `about` (2 services) sur `/realisations/parking-voirie-pro`, 16/16 en 200, IndexNow 16 URLs → 200.
 
-> ✅ **04/11/2026 — Déploiement OK** (`34d4a0c` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; les 4 `/realisations/*` servent bien 4 JSON-LD : WebPage du 03/11 en
-> ligne). Chantier (**contenu**, après un jour technique) : **`/realisations/parking-voirie-pro`**
-> (la plus maigre des réalisations, 8 468 car.) +1 Q/R **« Un parking en enrobé doit-il avoir
-> un séparateur d'hydrocarbures et un dossier « loi sur l'eau » ? »** (« hydrocarbure » n'était
-> sur le site que pour les taches sur cour ; « 2.1.5.0 » absent). Sources : doctrine 2.1.5.0 de
-> la préfecture du Var / DDTM (libellé de la rubrique cité verbatim : déclaration > 1 ha projet
-> + bassin amont intercepté, autorisation ≥ 20 ha ; attention particulière > 30 places ;
-> parking non revêtu compté) — présentée comme exemple départemental, pas comme règle du Jura ;
-> GRAIE, rendez-vous du 08/12/2004 à Annemasse (ruissellement < 5 mg/l, souvent < 1 mg/l
-> Grand Lyon ; pollution « essentiellement particulaire » ; séparateurs Vénissieux 1995 :
-> +14 % à -71 % sur gazole ; séparateur réservé aux zones à risque accidentel). **Rien
-> d'affirmé sur la pratique d'HCE.** Banc local (`vite dev --host 127.0.0.1`) : **11 212 car.**,
-> FAQ 7/7, lead « six » → « sept », lastmod + `llms.txt` 04/11. Build OK, `check:fige` OK,
-> `verif-lastmod` : seul écart connu `/`. Archive : bloc d'état du 04/10.
-> ✅ Vérifié en prod (`086ca80`, `success`) : `parking-voirie-pro` 11 212 car., FAQ 7/7,
-> `llms.txt` 04/11, IndexNow 16 URLs → 200.
-
 > 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
 > **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
 > bascule du 30/09/2026 (commit `f07b19f`). `hcebtp.com`, `www.hcebtp.com` et
@@ -649,6 +644,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 06/12/2026
+
+| Contrôle | 06/12/2026 | vs 04/12 |
+|---|---|---|
+| Déploiement `main` (`1fd340f`) | **`success`** (Vercel) | = |
+| Sitemap (16 URLs, curl Googlebot) | 16/16 en 200, 1 H1, canonical OK, JSON-LD valide, alt OK | = |
+| `cache-control` `/photos/`, `/videos/` | `max-age=0` → 1 j + SWR 7 j (après déploiement) | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : « Performances » 28 j, requêtes « enrobé Lons-le-Saunier »
+et « goudronnage cour Jura » (pages + impressions).
 
 ### Positions mesurées — 04/12/2026
 
@@ -979,18 +986,11 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions sur « enrobé Jura », « goudronnage » ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 04/11/2026
-
-| Contrôle | 04/11/2026 | vs 03/11 |
-|---|---|---|
-| Déploiement `main` (`34d4a0c`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `/realisations/*` 4 JSON-LD (WebPage du 03/11 en ligne) | +1 bloc ×4 |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 06/12/2026 — Cache navigateur de `/photos/*` et `/videos/*` : `max-age=0` → 1 jour + SWR 7 jours
+Route d'en-têtes dans `vercel.config.routes` (`vite.config.ts`). À vérifier en prod : `curl -I
+/videos/hero.mp4` → `public, max-age=86400, stale-while-revalidate=604800`, fichier toujours en 200.
 
 ### 04/12/2026 — `/realisations/cour-allee-privee` : Q/R PLU et surfaces imperméabilisées (L151-22, PLU de Lons)
 Q/R n° 7, FAQ 7/7, +3 sources (DRIEAT, justice.fr, règlement PLU Lons modif. 5). Règle Lons citée
@@ -1400,6 +1400,15 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 06/12/2026 — prime sur tout ce qui suit.**
+> ✅ Cache `/photos/` + `/videos/` (à vérifier en prod : en-tête 1 j + SWR, 200 ; si les
+> fichiers passent en 404 → retirer la route).
+> 1. Lundi 07/12 : veille (étape 6) + contenu : `/realisations/chantier-en-cours` (lastmod 31/10,
+>    la plus ancienne).
+> 2. Technique suivant : Hypothèse 01/12 (`iad1`) = décision Yanis ; favicons / `og-hce.jpg`
+>    encore en `max-age=0` (enjeu nul, laissés).
+> 3. Yanis : relevé Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 04/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R PLU / imperméabilisation sur `cour-allee-privee` (à vérifier en prod : FAQ 7/7, lastmod

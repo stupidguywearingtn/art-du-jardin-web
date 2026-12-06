@@ -20,6 +20,7 @@ et à compléter en fin de run.
 > une photo remplacée sous le même nom revient en 1 jour). `.vercel/output/config.json` vérifié :
 > route avant `handle: filesystem`. Aucun texte, Supabase ni dépendance touché (pas de lastmod,
 > `llms.txt`, IndexNow). Build OK, `check:fige` OK. Archive : état + positions du 04/11.
+> ✅ Vérifié en prod (`eda8450`, `success`) : `/videos/hero.mp4` et `/photos/*` → `public, max-age=86400, stale-while-revalidate=604800`, 200 ; `/assets/` toujours `immutable` ; slash final toujours 308 ; 16/16 pages en 200. Photo inexistante → 404 (`max-age=86400`, sans gravité).
 
 > ✅ **04/12/2026 — Déploiement OK** (`de35105` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**contenu**, après un jour technique) : **`/realisations/cour-allee-privee`**

@@ -24,6 +24,7 @@ et à compléter en fin de run.
 > le 22/10) ; source de densité « calculateur » non primaire. Lead « six » → « sept », +2
 > sources, `PAGE_UPDATED` + `llms.txt` 07/12 (Q/R + puce Pages). Build OK, `check:fige` OK.
 > Archive : état + positions du 06/11.
+> ✅ Vérifié en prod (`8a25a3d`, `success`) : Q/R servie, FAQPage 7/7, lastmod 2026-12-07 (page + sitemap), `llms.txt` 07/12, IndexNow 16 URLs → 200.
 
 > ✅ **06/12/2026 — Déploiement OK** (`1fd340f` : statut GitHub `success`). Prod = dernier
 > commit. Contrôle `seo-technical` des 16 URLs du sitemap (curl Googlebot) : 16/16 en 200,

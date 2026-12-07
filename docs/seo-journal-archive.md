@@ -5667,3 +5667,37 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
+<!-- Archivé le 07/12/2026 -->
+> ✅ **06/11/2026 — Déploiement OK** (`074ed2b` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs identiques au 04/11 ; pas de run le 05/11). Chantier
+> (**technique — données structurées**, après un jour contenu) : les 6 blocs `Service` de
+> `/services/*` reçoivent un `@id` stable (`…/services/<slug>#service`) ; le `WebPage` des
+> 4 `/realisations/*` gagne un `about` qui pointe vers ces `@id`, construit depuis
+> `RELATED_SERVICES` (le même tableau que la liste visible « Les prestations mises en
+> œuvre » : pas de lien de données sans lien visible). Pas de `name` dans `about` (le nom
+> fait foi sur la page du service ; les libellés de liens diffèrent de `schemaName`).
+> Accueil **non touché** (catalogue `hasOfferCatalog` : noms plus longs que les pages
+> service, y poser le même `@id` donnerait deux noms au même nœud). Banc local : texte servi
+> 16/16 identique à la prod, nombre de blocs inchangé, slug inconnu = Organization seul.
+> `lastmod` non modifié (pas de contenu). Build OK, `check:fige` OK. Archive : blocs d'état
+> du 05/10 et du 06/10.
+> ✅ Vérifié en prod (`e5dba9c`, `success`) : `@id` servi sur `/services/enrobe-a-chaud`,
+> `about` (2 services) sur `/realisations/parking-voirie-pro`, 16/16 en 200, IndexNow 16 URLs → 200.
+
+> 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
+> **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
+> bascule du 30/09/2026 (commit `f07b19f`). `hcebtp.com`, `www.hcebtp.com` et
+> `hcetp.com` **redirigent en 308** vers cet hôte, vérifié au `curl` le
+> 01/10/2026. La preview reste `hcebtp.lovable.app`.
+
+### Positions mesurées — 06/11/2026
+
+| Contrôle | 06/11/2026 | vs 04/11 |
+|---|---|---|
+| Déploiement `main` (`074ed2b`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, mêmes valeurs (accueil 5 537, contact 5 733) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions sur « enrobé Jura », « goudronnage » ; indexation de `/contact` et `/arnaque-goudronnage`.
+

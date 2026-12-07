@@ -360,7 +360,7 @@ const REAL_SAVOIR: Record<
   "chantier-en-cours": {
     heading:
       "Le jour de la pose d'enrobé : les questions qu'on se pose quand l'équipe est devant chez soi",
-    lead: "Ce dossier est consacré à HCE au travail, pendant la pose. C'est le moment où un client découvre un chantier qu'il n'avait vu que sur un devis : une équipe qui ne s'arrête pas, une odeur de bitume, une cour qu'on ne peut pas utiliser tout de suite, puis, une fois la cour finie, une ligne visible entre deux bandes. Voici six questions qui reviennent ce jour-là, avec les sources publiques qui y répondent.",
+    lead: "Ce dossier est consacré à HCE au travail, pendant la pose. C'est le moment où un client découvre un chantier qu'il n'avait vu que sur un devis : une équipe qui ne s'arrête pas, une odeur de bitume, une cour qu'on ne peut pas utiliser tout de suite, puis, une fois la cour finie, une ligne visible entre deux bandes. Voici sept questions qui reviennent ce jour-là, avec les sources publiques qui y répondent.",
     updated: PAGE_UPDATED["/realisations/chantier-en-cours"],
     qa: [
       {
@@ -386,6 +386,10 @@ const REAL_SAVOIR: Record<
       {
         q: "Pourquoi voit-on une ligne entre deux bandes d'enrobé, et est-ce un défaut ?",
         a: "Non, pas en soi : cette ligne est un joint, l'endroit où une bande d'enrobé frais rejoint une bande déjà posée, et une cour plus large qu'une bande de pose en compte forcément. Ce qui distingue un bon joint d'un mauvais n'est pas qu'on le voie, mais qu'il soit fermé, à niveau et aussi bien compacté que le reste. C'est un point de vigilance connu des chaussées, parce qu'il est naturellement plus faible : une présentation de Pierre Langlois, ingénieur au Laboratoire des chaussées, sur la confection des joints longitudinaux et transversaux (archive de Bitume Québec), chiffre la compacité d'un joint « de l'ordre de 4 à 10 % plus faible que le revêtement adjacent », et range parmi ses conséquences les dommages causés par l'eau et les fissures longitudinales. Les remèdes qu'elle décrit sont des gestes de pose : faire chevaucher les bandes de 25 à 50 mm, appliquer du liant d'accrochage sur le joint, compacter d'abord sur la bande chaude à 150 mm du joint puis repasser en chevauchant le joint de 150 mm, avec pour objectif une compacité à 1 à 2 % au plus de celle du revêtement voisin. Le bulletin technique du ministère des Transports du Québec consacré aux joints transversaux (vol. 7, n° 8, août 2002) ajoute qu'un joint transversal se forme dès un arrêt « d'une quinzaine de minutes ou plus » et qu'à la reprise « on épand du liant d'accrochage » avant de poser à nouveau — une raison de plus pour laquelle l'équipe évite de s'interrompre au milieu d'une bande. Ces documents visent les routes posées au finisseur ; sur une cour posée à la main, à 150 °C chez HCE, le principe est le même : moins il y a de reprises, mieux c'est, et celles qui restent se soignent. Ce qu'il faut regarder à la fin du chantier : un joint qui s'ouvre, une petite marche entre deux bandes, ou une ligne où l'eau stagne méritent d'être signalés au moment de la réception plutôt que découverts au premier hiver.",
+      },
+      {
+        q: "Comment vérifier que l'épaisseur d'enrobé prévue au devis a bien été posée ?",
+        a: "En rapprochant le poids d'enrobé livré de la surface couverte : chaque camion est pesé au départ de la centrale, son bon de livraison indique le tonnage, et ce tonnage divisé par la surface donne une quantité moyenne au mètre carré, donc une épaisseur moyenne. Le Guide technique sur la mise en place des enrobés bitumineux du ministère des Transports du Québec (édition 2009) pose la règle : « chaque camion doit être pesé lorsqu'il part de la centrale », et le bon de livraison mentionne le type d'enrobé, le tonnage, le numéro du camion et l'heure de la pesée. En France, le cahier des clauses techniques des voiries du département des Yvelines (livre 6, janvier 2012) contrôle l'épaisseur de la même façon, « par quantité moyenne par unité de surface ou par mesure directe », et demande sur chaque bon la masse du camion en charge, la masse à vide et la masse d'enrobé livrée. Pour passer du poids à l'épaisseur, il faut la masse volumique de l'enrobé compacté : de l'ordre de 2,3 à 2,4 tonnes par mètre cube — le bulletin technique du même ministère sur l'enrobé à matrice de pierre (vol. 9, n° 1, janvier 2004) relève des densités brutes de 2,32 à 2,40 sur ses chantiers d'essai. Cela fait environ 23 à 24 kg par mètre carré et par centimètre d'épaisseur : une couche de 5 cm représente de l'ordre de 115 à 120 kg/m², soit 11,5 à 12 tonnes pour une cour de 100 m². Ce calcul donne une moyenne et non l'épaisseur en chaque point — seule une mesure directe, par exemple un carottage, la donne — et il suppose une surface mesurée juste. Mais un écart franc se voit tout de suite : 3 cm posés au lieu de 5, c'est 40 % d'enrobé en moins sur les bons. C'est aussi pourquoi une épaisseur et une granulation écrites sur un devis détaillé se vérifient, alors qu'un prix « au mètre carré » sans épaisseur ne se vérifie pas (voir la page « Arnaque au goudronnage »). En pratique, demandez avant la pose à pouvoir consulter les bons de livraison du jour.",
       },
     ],
     sources: [
@@ -423,6 +427,16 @@ const REAL_SAVOIR: Record<
         label:
           "Les joints transversaux des revêtements bitumineux — bulletin technique vol. 7, n° 8, août 2002, ministère des Transports du Québec",
         url: "https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/bulletin-technique-dglc/Documents/2002/02-08.pdf",
+      },
+      {
+        label:
+          "CCTP Voiries, livre 6 « Matériaux traités aux liants hydrocarbonés à chaud », janvier 2012 — département des Yvelines (art. 6-2-A.4 et 6-3.2.3.2)",
+        url: "https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf",
+      },
+      {
+        label:
+          "Enrobé à matrice de pierre — bulletin technique vol. 9, n° 1, janvier 2004, ministère des Transports du Québec",
+        url: "https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/bulletin-technique-dglc/Documents/2004/04-01.pdf",
       },
     ],
   },

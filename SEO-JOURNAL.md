@@ -8,6 +8,23 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **07/12/2026 (lundi) — Déploiement OK** (`2ef33cc` : statut GitHub `success`). Prod =
+> dernier commit. Veille (voir Techniques : **clics AI Overviews/AI Mode dans Search Console
+> depuis le 01/12** ; core update de décembre pré-annoncée). Chantier (**contenu**, après un
+> jour technique) : **`/realisations/chantier-en-cours`** (lastmod 31/10, la plus ancienne) +1
+> Q/R **« Comment vérifier que l'épaisseur d'enrobé prévue au devis a bien été posée ? »**
+> (aucune Q/R du site ne couvrait tonnage / bons de livraison). Sources lues le 07/12 : guide
+> technique MTQ 2009 § 2.2 (« chaque camion doit être pesé lorsqu'il part de la centrale », bon =
+> type, tonnage, n° camion, heure) ; CCTP voiries des Yvelines livre 6 (janv. 2012, 6-2-A.4 bon
+> avec masses en charge / à vide / livrée ; 6-3.2.3.2 épaisseur « par quantité moyenne par unité
+> de surface ou par mesure directe ») ; MTQ bulletin vol. 9 n° 1 (janv. 2004, densités brutes
+> 2,32-2,40). Calcul affiché : ~23-24 kg/m²/cm, 5 cm ≈ 115-120 kg/m², 11,5-12 t pour 100 m² ;
+> 3 au lieu de 5 cm = −40 %. Rien affirmé sur une pratique d'HCE (« demandez à consulter les
+> bons »). **Écarté** : Q/R pose par temps froid/pluie (Q/R saisonnalité supprimée par le client
+> le 22/10) ; source de densité « calculateur » non primaire. Lead « six » → « sept », +2
+> sources, `PAGE_UPDATED` + `llms.txt` 07/12 (Q/R + puce Pages). Build OK, `check:fige` OK.
+> Archive : état + positions du 06/11.
+
 > ✅ **06/12/2026 — Déploiement OK** (`1fd340f` : statut GitHub `success`). Prod = dernier
 > commit. Contrôle `seo-technical` des 16 URLs du sitemap (curl Googlebot) : 16/16 en 200,
 > 1 H1, canonical = URL, JSON-LD tous valides, `og:image` partout, 0 `<img>` sans alt — rien à
@@ -458,27 +475,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`018f9b5`, `success`) : `maconnerie-generale` 9 583 car., FAQ 8/8,
 > `llms.txt` 07/11, IndexNow 16 URLs → 200.
 
-> ✅ **06/11/2026 — Déploiement OK** (`074ed2b` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs identiques au 04/11 ; pas de run le 05/11). Chantier
-> (**technique — données structurées**, après un jour contenu) : les 6 blocs `Service` de
-> `/services/*` reçoivent un `@id` stable (`…/services/<slug>#service`) ; le `WebPage` des
-> 4 `/realisations/*` gagne un `about` qui pointe vers ces `@id`, construit depuis
-> `RELATED_SERVICES` (le même tableau que la liste visible « Les prestations mises en
-> œuvre » : pas de lien de données sans lien visible). Pas de `name` dans `about` (le nom
-> fait foi sur la page du service ; les libellés de liens diffèrent de `schemaName`).
-> Accueil **non touché** (catalogue `hasOfferCatalog` : noms plus longs que les pages
-> service, y poser le même `@id` donnerait deux noms au même nœud). Banc local : texte servi
-> 16/16 identique à la prod, nombre de blocs inchangé, slug inconnu = Organization seul.
-> `lastmod` non modifié (pas de contenu). Build OK, `check:fige` OK. Archive : blocs d'état
-> du 05/10 et du 06/10.
-> ✅ Vérifié en prod (`e5dba9c`, `success`) : `@id` servi sur `/services/enrobe-a-chaud`,
-> `about` (2 services) sur `/realisations/parking-voirie-pro`, 16/16 en 200, IndexNow 16 URLs → 200.
-
-> 🔴 **DOMAINE — À LIRE AVANT TOUT (mis à jour le 01/10/2026).**
-> **Le site est servi sur `https://www.hcetp.com`** (sans le `b`), depuis la
-> bascule du 30/09/2026 (commit `f07b19f`). `hcebtp.com`, `www.hcebtp.com` et
-> `hcetp.com` **redirigent en 308** vers cet hôte, vérifié au `curl` le
-> 01/10/2026. La preview reste `hcebtp.lovable.app`.
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -645,6 +641,17 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 07/12/2026
+
+| Contrôle | 07/12/2026 | vs 06/12 |
+|---|---|---|
+| Déploiement `main` (`2ef33cc`) | **`success`** (Vercel) | = |
+| `/realisations/chantier-en-cours` | FAQ 6 → 7 (code) | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : nouveau rapport « IA générative » (clics + CTR depuis le
+01/12) — relever impressions/clics par page sur 28 j.
 
 ### Positions mesurées — 06/12/2026
 
@@ -976,18 +983,11 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 06/11/2026
-
-| Contrôle | 06/11/2026 | vs 04/11 |
-|---|---|---|
-| Déploiement `main` (`074ed2b`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, mêmes valeurs (accueil 5 537, contact 5 733) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions sur « enrobé Jura », « goudronnage » ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 07/12/2026 — `/realisations/chantier-en-cours` : Q/R vérifier l'épaisseur posée (bons de pesée ÷ surface)
+Q/R n° 7, FAQ 7/7, +2 sources (CCTP Yvelines livre 6, MTQ bulletin 2004). À vérifier en prod :
+FAQ 7/7, lastmod 2026-12-07, `llms.txt` 07/12 ; puis IndexNow.
 
 ### 06/12/2026 — Cache navigateur de `/photos/*` et `/videos/*` : `max-age=0` → 1 jour + SWR 7 jours
 Route d'en-têtes dans `vercel.config.routes` (`vite.config.ts`). À vérifier en prod : `curl -I
@@ -1401,6 +1401,16 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 07/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R épaisseur / bons de livraison sur `chantier-en-cours` (à vérifier en prod : FAQ 7/7,
+> lastmod 2026-12-07, `llms.txt` 07/12 ; puis IndexNow 16 URLs).
+> 1. Technique demain : contrôle `seo-technical` (ex. en-têtes, sitemap) ; Hypothèse 01/12
+>    (`iad1`) = décision Yanis.
+> 2. Contenu suivant : la plus ancienne = `/zone-intervention` (lastmod 11/11), puis
+>    `/arnaque-goudronnage` (13/11) — y renvoyer vers la Q/R épaisseur du 07/12.
+> 3. Core update de décembre pré-annoncée : ne rien changer « en réaction » pendant son déploiement.
+> 4. Yanis : rapport Search Console « IA générative » ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 06/12/2026 — prime sur tout ce qui suit.**
 > ✅ Cache `/photos/` + `/videos/` (à vérifier en prod : en-tête 1 j + SWR, 200 ; si les
@@ -3509,6 +3519,23 @@ récupérer sans rien réécrire. **Sans cette requête, le travail restait perd
 ---
 
 ## Techniques apprises
+
+### 07/12/2026 (lundi) — 📚 Search Console : clics et CTR des AI Overviews / AI Mode ; 📚 core update de décembre pré-annoncée
+- **Search Console ajoute clics + CTR au rapport « IA générative »** (AI Overviews et AI Mode
+  regroupés), annoncé le 01/12/2026, tous sites ; découpage page / pays / date / appareil, pas
+  par requête ni par fonctionnalité ; hors Search Labs et appli Gemini (The Keyword, 06/12/2026 :
+  https://www.thekeyword.co/news/search-console-ai-overviews-clicks). **Applicable** : c'est
+  LA mesure GEO qui manquait côté Google → demander à Yanis le relevé par page (quelles pages
+  du site sont citées dans les AI Overviews).
+- **Google pré-annonce une core update pour décembre 2026** (annonce du 24/11, « It's not
+  imminent ») ; part des AI Overviews avec un premier lien dans le premier tiers de la réponse :
+  76,8 % (21/09) → 51,8 % (20/11) selon Peec AI (PPC Land, 25/11/2026 :
+  https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/).
+  **Applicable** : pendant le déploiement, pas de modification « en réaction » ; comparer des
+  fenêtres de 7 j après la fin annoncée.
+- Méthode : pour une conversion poids → épaisseur, les bulletins MTQ donnent des densités brutes
+  mesurées (sources primaires) ; les « calculateurs » en ligne ne sont pas des sources.
+- Skills claude-seo / geo-seo-claude : pas re-vérifié (canal inutile, cf. 19/10).
 
 ### 30/11/2026 (lundi) — 📚 Core update de novembre 2026 terminée le 24/11 ; ⚙️ API Géorisques = donnée locale propre
 - **Core update de novembre 2026 : déploiement terminé le 24/11/2026** (~14 h 03 UTC, 13 j

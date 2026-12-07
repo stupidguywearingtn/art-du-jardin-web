@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 4 décembre 2026
+Dernière mise à jour : 7 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -596,6 +596,21 @@ en revanche, ne se donne pas par téléphone — un chantier d'enrobé se chiffr
 visite sur site, parce que la surface, l'accès des engins, l'état du support et l'évacuation
 de l'eau ne s'évaluent pas autrement.
 
+### Comment vérifier que l'épaisseur d'enrobé prévue au devis a bien été posée ?
+En rapprochant le tonnage livré de la surface couverte. Chaque camion est pesé au départ de la
+centrale et son bon de livraison indique le tonnage (guide technique 2009 du ministère des
+Transports du Québec, section 2.2) ; le CCTP voiries des Yvelines (livre 6, janvier 2012)
+contrôle l'épaisseur « par quantité moyenne par unité de surface ou par mesure directe ».
+Enrobé compacté : ~2,3 à 2,4 t/m³ (densités brutes 2,32-2,40, MTQ, bulletin vol. 9 n° 1, 2004),
+soit ~23-24 kg/m² par centimètre : 5 cm ≈ 115-120 kg/m², 11,5 à 12 t pour 100 m².
+C'est une moyenne (seul un carottage mesure l'épaisseur en un point) ; 3 cm au lieu de 5 =
+40 % d'enrobé en moins sur les bons. Une épaisseur écrite au devis détaillé se vérifie, un prix
+« au m² » sans épaisseur non. Demander avant la pose à consulter les bons de livraison du jour.
+Sources : https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/chaussees/Documents/guide-tech-enrobes-bitumineux.pdf ·
+https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf ·
+https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/bulletin-technique-dglc/Documents/2004/04-01.pdf
+Page : https://www.hcetp.com/realisations/chantier-en-cours
+
 ## Pages
 
 - [Accueil](https://www.hcetp.com/) : présentation d'HCE, services, réalisations,
@@ -752,7 +767,9 @@ de l'eau ne s'évaluent pas autrement.
   roues braquées à l'arrêt et les appuis étroits les premières semaines), et pourquoi une ligne
   se voit entre deux bandes (un joint : normal s'il est fermé, à niveau et compacté ; compacité
   d'un joint 4 à 10 % plus faible que le revêtement voisin selon P. Langlois, Laboratoire
-  des chaussées ; chevauchement 25-50 mm, liant d'accrochage sur le joint) — avec leurs sources.
+  des chaussées ; chevauchement 25-50 mm, liant d'accrochage sur le joint), et comment vérifier
+  l'épaisseur posée (tonnage des bons de livraison ÷ surface ; enrobé compacté ~2,3-2,4 t/m³,
+  soit ~23-24 kg/m² par cm : 5 cm ≈ 115-120 kg/m²) — avec leurs sources.
 - [Arnaque au goudronnage : les signes](https://www.hcetp.com/arnaque-goudronnage) :
   comment reconnaître l'offre de goudronnage faite sans rendez-vous « avec l'enrobé qui reste
   d'un chantier voisin » (prix bas, paiement immédiat, pas de devis écrit), l'alerte de la

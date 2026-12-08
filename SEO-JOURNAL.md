@@ -22,6 +22,7 @@ et à compléter en fin de run.
 > l'agence). Aucun texte public, Supabase, admin ni dépendance touché (pas de lastmod / `llms.txt`
 > / IndexNow). Build OK (balise présente dans le bundle SSR), `check:fige` OK. Archive : état +
 > positions du 07/11.
+> ✅ Vérifié en prod (`e741bec`, `success`) : `/demo` → 200 + `<meta name="robots" content="noindex, nofollow"/>` ; pages services toujours en 200.
 
 > ✅ **07/12/2026 (lundi) — Déploiement OK** (`2ef33cc` : statut GitHub `success`). Prod =
 > dernier commit. Veille (voir Techniques : **clics AI Overviews/AI Mode dans Search Console

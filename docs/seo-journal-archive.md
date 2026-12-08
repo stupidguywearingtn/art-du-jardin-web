@@ -5701,3 +5701,30 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions sur « enrobé Jura », « goudronnage » ; indexation de `/contact` et `/arnaque-goudronnage`.
 
+<!-- section d'origine : État des lieux -->
+> ✅ **07/11/2026 — Déploiement OK** (`5928665` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, mêmes valeurs qu'au 06/11). Chantier (**contenu**, après un jour
+> technique) : **`/services/maconnerie-generale`** (8 040, la plus maigre des services) +1 Q/R
+> **« Des pavés en béton tiennent-ils au gel et au sel de déneigement dans le Jura ? »**
+> (« déverglaçage » / option « D » absents de la page). Sources : référentiel NF 072 « Pavés
+> de voirie en béton » (CERIB / AFNOR Certification, rév. 2, juin 2016 : option « + D »,
+> annexe D de NF EN 1338, perte moyenne ≤ 1,0 kg/m², aucun individuel > 1,5 ; marquage
+> « T5 + D » ; option au choix du fabricant, non liée au climat) ; Météo-France Champagnole
+> (111,7 j de gel, déjà cité ailleurs) ; guide CERIB 2017 (pose sur mortier +5 à +30 °C).
+> **Rien d'affirmé sur les produits posés par HCE.** Banc local : **9 583 car.**, FAQ 8/8,
+> lastmod + `llms.txt` 07/11. Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu
+> `/`. Archive : bloc d'état du 07/10.
+> ✅ Vérifié en prod (`018f9b5`, `success`) : `maconnerie-generale` 9 583 car., FAQ 8/8,
+> `llms.txt` 07/11, IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 07/11/2026
+
+| Contrôle | 07/11/2026 | vs 06/11 |
+|---|---|---|
+| Déploiement `main` (`5928665`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, mêmes valeurs (maçonnerie 8 040, contact 5 733) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

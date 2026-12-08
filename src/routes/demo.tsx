@@ -14,6 +14,9 @@ export const Route = createFileRoute("/demo")({
     meta: [
       { title: "Démo — Éditeur visuel" },
       { name: "description", content: "Page de démo data-driven pour l'éditeur visuel." },
+      // Page technique de l'éditeur (contenu « web builder » sans rapport avec HCE) :
+      // hors index, pour ne pas brouiller l'entité HCE chez Google et les IA.
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
 });

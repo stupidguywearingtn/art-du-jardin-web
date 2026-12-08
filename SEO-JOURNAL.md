@@ -8,6 +8,21 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **08/12/2026 — Déploiement OK** (`a3f0297` : statut GitHub `success`). Prod = dernier
+> commit. Chantier (**technique**, après un jour contenu ; `seo-technical` + `geo-crawlers`) :
+> contrôle d'accès des robots et des routes hors sitemap. **Robots** : `robots.txt` `Allow: /` ;
+> Googlebot, bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot,
+> Google-Extended, CCBot, Applebot → tous **200**, même HTML (72 Ko) sur `/services/enrobe-a-chaud`
+> (aucun blocage Vercel). **Redirections** : http/apex/`hcebtp.com` → `https://www.hcetp.com` en
+> 308 (max 2 sauts) ; 404 propres. **Trouvé** : `/demo` (page de démo de l'éditeur visuel, H1
+> « Construisez votre site avec l'IA », image Unsplash) servie en **200 et indexable** sur le
+> domaine du client — hors sitemap, aucun lien interne, mais découvrable (contenu hors sujet qui
+> brouille l'entité HCE). **Corrigé** : `robots: noindex, nofollow` dans le `head` de
+> `src/routes/demo.tsx` (comme `/signin`, `/reset-password`). Page non supprimée (outil de
+> l'agence). Aucun texte public, Supabase, admin ni dépendance touché (pas de lastmod / `llms.txt`
+> / IndexNow). Build OK (balise présente dans le bundle SSR), `check:fige` OK. Archive : état +
+> positions du 07/11.
+
 > ✅ **07/12/2026 (lundi) — Déploiement OK** (`2ef33cc` : statut GitHub `success`). Prod =
 > dernier commit. Veille (voir Techniques : **clics AI Overviews/AI Mode dans Search Console
 > depuis le 01/12** ; core update de décembre pré-annoncée). Chantier (**contenu**, après un
@@ -461,21 +476,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`e1f7d80`, `success`) : 0 « 2 km de Cize » servi (maçonnerie,
 > bordures-murets, `llms.txt`), IndexNow 16 URLs → 200.
 
-> ✅ **07/11/2026 — Déploiement OK** (`5928665` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, mêmes valeurs qu'au 06/11). Chantier (**contenu**, après un jour
-> technique) : **`/services/maconnerie-generale`** (8 040, la plus maigre des services) +1 Q/R
-> **« Des pavés en béton tiennent-ils au gel et au sel de déneigement dans le Jura ? »**
-> (« déverglaçage » / option « D » absents de la page). Sources : référentiel NF 072 « Pavés
-> de voirie en béton » (CERIB / AFNOR Certification, rév. 2, juin 2016 : option « + D »,
-> annexe D de NF EN 1338, perte moyenne ≤ 1,0 kg/m², aucun individuel > 1,5 ; marquage
-> « T5 + D » ; option au choix du fabricant, non liée au climat) ; Météo-France Champagnole
-> (111,7 j de gel, déjà cité ailleurs) ; guide CERIB 2017 (pose sur mortier +5 à +30 °C).
-> **Rien d'affirmé sur les produits posés par HCE.** Banc local : **9 583 car.**, FAQ 8/8,
-> lastmod + `llms.txt` 07/11. Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu
-> `/`. Archive : bloc d'état du 07/10.
-> ✅ Vérifié en prod (`018f9b5`, `success`) : `maconnerie-generale` 9 583 car., FAQ 8/8,
-> `llms.txt` 07/11, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -642,6 +642,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 08/12/2026
+
+| Contrôle | 08/12/2026 | vs 07/12 |
+|---|---|---|
+| Déploiement `main` (`a3f0297`) | **`success`** (Vercel) | = |
+| Robots IA + moteurs (10 user-agents) | 10/10 en 200, même HTML | 🆕 1ʳᵉ mesure |
+| `/demo` | 200 indexable → `noindex, nofollow` (code) | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable ; PageSpeed API : quota épuisé) | — |
+
+Pas d'accès Search Console. **Yanis** : Indexation › Pages — `/demo` apparaît-il parmi les
+pages indexées ? (si oui, il sortira seul après passage de Googlebot ; sinon rien à faire).
 
 ### Positions mesurées — 07/12/2026
 
@@ -973,18 +985,11 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 07/11/2026
-
-| Contrôle | 07/11/2026 | vs 06/11 |
-|---|---|---|
-| Déploiement `main` (`5928665`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, mêmes valeurs (maçonnerie 8 040, contact 5 733) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 08/12/2026 — `/demo` (démo de l'éditeur, hors sujet) passé en `noindex, nofollow`
+À vérifier en prod : `curl -A Googlebot https://www.hcetp.com/demo | grep robots` →
+`noindex, nofollow`, page toujours en 200.
 
 ### 07/12/2026 — `/realisations/chantier-en-cours` : Q/R vérifier l'épaisseur posée (bons de pesée ÷ surface)
 Q/R n° 7, FAQ 7/7, +2 sources (CCTP Yvelines livre 6, MTQ bulletin 2004). À vérifier en prod :
@@ -1402,6 +1407,16 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 08/12/2026 — prime sur tout ce qui suit.**
+> ✅ `/demo` en `noindex, nofollow` (à vérifier en prod : balise servie, 200).
+> ✅ Accès robots IA/moteurs contrôlé (10/10 en 200) : inutile de refaire avant un changement
+> Vercel (pare-feu, « Bot Protection »).
+> 1. Contenu demain : `/zone-intervention` (lastmod 11/11, la plus ancienne), puis
+>    `/arnaque-goudronnage` (13/11) — y renvoyer vers la Q/R épaisseur du 07/12.
+> 2. Core update de décembre : ne rien changer « en réaction » pendant son déploiement.
+> 3. Yanis : Search Console (rapport « IA générative », `/demo` indexé ?) ; Hypothèse 01/12
+>    (`iad1`) ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 07/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R épaisseur / bons de livraison sur `chantier-en-cours` (à vérifier en prod : FAQ 7/7,

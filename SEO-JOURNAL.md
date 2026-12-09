@@ -21,6 +21,7 @@ et à compléter en fin de run.
 > source départementale primaire trouvée) ; permission de voirie Ain (règlement introuvable).
 > Lead complété, +2 sources, `PAGE_UPDATED` + `llms.txt` 09/12. Banc local (`vite dev`) : FAQ
 > 6/6, sitemap lastmod 2026-12-09. Build OK, `check:fige` OK. Archive : état + positions du 08/11.
+> ✅ Vérifié en prod (`e91b8e9`, `success`) : FAQ 6/6, lastmod 2026-12-09 (sitemap), `llms.txt` 09/12, IndexNow envoyé.
 
 > ✅ **08/12/2026 — Déploiement OK** (`a3f0297` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**technique**, après un jour contenu ; `seo-technical` + `geo-crawlers`) :

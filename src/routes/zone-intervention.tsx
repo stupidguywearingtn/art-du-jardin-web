@@ -84,7 +84,7 @@ const COMMUNES = [
  */
 const SAVOIR = {
   heading: "Ce qu'on nous demande sur la zone d'intervention",
-  lead: "Une zone d'intervention se résume d'habitude à une liste de villes, ce qui ne renseigne sur rien. Voici les chiffres réels, mesurés sur les référentiels publics de l'État : à quelle distance et à quelle altitude se trouvent les six communes repères de la zone, pourquoi l'altitude pèse plus lourd que le kilométrage sur un chantier d'enrobé, quels mois sont effectivement compromis et à quel endroit, à qui demander l'autorisation quand la cour débouche sur une route départementale, et ce qu'il faut faire si votre commune n'est pas dans la liste.",
+  lead: "Une zone d'intervention se résume d'habitude à une liste de villes, ce qui ne renseigne sur rien. Voici les chiffres réels, mesurés sur les référentiels publics de l'État : à quelle distance et à quelle altitude se trouvent les six communes repères de la zone, pourquoi l'altitude pèse plus lourd que le kilométrage sur un chantier d'enrobé, quels mois sont effectivement compromis et à quel endroit, ce que les stations météo des deux extrémités de la zone ajoutent à ce tableau, à qui demander l'autorisation quand la cour débouche sur une route départementale, et ce qu'il faut faire si votre commune n'est pas dans la liste.",
   updated: PAGE_UPDATED["/zone-intervention"],
   qa: [
     {
@@ -98,6 +98,10 @@ const SAVOIR = {
     {
       q: "Quels mois de l'année sont réellement compromis, et à quel endroit ?",
       a: "Décembre, janvier et février partout ; mars et novembre en altitude seulement — et c'est mars qui fait la bascule. Le détail mensuel des normales 1991-2020 le montre sans ambiguïté. À la station de Champagnole (537 m), le gel touche 21,8 jours en janvier, 20,9 en février et 20,4 en décembre, puis encore 17,9 jours en mars et 9,0 jours en avril, et il n'est pas tout à fait nul en mai (1,4 jour) : la saison franchement hivernale y dure cinq mois pleins. À la station de Lons-le-Saunier (298 m), les mêmes mois comptent 14,0, 11,3 et 13,1 jours de gel, et mars n'en compte plus que 5,6. Le mois qui reste hivernal à 537 mètres est donc déjà praticable 240 mètres plus bas — c'est là que se joue l'écart, pas au cœur de l'hiver où les deux sont bloqués. Deux chiffres empêchent toutefois de conclure que « plaine » veut dire « sans contrainte » : Lons-le-Saunier relève tout de même 10,3 jours par an où la température ne repasse pas au-dessus de 0 °C de toute la journée, et 1,5 jour par an à -10 °C ou moins. À Champagnole, ce dernier chiffre monte à 10,0 jours, et 35,2 jours par an descendent à -5 °C ou moins. La conséquence pratique est la même des deux côtés mais elle ne tombe pas au même moment : un projet décidé à l'automne se planifie souvent pour le printemps suivant, et ce décalage est plus long en altitude qu'en plaine. Ce n'est pas un délai commercial, c'est le climat local. La période se cale avec vous au moment du devis, qui est établi après une visite sur site.",
+    },
+    {
+      q: "Le climat est-il le même à Saint-Claude et à Bourg-en-Bresse, aux deux bouts de la zone ?",
+      a: "Non, et l'écart est plus grand que l'altitude seule ne le laisse prévoir. Les deux stations Météo-France situées aux extrémités de la zone, à 53 kilomètres l'une de l'autre, le chiffrent sur leurs normales : à Saint-Claude (indicatif 39478004, altitude 580 m), 99,4 jours de gel par an et 1 869,2 mm de précipitations ; à Ceyzériat (indicatif 01072001, altitude 260 m), commune voisine de Bourg-en-Bresse, 65,4 jours de gel et 1 032,6 mm. Soit 34 jours de gel et près de 840 millimètres d'eau d'écart chaque année. Mois par mois, mars compte encore 14,4 jours de gel à Saint-Claude contre 9,9 à Ceyzériat, et novembre 12,3 contre 6,8. Deux comparaisons montrent pourtant que l'altitude ne suffit pas à prédire le climat d'un chantier. La station de Saint-Claude, 43 mètres plus haut que celle de Champagnole, compte 12,3 jours de gel de moins par an (99,4 contre 111,7), mais 296 millimètres de pluie de plus. Et celle de Ceyzériat, 38 mètres plus bas que celle de Lons-le-Saunier, compte 13,5 jours de gel de plus (65,4 contre 51,9). Quant aux journées où il gèle du matin au soir, elles sont presque aussi rares aux deux bouts de la zone : 8,0 par an à Saint-Claude, 8,9 à Ceyzériat. La situation du lieu — fond de vallée, plateau, plaine ouverte — compte donc autant que son altitude : c'est la station la plus proche du chantier qu'il faut lire, pas une règle générale. Les normales de Saint-Claude portent sur 1991-2020 ; celles de Ceyzériat, station plus récente, sur 1994-2020 pour les températures et les précipitations. Fiches climatologiques Météo-France éditées le 6 juin 2026.",
     },
     {
       q: "Dans le Jura, à qui demander l'autorisation de raccorder sa cour à une route départementale ?",
@@ -128,6 +132,16 @@ const SAVOIR = {
       label:
         "Météo-France — fiche climatologique de LONS LE SAUNIER (39), indicatif 39362001, altitude 298 m, normales 1991-2020, éditée le 6 juin 2026",
       url: "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_39362001.pdf",
+    },
+    {
+      label:
+        "Météo-France — fiche climatologique de ST CLAUDE (39), indicatif 39478004, altitude 580 m, normales 1991-2020, éditée le 6 juin 2026",
+      url: "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_39478004.pdf",
+    },
+    {
+      label:
+        "Météo-France — fiche climatologique de CEYZERIAT_SAPC (01), indicatif 01072001, altitude 260 m, normales 1994-2020 (températures, précipitations), éditée le 6 juin 2026",
+      url: "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_01072001.pdf",
     },
     {
       label:

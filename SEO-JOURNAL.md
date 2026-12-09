@@ -8,6 +8,20 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **09/12/2026 — Déploiement OK** (`386ee94` : statut GitHub `success`). Prod = dernier
+> commit. Chantier (**contenu**, après un jour technique) : **`/zone-intervention`** (lastmod
+> 11/11, la plus ancienne) +1 Q/R **« Le climat est-il le même à Saint-Claude et à
+> Bourg-en-Bresse, aux deux bouts de la zone ? »** — le côté Ain n'avait aucune donnée propre.
+> Sources lues le 09/12 : fiches Météo-France ST CLAUDE 39478004 (580 m, 1991-2020 : 99,4 j de
+> gel, 1 869,2 mm, mars 14,4, Tx≤0 8,0) et CEYZERIAT_SAPC 01072001 (260 m, près de Bourg,
+> 1994-2020 : 65,4 j, 1 032,6 mm, mars 9,9, Tx≤0 8,9), éditées le 06/06/2026 ; 53 km entre les
+> deux stations. **Constat publié** : l'altitude seule ne prédit pas (Saint-Claude gèle 12,3 j
+> de moins que Champagnole à +43 m ; Ceyzériat 13,5 j de plus que Lons à −38 m). Aucune cause
+> affirmée au-delà de « situation du lieu ». **Écarté** : Q/R barrières de dégel du Jura (aucune
+> source départementale primaire trouvée) ; permission de voirie Ain (règlement introuvable).
+> Lead complété, +2 sources, `PAGE_UPDATED` + `llms.txt` 09/12. Banc local (`vite dev`) : FAQ
+> 6/6, sitemap lastmod 2026-12-09. Build OK, `check:fige` OK. Archive : état + positions du 08/11.
+
 > ✅ **08/12/2026 — Déploiement OK** (`a3f0297` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**technique**, après un jour contenu ; `seo-technical` + `geo-crawlers`) :
 > contrôle d'accès des robots et des routes hors sitemap. **Robots** : `robots.txt` `Allow: /` ;
@@ -460,23 +474,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`9cc4500`, `success`) : `/contact` 7 314 car., FAQ 5/5, `llms.txt`
 > 09/11 (cartes.gouv.fr servi), IndexNow 16 URLs → 200.
 
-> ✅ **08/11/2026 — Déploiement OK** (`e2c963c` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; `maconnerie-generale` 9 583 : Q/R du 07/11 en ligne). Chantier
-> (**technique — cohérence factuelle**, après un jour contenu) : la distance station
-> Météo-France de Champagnole ↔ Cize est tranchée. Station 39097003 : 46°45'24"N / 5°53'09"E
-> (relu sur la fiche climatologique, data.gouv). Siège géocodé par la BAN (Géoplateforme,
-> `40 Avenue Etienne Lamy 39300 Cize`, score 0,95) : 46,7235 / 5,9188 → **4,5 km** ;
-> centroïde de Cize → 4,8 km. Le « 2 km » était faux depuis les deux points : remplacé par
-> « à moins de 5 km » (formule déjà servie sur `/zone-intervention` et `enrobe-a-chaud`) dans
-> 2 Q/R de `/services/*` (maçonnerie, bordures-murets) et 2 passages de `llms.txt`. Marqueur
-> « Cize · Siège » de la carte : centroïde → adresse du siège (46,7234 / 5,9186, = JSON-LD et
-> `/contact`). `lastmod` non touché (correction de 2 mots). Build OK, `check:fige` OK.
-> Archive : blocs d'état 07-08/10 + positions 05, 07, 08/10.
-> 🆕 Relevé : la carte affiche « 120 / 85 / 42 / 38 / 95 / 67 chantiers réalisés » par ville
-> (`InteractiveMap.tsx`) — **chiffres sans source connue**, non touchés (voir Hypothèses 08/11).
-> ✅ Vérifié en prod (`e1f7d80`, `success`) : 0 « 2 km de Cize » servi (maçonnerie,
-> bordures-murets, `llms.txt`), IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -643,6 +640,17 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 09/12/2026
+
+| Contrôle | 09/12/2026 | vs 08/12 |
+|---|---|---|
+| Déploiement `main` (`386ee94`) | **`success`** (Vercel) | = |
+| `/zone-intervention` | FAQ 5 → 6 (banc) | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : « Performances » 28 j, requête « enrobé Ain » / « enrobé
+Bourg-en-Bresse » — impressions de `/zone-intervention` (base avant/après la Q/R du 09/12).
 
 ### Positions mesurées — 08/12/2026
 
@@ -975,18 +983,11 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 08/11/2026
-
-| Contrôle | 08/11/2026 | vs 07/11 |
-|---|---|---|
-| Déploiement `main` (`e2c963c`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maçonnerie 9 583 (Q/R du 07/11 en ligne) | +1 543 maçonnerie |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 09/12/2026 — `/zone-intervention` : Q/R climat des deux extrémités (Saint-Claude / Ceyzériat)
+Q/R n° 4, FAQ 6/6, +2 sources Météo-France. À vérifier en prod : FAQ 6/6, lastmod 2026-12-09,
+`llms.txt` 09/12 ; puis IndexNow.
 
 ### 08/12/2026 — `/demo` (démo de l'éditeur, hors sujet) passé en `noindex, nofollow`
 À vérifier en prod : `curl -A Googlebot https://www.hcetp.com/demo | grep robots` →
@@ -1408,6 +1409,15 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 09/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R climat Saint-Claude / Ceyzériat sur `/zone-intervention` (à vérifier en prod : FAQ 6/6,
+> lastmod 2026-12-09, `llms.txt` 09/12 ; puis IndexNow 16 URLs).
+> 1. Technique demain (alternance) : contrôle `seo-technical` ou `seo-schema` au choix.
+> 2. Contenu suivant : `/arnaque-goudronnage` (lastmod 13/11) — y renvoyer vers la Q/R épaisseur
+>    du 07/12 (`/realisations/chantier-en-cours`).
+> 3. Core update de décembre : ne rien changer « en réaction ».
+> 4. Yanis : Search Console (impressions `/zone-intervention` sur « enrobé Ain ») ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 08/12/2026 — prime sur tout ce qui suit.**
 > ✅ `/demo` en `noindex, nofollow` (à vérifier en prod : balise servie, 200).

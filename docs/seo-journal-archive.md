@@ -5728,3 +5728,33 @@ impressions sur « enrobé Jura », « goudronnage » ; indexation de `/contact`
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+<!-- section d'origine : État des lieux -->
+> ✅ **08/11/2026 — Déploiement OK** (`e2c963c` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; `maconnerie-generale` 9 583 : Q/R du 07/11 en ligne). Chantier
+> (**technique — cohérence factuelle**, après un jour contenu) : la distance station
+> Météo-France de Champagnole ↔ Cize est tranchée. Station 39097003 : 46°45'24"N / 5°53'09"E
+> (relu sur la fiche climatologique, data.gouv). Siège géocodé par la BAN (Géoplateforme,
+> `40 Avenue Etienne Lamy 39300 Cize`, score 0,95) : 46,7235 / 5,9188 → **4,5 km** ;
+> centroïde de Cize → 4,8 km. Le « 2 km » était faux depuis les deux points : remplacé par
+> « à moins de 5 km » (formule déjà servie sur `/zone-intervention` et `enrobe-a-chaud`) dans
+> 2 Q/R de `/services/*` (maçonnerie, bordures-murets) et 2 passages de `llms.txt`. Marqueur
+> « Cize · Siège » de la carte : centroïde → adresse du siège (46,7234 / 5,9186, = JSON-LD et
+> `/contact`). `lastmod` non touché (correction de 2 mots). Build OK, `check:fige` OK.
+> Archive : blocs d'état 07-08/10 + positions 05, 07, 08/10.
+> 🆕 Relevé : la carte affiche « 120 / 85 / 42 / 38 / 95 / 67 chantiers réalisés » par ville
+> (`InteractiveMap.tsx`) — **chiffres sans source connue**, non touchés (voir Hypothèses 08/11).
+> ✅ Vérifié en prod (`e1f7d80`, `success`) : 0 « 2 km de Cize » servi (maçonnerie,
+> bordures-murets, `llms.txt`), IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 08/11/2026
+
+| Contrôle | 08/11/2026 | vs 07/11 |
+|---|---|---|
+| Déploiement `main` (`e2c963c`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maçonnerie 9 583 (Q/R du 07/11 en ligne) | +1 543 maçonnerie |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

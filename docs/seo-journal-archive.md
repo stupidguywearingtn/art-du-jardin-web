@@ -5758,3 +5758,34 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+## Archivé le 10/12/2026 (état + positions du 09/11/2026)
+
+<!-- section d'origine : État des lieux -->
+> ✅ **09/11/2026 — Déploiement OK** (`25d76aa` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; maçonnerie 9 592, correction « moins de 5 km » du 08/11 en ligne).
+> Lundi : veille (voir « Techniques apprises »). Chantier (**contenu**, après un jour
+> technique) : **`/contact`** (5 733, la plus maigre hors accueil) +1 Q/R **« Comment mesurer
+> la surface de sa cour ou de son chemin avant de demander un devis ? »** (le formulaire
+> demande longueur × largeur ; rien sur le site n'aidait à les obtenir). Contenu : calcul
+> rectangle / découpage triangles / bande pour un chemin, outils « Mesurer une surface » et
+> « Mesurer une distance » de **cartes.gouv.fr** (IGN, inauguré le 25/06/2026, successeur du
+> Géoportail — vérifié sur ign.fr et l'aide cartes.gouv.fr), limites (arbres, cadastre = toute
+> la parcelle), case « Je ne connais pas les dimensions » du formulaire, surface remesurée à la
+> visite. **Aucun prix, aucun délai.** Banc local : **7 314 car.**, FAQ 5/5, lead « Quatre » →
+> « Cinq », lastmod + `llms.txt` 09/11. Build OK, `check:fige` OK, `verif-lastmod` : seul
+> écart connu `/`. Archive : « Chantiers faits » des 04-08/10.
+> ✅ Vérifié en prod (`9cc4500`, `success`) : `/contact` 7 314 car., FAQ 5/5, `llms.txt`
+> 09/11 (cartes.gouv.fr servi), IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 09/11/2026
+
+| Contrôle | 09/11/2026 | vs 08/11 |
+|---|---|---|
+| Déploiement `main` (`25d76aa`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maçonnerie 9 592 (correction du 08/11 en ligne) | +9 maçonnerie |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.

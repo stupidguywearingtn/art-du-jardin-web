@@ -194,6 +194,25 @@ export const Route = createFileRoute("/")({
         }),
       },
       {
+        /* 10/12/2026 : WebSite, absent jusqu'ici. C'est ce que Google lit en
+           premier pour choisir le « nom du site » affiché au-dessus de chaque
+           résultat (doc « Site names » : WebSite sur la page d'accueil, `name`
+           + `alternateName`). Noms repris de ce qui est déjà publié : « HCE »
+           (og:site_name, titres) et « HCE SARL » (legalName, mentions légales).
+           Pas de SearchAction : le site n'a pas de moteur de recherche interne. */
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://www.hcetp.com/#website",
+          name: "HCE",
+          alternateName: ["HCE SARL", "hcetp.com"],
+          url: "https://www.hcetp.com/",
+          inLanguage: "fr-FR",
+          publisher: { "@id": "https://www.hcetp.com/#business" },
+        }),
+      },
+      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",

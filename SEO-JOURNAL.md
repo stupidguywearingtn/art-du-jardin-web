@@ -8,6 +8,20 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **10/12/2026 — Déploiement OK** (`11790e4` : statut GitHub `success`). Prod = dernier
+> commit. Chantier (**technique**, après un jour contenu ; `seo-schema`) : audit des JSON-LD
+> servis sur les 16 URLs du sitemap (script : parse, `@context`, URLs absolues, ancien domaine,
+> fil d'Ariane ↔ canonical, FAQPage ↔ FAQ visible). **Tout est propre** : 0 erreur de parse,
+> 0 URL relative, 0 `hcebtp`, 15/15 FAQPage = FAQ visible, fils d'Ariane = canonical.
+> **Trouvé** : aucun nœud `WebSite` nulle part — c'est ce que Google lit en premier pour le
+> « nom du site » affiché au-dessus des résultats. **Ajouté** sur l'accueil
+> (`src/routes/index.tsx`) : `WebSite` `#website`, `name` « HCE », `alternateName`
+> [« HCE SARL », « hcetp.com »], `url`, `inLanguage`, `publisher` → `#business`. Pas de
+> `SearchAction` (pas de recherche interne). Aucun texte visible touché (pas de lastmod /
+> `llms.txt` / IndexNow). **Noté, non touché** : `#business` est typé `Organization` (root) et
+> `HomeAndConstructionBusiness` (accueil, provider des services) — sous-type, fusion valide.
+> Build OK (`#website` dans le bundle SSR), `check:fige` OK. Archive : état + positions du 09/11.
+
 > ✅ **09/12/2026 — Déploiement OK** (`386ee94` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**contenu**, après un jour technique) : **`/zone-intervention`** (lastmod
 > 11/11, la plus ancienne) +1 Q/R **« Le climat est-il le même à Saint-Claude et à
@@ -459,22 +473,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`a5c667f`, `success`) : enrobé 13 463 / finitions 11 394 car. (= banc),
 > H2 question servi, plus de « devis pour vous avez un projet », IndexNow 16 URLs → 200.
 
-> ✅ **09/11/2026 — Déploiement OK** (`25d76aa` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; maçonnerie 9 592, correction « moins de 5 km » du 08/11 en ligne).
-> Lundi : veille (voir « Techniques apprises »). Chantier (**contenu**, après un jour
-> technique) : **`/contact`** (5 733, la plus maigre hors accueil) +1 Q/R **« Comment mesurer
-> la surface de sa cour ou de son chemin avant de demander un devis ? »** (le formulaire
-> demande longueur × largeur ; rien sur le site n'aidait à les obtenir). Contenu : calcul
-> rectangle / découpage triangles / bande pour un chemin, outils « Mesurer une surface » et
-> « Mesurer une distance » de **cartes.gouv.fr** (IGN, inauguré le 25/06/2026, successeur du
-> Géoportail — vérifié sur ign.fr et l'aide cartes.gouv.fr), limites (arbres, cadastre = toute
-> la parcelle), case « Je ne connais pas les dimensions » du formulaire, surface remesurée à la
-> visite. **Aucun prix, aucun délai.** Banc local : **7 314 car.**, FAQ 5/5, lead « Quatre » →
-> « Cinq », lastmod + `llms.txt` 09/11. Build OK, `check:fige` OK, `verif-lastmod` : seul
-> écart connu `/`. Archive : « Chantiers faits » des 04-08/10.
-> ✅ Vérifié en prod (`9cc4500`, `success`) : `/contact` 7 314 car., FAQ 5/5, `llms.txt`
-> 09/11 (cartes.gouv.fr servi), IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -641,6 +639,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 10/12/2026
+
+| Contrôle | 10/12/2026 | vs 09/12 |
+|---|---|---|
+| Déploiement `main` (`11790e4`) | **`success`** (Vercel) | = |
+| JSON-LD 16 URLs (parse, URLs, FAQ, fil d'Ariane) | 0 erreur ; `WebSite` absent → ajouté (code) | 🆕 1ʳᵉ mesure |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : test des résultats enrichis sur l'accueil après
+déploiement (le `WebSite` doit apparaître sans erreur) ; nom du site affiché dans Google =
+« HCE » ou « hcetp.com » ?
 
 ### Positions mesurées — 09/12/2026
 
@@ -973,18 +983,11 @@ impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-interve
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
-### Positions mesurées — 09/11/2026
-
-| Contrôle | 09/11/2026 | vs 08/11 |
-|---|---|---|
-| Déploiement `main` (`25d76aa`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maçonnerie 9 592 (correction du 08/11 en ligne) | +9 maçonnerie |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
-
 ## Chantiers faits
+
+### 10/12/2026 — Accueil : nœud `WebSite` (nom du site) ajouté au JSON-LD
+Audit `seo-schema` des 16 URLs : propre. À vérifier en prod : `curl -s https://www.hcetp.com/ |
+grep -c '"WebSite"'` → 1.
 
 ### 09/12/2026 — `/zone-intervention` : Q/R climat des deux extrémités (Saint-Claude / Ceyzériat)
 Q/R n° 4, FAQ 6/6, +2 sources Météo-France. À vérifier en prod : FAQ 6/6, lastmod 2026-12-09,
@@ -1410,6 +1413,14 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 10/12/2026 — prime sur tout ce qui suit.**
+> ✅ JSON-LD audité (16/16 propres) ; `WebSite` ajouté sur l'accueil (à vérifier en prod).
+> 1. Contenu demain : `/arnaque-goudronnage` (lastmod 13/11) — y renvoyer vers la Q/R épaisseur
+>    du 07/12 (`/realisations/chantier-en-cours`).
+> 2. Technique suivant : pas besoin de refaire l'audit JSON-LD avant un nouveau type de page.
+> 3. Core update de décembre : ne rien changer « en réaction ».
+> 4. Yanis : Search Console (nom du site, impressions `/zone-intervention`) ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 09/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R climat Saint-Claude / Ceyzériat sur `/zone-intervention` (à vérifier en prod : FAQ 6/6,

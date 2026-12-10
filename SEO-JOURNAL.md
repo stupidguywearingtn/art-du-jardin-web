@@ -21,6 +21,7 @@ et à compléter en fin de run.
 > `llms.txt` / IndexNow). **Noté, non touché** : `#business` est typé `Organization` (root) et
 > `HomeAndConstructionBusiness` (accueil, provider des services) — sous-type, fusion valide.
 > Build OK (`#website` dans le bundle SSR), `check:fige` OK. Archive : état + positions du 09/11.
+> ✅ Vérifié en prod (`0ba6c32`, `success`) : 1 nœud `WebSite` servi sur l'accueil.
 
 > ✅ **09/12/2026 — Déploiement OK** (`386ee94` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**contenu**, après un jour technique) : **`/zone-intervention`** (lastmod

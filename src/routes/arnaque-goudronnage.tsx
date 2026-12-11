@@ -34,6 +34,10 @@ import { PAGE_UPDATED } from "@/lib/lastmod";
  *   et le premier paragraphe qui la suit y répond en 2-3 phrases. C'est ce
  *   premier paragraphe — et lui seul — qui est repris dans le `FAQPage`.
  *
+ * 11/12/2026 : section « prix-m2 » (prix au m² sans épaisseur, 23-24 kg/m²/cm),
+ * chiffres repris des sources déjà citées sur `chantier-en-cours` et
+ * `enrobe-a-chaud` — ne pas y ajouter de prix HCE (aucun prix en ligne).
+ *
  * Contrainte de rendu (14 et 15/09/2026) : tout est statique, aucun appel
  * Supabase, aucun `useEffect`.
  */
@@ -89,6 +93,16 @@ const SECTIONS: Section[] = [
       "Une attestation d'assurance décennale absente du devis, ou promise « pour plus tard ».",
       "Le paiement demandé avant la fin des travaux, en liquide, ou le jour même de la signature.",
       "L'urgence : « c'est maintenant ou jamais », « l'enrobé va refroidir », « on repart ce soir ».",
+    ],
+  },
+  {
+    id: "prix-m2",
+    label: "Le prix au m²",
+    q: "Pourquoi un prix au mètre carré sans épaisseur doit-il alerter ?",
+    r: "Parce que l'enrobé sort de la centrale à la tonne, et qu'à surface égale une couche de 2 cm contient deux fois et demie moins de matière qu'une couche de 5 cm. Un enrobé compacté pèse de l'ordre de 23 à 24 kg par mètre carré et par centimètre d'épaisseur : 5 cm représentent environ 115 à 120 kg/m², soit 11,5 à 12 tonnes pour une cour de 100 m². Un prix « au mètre carré » qui ne dit pas l'épaisseur ne permet donc ni de comparer deux offres, ni de vérifier ce qui a été posé.",
+    suite: [
+      "Le calcul part de la masse volumique d'un enrobé compacté, de l'ordre de 2,3 à 2,4 tonnes par mètre cube : le bulletin technique du ministère des Transports du Québec consacré à l'enrobé à matrice de pierre (vol. 9, n° 1, janvier 2004) relève des densités brutes de 2,32 à 2,40 sur ses chantiers d'essai. Une couche de 1 cm sur 1 m², c'est 0,01 m³, donc 23 à 24 kg. Pour une couche de roulement courante en béton bitumineux semi-grenu, la fiche technique du conseil départemental de la Meuse donne une épaisseur moyenne de 5 à 8 cm selon la granularité, et un minimum de 4 à 5 cm. Un « goudronnage » vendu au mètre carré sans épaisseur écrite peut donc cacher une couche de 2 ou 3 cm : rien ne le montre le jour de la pose, tout se voit au premier hiver.",
+      "Ce rapport entre poids et surface est aussi ce qui permet de contrôler un chantier. Chaque camion d'enrobé est pesé au départ de la centrale et son bon de livraison indique le tonnage, comme le prévoit le guide technique 2009 du ministère des Transports du Québec sur la mise en place des enrobés ; ce tonnage divisé par la surface couverte donne une épaisseur moyenne. Une équipe qui dit poser « l'enrobé qui reste d'un chantier voisin » ne peut rattacher aucun tonnage livré à votre cour : rien ne permet alors de savoir ce qui a été posé.",
     ],
   },
   {
@@ -152,6 +166,21 @@ const SOURCES = [
     label:
       "Institut national de la consommation — attestations d'assurance jointes aux devis et factures (article L243-2 du code des assurances), depuis le 1er juillet 2016",
     url: "https://www.inc-conso.fr/node/9118",
+  },
+  {
+    label:
+      "Enrobé à matrice de pierre — bulletin technique vol. 9, n° 1, janvier 2004, ministère des Transports du Québec (densités brutes 2,32 à 2,40)",
+    url: "https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/bulletin-technique-dglc/Documents/2004/04-01.pdf",
+  },
+  {
+    label:
+      "Conseil départemental de la Meuse — fiche technique « Béton Bitumineux Semi Grenu (BBSG) » : épaisseurs de la couche de roulement",
+    url: "https://www.meuse.fr/fileadmin/medias/ARBORESCENCE/VOTRE_DEPARTEMENT/AGIT_POUR_VOUS/Routes_et_deplacements/entretien_des_routes_departementales/Technique_BBSG.pdf",
+  },
+  {
+    label:
+      "Guide technique sur la mise en place des enrobés bitumineux, édition 2009 — ministère des Transports du Québec (pesée des camions, bons de livraison)",
+    url: "https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/chaussees/Documents/guide-tech-enrobes-bitumineux.pdf",
   },
   {
     label: "Annuaire des entreprises (service officiel de l'État) — fiche de HCE, SIREN 521683573",
@@ -343,6 +372,19 @@ function ArnaqueGoudronnage() {
                   {p}
                 </p>
               ))
+            )}
+            {s.id === "prix-m2" && (
+              /* 11/12/2026 : lien retour vers la Q/R « épaisseur » du 07/12, qui renvoyait déjà ici. */
+              <p className={P} style={P_STYLE}>
+                Le calcul complet, avec ses limites — c'est une moyenne, et seul un carottage mesure
+                l'épaisseur en un point —, est détaillé dans le dossier{" "}
+                <Link to="/realisations/$slug" params={{ slug: "chantier-en-cours" }} className={LIEN}>
+                  chantier en cours
+                </Link>
+                , à la question sur la vérification de l'épaisseur posée. En pratique : demandez
+                une épaisseur et une granulation écrites au devis, puis, le jour de la pose, à
+                consulter les bons de livraison.
+              </p>
             )}
             {s.id === "loi" && (
               <p className={P} style={P_STYLE}>

@@ -5789,3 +5789,325 @@ impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+<!-- archivé le 11/12/2026 — section d'origine : Positions mesurées -->
+### Positions mesurées — 10/11/2026
+
+| Contrôle | 10/11/2026 | vs 09/11 |
+|---|---|---|
+| Déploiement `main` (`d65ec0d`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; contact 7 314 (Q/R du 09/11 en ligne) | +1 581 contact |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact` et `/arnaque-goudronnage`.
+
+<!-- archivé le 11/12/2026 — section d'origine : Chantiers faits (10/11/2026 et avant) -->
+### 10/11/2026 — `/services/*` : H2 génériques → questions ciblées + réponse directe ; phrases du gabarit réparées
+H2 prestations / méthode par service (ex. « Quels travaux d'enrobé à chaud et de goudronnage
+HCE réalise-t-elle ? », « Comment HCE prépare-t-elle un terrain avant l'enrobé ? ») ; CTA et
+`alt` sur `schemaName ?? title`. `services.$slug.tsx` seul.
+
+### 09/11/2026 — `/contact` : Q/R « mesurer la surface de sa cour avant un devis »
+Q/R n° 4 (avant « vraie entreprise »), FAQPage = FAQ visible (même tableau), 2 sources
+ajoutées (aide cartes.gouv.fr « Utiliser les outils de mesure » ; IGN 19/10/2026). 5 733 → 7 314 car.
+
+### 08/11/2026 — Distance station de Champagnole ↔ Cize : « 2 km » → « moins de 5 km »
+Mesure : siège (BAN) 4,5 km, centroïde 4,8 km de la station 39097003. 2 Q/R
+`services.$slug.tsx` + 2 passages `llms.txt`. Carte : marqueur siège sur l'adresse géocodée.
+
+### 07/11/2026 — `/services/maconnerie-generale` : Q/R pavés, gel et sel (option « D »)
+8 040 → 9 583 car. (banc local), FAQ 7 → 8. Référentiel NF 072 (CERIB, 2016) + Météo-France
+Champagnole + guide CERIB 2017. Lead, lastmod et `llms.txt` au 07/11.
+
+### 06/11/2026 — JSON-LD : `@id` sur les `Service`, `about` sur les `/realisations/*`
+`services.$slug.tsx` : `"@id": …/services/<slug>#service`. `realisations.$slug.tsx` : `about`
+= `RELATED_SERVICES` → `@id` + `url`. Texte servi inchangé. Accueil laissé tel quel.
+
+### 04/11/2026 — `/realisations/parking-voirie-pro` : Q/R eaux pluviales et séparateur d'hydrocarbures
+
+8 468 → 11 212 car. (banc local), FAQ 7/7. Rubrique 2.1.5.0 (doctrine préfecture du Var) +
+GRAIE 2004 (efficacité des séparateurs). Lastmod et `llms.txt` au 04/11.
+
+### 02/11/2026 — `/realisations/preparation-terrassement` : Q/R fond de forme argileux et détrempé
+Question de saison (terrassement en automne jurassien), absente du site. Réponse directe (on
+ne remblaie pas dessus), trois issues, limites vérifiables du traitement à la chaux (essai
+NF P94-100, pas sur terre végétale, pas sous 5 °C), renvoi au devis détaillé. FAQ 5 → 6,
+2 sources ajoutées. 8 359 → 10 703 car. (banc local).
+
+### 01/11/2026 — Maillage : `/services/maconnerie-generale` passe de 2 à 6 pages entrantes
+Ajouts (avec raison affichée, règle `VOIR_AUSSI`) : `enrobe-a-chaud` et `finitions-soignees`
+(« Les prestations qui vont avec ») ; phrases de renvoi de `/zone-intervention` et `/contact`.
+Banc local (`vite dev`) : 1 lien sur chacune, `enrobe-a-chaud` 12 809 → 12 937, `finitions`
+10 918 → 11 039, `zone` 8 762 → 8 784, `contact` 5 711 → 5 733. Pas de `lastmod` touché
+(liens seuls). **Non fait** : `RELATED_SERVICES["cour-allee-privee"]` ne liste pas la
+maçonnerie alors que `maconnerie-generale` renvoie vers ce dossier pour ses photos de
+pavés — voir Hypothèses.
+
+### 31/10/2026 — `/realisations/chantier-en-cours` : Q/R joint entre deux bandes d'enrobé
+Question réelle de fin de chantier (ligne visible entre deux bandes), absente du site.
+Réponse directe (normal si fermé, à niveau, compacté), pourquoi c'est un point faible
+(Langlois), gestes de pose, lien avec la Q/R « pourquoi l'équipe ne s'arrête pas », quoi
+signaler à la réception. FAQ 5 → 6, 2 sources ajoutées.
+
+### 29/10/2026 — `/realisations/cour-allee-privee` : Q/R racines d'arbre sous une allée
+Question réelle (allée bombée/fissurée en ligne depuis un arbre), absente du site. Réponse
+directe, mécanisme (contact racine/revêtement), parades testées (Smiley 2008, limites de
+l'essai dites), droit de voisinage (art. 671/673), conséquence chantier (se traite au
+décaissement). Placée en dernière Q/R. FAQ 5 → 6, 2 sources ajoutées.
+
+### 28/10/2026 — Maillage : `/contact` et `/mentions-legales` liés depuis les 4 `/realisations/*`
+Fichier `realisations.$slug.tsx`, composant `SeeAlso` (servi dans l'état de chargement **et**
+la page complète). Ne rien ajouter au CTA bas pour les robots : il est client seul. Après ce
+run, `/contact` est lié depuis les 15 autres URLs indexables.
+
+### 27/10/2026 — `/services/preparation-terrain` : Q/R gel et dégel du sol sous une cour
+Question saisonnière réelle (cour qui se soulève / se fissure après l'hiver), absente du
+site. Réponse directe en tête (c'est le sol qui gèle, pas l'enrobé), mécanisme lentilles
+de glace → perte de portance au dégel, critère de gélivité chiffré, ordre de grandeur de
+profondeur de gel (côté suisse, daté 1958, explicitement présenté comme tel), remèdes
+(matériaux non gélifs, couper l'eau → lien drainage/pentes), barrières de dégel comme
+repère connu. Placée après « compacter par couches ». FAQ 7 → 8, 2 sources.
+
+### 26/10/2026 — Maillage : `/contact` et `/mentions-legales` liés depuis les pieds de page simplifiés
+
+Avant : `/contact` (page NAP officielle créée le 24/10) n'avait qu'un lien entrant (pied de
+page de l'accueil). Après : liée depuis 11 pages (6 services, zone, hub réalisations,
+mentions légales, arnaque, + accueil). `/mentions-legales` gagne aussi un lien depuis les
+6 services, la zone, le hub et `/contact`. Fichiers : `services.$slug.tsx`,
+`zone-intervention.tsx`, `realisations.index.tsx`, `mentions-legales.tsx`,
+`arnaque-goudronnage.tsx`, `contact.tsx`. Reste : les 4 `/realisations/*` n'ont pas de pied
+de page (ne pas en inventer un sans valider le rendu).
+
+### 25/10/2026 — `/services/bordures-murets` : Q/R drainage d'un muret de soutènement
+Question réelle (mur qui pousse / bombe après la pluie), absente du site. Réponse directe,
+puis causes de sinistres (AQC 2011), dispositif complet (AQC 2022), rôle limité des
+barbacanes, rejet chez le voisin, pluviométrie de Champagnole déjà sourcée sur la page.
+Placée en 2ᵉ position (juste après « À quoi sert un muret »). FAQ 5 → 6, 2 sources.
+
+### 24/10/2026 — `/contact` : une URL officielle et stable pour le NAP
+Idée de la veille du 19/10 (bloc de réponse Google « page contact d'une entreprise »).
+Fichier `src/routes/contact.tsx`, modèle `zone-intervention`. Contenu propre, pas une
+copie du pied de page : homonymie Cize avec distance calculée, graphie « 40 B » du
+registre, informations à préparer (alignées sur les 3 étapes réelles du formulaire),
+vérification d'identité. Sources : annuaire-entreprises, recherche-entreprises (geo
+INSEE 08/09), geo.api.gouv.fr.
+
+### 23/10/2026 — `/realisations/chantier-en-cours` : Q/R « liquide noir avant l'enrobé » (couche d'accrochage)
+Question réelle du jour de la pose, absente du site (0 occurrence « accrochage »). Réponse
+directe en tête, puis rôle (coller les couches), ~0,25 kg/m² de bitume résiduel, surface
+propre et sèche, météo, pelage / décollement par plaque si mauvaise liaison (MTQ 2002),
+délai entre accrochage et enrobé, tenue à la fatigue (Bitume Québec 2008), consigne
+pratique (ne pas marcher dessus). Placée en 2ᵉ position (après « pourquoi l'équipe ne
+s'arrête pas »). FAQ 4 → 5, 2 sources ajoutées. Banc local 5 596 → 7 445 car.
+
+### 22/10/2026 — Cohérence après la suppression client du 22/10 : renvoi mort sur `/mentions-legales`, `lastmod`
+`/mentions-legales` (section « Réutilisation ») annonçait que devis, arrhes, acompte et
+délai d'exécution étaient traités sur l'accueil, lien `hash="faq"` : faux depuis la
+suppression et ancre inexistante → phrase retirée (pas de nouveau renvoi : le client ne
+veut pas de bloc juridique devis/acompte/délais). Banc local : 8 351 → 8 247 car.
+`PAGE_UPDATED` `/` et `/mentions-legales` → 22/10 ; `llms.txt` daté 22/10. Aucune
+autre référence au bloc supprimé (`avant-signature` : 0 ; `llms.txt` propre).
+
+### 21/10/2026 — `/realisations/parking-voirie-pro` : Q/R bornes de recharge
+Requête réelle d'un gérant qui refait son parking, non couverte. Réponse directe en
+tête (« souvent des fourreaux, à poser avant l'enrobé »), puis : rénovation importante
+= ≥ 25 % de la valeur hors foncier, parc > 10 places → 20 % pré-équipées dont 2 % PMR,
+1 place PMR équipée, conduits ≥ 100 mm (L113-12, R113-6) ; existant non résidentiel
+> 20 places → 1 point + 1 par tranche de 20 depuis le 01/01/2025, ex. 95 places = 4
+(L113-13) ; exclusions PME / coût > 7 % (L113-14). Rien n'est affirmé sur une
+prestation électrique d'HCE. Lead « cinq » → « six questions », source ajoutée.
+
+### 20/10/2026 — Meta descriptions : 10 pages ramenées sous 160 caractères
+
+Avant (prod) → après (banc local) : `enrobe-a-chaud` 173→152, `maconnerie-generale`
+168→153, `drainage-pentes` 196→149, `bordures-murets` 174→150,
+`finitions-soignees` 184→153, `zone-intervention` 239→140, `realisations` 179→151,
+`realisations/preparation-terrassement` 161→149, `mentions-legales` 248→154,
+`arnaque-goudronnage` 232→146 (mot-clé « Arnaque au goudronnage » mis en tête).
+Mot-clé + zone gardés en début de phrase, aucune promesse nouvelle, `150°C` /
+« posé à la main » / « devis détaillé » / « garantie décennale » conservés. Gain
+attendu : extrait non tronqué (pas un facteur de position). Les 5 autres déjà ≤ 159.
+
+### 19/10/2026 — `/services/maconnerie-generale` : Q/R pose des pavés sous voiture, et pavés vs dalles
+Page la plus maigre du site (5 726 car.). Deux Q/R ajoutées, sourcées sur le
+guide de pose CERIB/FIB (juillet 2017) : **lit de sable 3 cm ± 1, sable 0/4 ou
+0/6,3, joints 2-4 mm, damage plaque vibrante, butée obligatoire, sable stabilisé
+75-100 kg/m³** ; **dalles non damées, joints ≥ 5 mm, pose sur mortier limitée au
+trafic T5**. Rien n'est affirmé sur la pratique propre d'HCE au-delà de l'existant.
+FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajoutée,
+`PAGE_UPDATED` + lastmod 19/10, `llms.txt` 19/10 (+2 Q/R). Banc local : 5 726 →
+**8 013 car.** Build OK, `check:fige` OK.
+
+### 18/10/2026 — Images de l'accueil : ~16 Mo de PNG bruts → WebP (~1,7 Mo)
+
+- Constat : `optimizeImage.ts` disait « /photos déjà léger » — faux pour 5 PNG
+  (2,5-3,3 Mo) et un JPEG (1 Mo) servis bruts sur l'accueil et `maconnerie-generale`.
+- Fait : `convert -strip -resize 1600x1600> -quality 78 -define webp:method=6`
+  (cartes « matière » à 900 px de large), originaux gardés, 6 défauts de code
+  pointés vers `.webp` (`index.tsx`, `services.$slug.tsx`), commentaire corrigé.
+- Non fait (volontairement) : `width`/`height` sur les `<img>` — elles sont toutes
+  dans des conteneurs dimensionnés (`absolute inset-0` / `aspect-*`), pas de CLS
+  attendu ; pas de passage par `wsrv.nl` (garde les images sur le domaine).
+- ✅ Vérifié en prod le 18/10 : 6 `.webp` en 200 et référencés dans le HTML.
+
+### 17/10/2026 — `/services/drainage-pentes` : Q/R « où envoyer l'eau » et « caniveau à grille »
+
+- **Pourquoi** : page service la plus maigre après maçonnerie (5 856 car.) ; les
+  questions « rejeter l'eau de sa cour dans la rue / le réseau » et « quel
+  caniveau devant un garage » n'étaient traitées nulle part.
+- **Fait** : 2 Q/R, réponse directe en tête. Eau : C. civ. art. 641 et 681 (fiche
+  CAUE 13), réponse du ministère de l'Intérieur au JO Sénat du 2/06/2016 (question
+  J.-L. Masson), art. L2224-10 CGCT cité ; renvoi au zonage pluvial / règlement de
+  la mairie, puits perdu limité aux eaux pluviales (cohérent avec la Q/R du 15/10).
+  Caniveau : NF EN 1433 (A 15 → F 900, charge d'essai en kN) ; usages selon le
+  tableau Hauraton (traduits, sans guillemets), y compris la nuance « allées
+  domestiques en A 15 » ; aucun chiffre de pose inventé. 3 sources ajoutées.
+- Lead de la page complété ; `PAGE_UPDATED` → 17/10 (lastmod 2026-10-17 vérifié au
+  banc) ; `llms.txt` → 17/10 (+2 Q/R, description de la page complétée).
+- Banc local (handler Vercel/Nitro importé, `vite preview` ne sert pas les routes :
+  500) : 200, 9 557 car., FAQPage 7 = 7 Q/R visibles ; 14 autres URLs inchangées.
+- Archivage : Positions + Chantier du 16/09 → `docs/seo-journal-archive.md`.
+
+### 16/10/2026 — `/services/finitions-soignees` : Q/R « sel de déneigement » et « tache de gazole / huile »
+
+- **Pourquoi** : avant l'hiver, requêtes réelles d'entretien jamais traitées
+  (aucune occurrence de « déneig », « sel », « huile » dans les Q/R du site).
+- **Fait** : 2 Q/R, réponse directe en tête. Sel : essai Cerema (Ginoux,
+  séminaire CCLEAR, 3/02/2015) — BBTM 0/10, 7 j à 18 °C, eau saturée 400 g/L ;
+  rs/R ≈ 0,91 vs r/R ≈ 0,75 ; 3 limites dites (pas de gel, imbibition plus
+  forte, rien sur béton/pavés) ; renvoi aux vrais risques (lame trop basse, neige
+  entassée sans exutoire). Gazole/huile : MTQ Info DGLC vol. 9 n° 12 (déc. 2004),
+  citations verbatim vérifiées, portée (moment de la pose) dite ; 3 réflexes.
+  Aucun chiffre non sourcé. 3 sources ajoutées (dont fiche Météo-France
+  Champagnole, 111,7 j de gel déjà cité ailleurs).
+- `PAGE_UPDATED` → 16/10 (lastmod sitemap 2026-10-16 vérifié), `llms.txt` → 16/10
+  (+2 Q/R sourcées, description de la page complétée).
+- Banc local (handler Nitro) : 200, 2 Q/R visibles, FAQPage 7 = 7 Q/R visibles.
+- Archivage : Positions + Chantier du 15/09 → `docs/seo-journal-archive.md`.
+
+### 15/10/2026 — `/services/preparation-terrain` : Q/R « puits perdu » et « enrochement »
+
+- **Constat** : « Puits perdus » et « Enrochement » listés dans les prestations,
+  jamais expliqués (seule mention : « puits perdu » en fin de Q/R drainage).
+- **Fait** : 2 Q/R (réponse directe en tête, H2/Q formulés comme une question à
+  une IA). Puits perdu = eaux pluviales seulement ; citation de l'art. 13 de
+  l'arrêté du 7/09/2009 (rejet d'eaux usées, même traitées, interdit en puisard /
+  puits perdu ; puits d'infiltration = eaux traitées, autorisé par la commune sur
+  étude hydrogéologique) ; PLU / périmètre de captage renvoyés à la mairie.
+  Enrochement : principe, drainant, emprise, mêmes vérifications qu'un mur,
+  bureau d'études au-delà — **aucun chiffre** (pas de source). Source ajoutée :
+  version consolidée de l'arrêté (préfecture du Doubs).
+- `PAGE_UPDATED` → 15/10 (lastmod sitemap suit), `llms.txt` → 15/10.
+- Banc local (handler Nitro) : 200, 2 Q/R visibles, FAQPage 7 items = FAQ visible.
+- Archivage : Positions + Chantier du 14/09 → `docs/seo-journal-archive.md`.
+
+### 14/10/2026 — Aperçu de partage et entité locale : fin de l'image Lovable, `HomeAndConstructionBusiness`, 301
+
+- **Constat (prod)** : `og:image`/`twitter:image` de l'accueil et de toutes les
+  pages hors `/services/*` = capture 1920×1080 d'une **ancienne preview
+  Lovable** (`pub-…r2.dev/…lovable.app-….png`, 1,9 Mo) : finisseur au premier
+  plan, accroche tronquée « de père en f… ». C'est l'image vue sur WhatsApp,
+  Facebook, LinkedIn et candidate pour les moteurs. `twitter:title/description`
+  répétaient l'accueil sur chaque page.
+- **Fait** : `public/og-hce.jpg` (recadrage 1200×630 de
+  `assets/enrobe-a-chaud-allee.jpg`, vraie photo, 324 Ko) ; `twitter:card`
+  → `summary_large_image` ; `twitter:title/description/image` retirés (X lit
+  les `og:*` propres à chaque page). Les `/services/*` gardent leur photo.
+- JSON-LD accueil : `@type` `HomeAndConstructionBusiness` (sous-type de
+  `LocalBusiness`, même `@id #business`), `image`, `hasOfferCatalog` = 6
+  `Offer`→`Service` avec URL, **aucun prix**. `provider` des services aligné.
+- `/services/garantie-sav` : `statusCode: 301` (partait en 307 temporaire).
+- Pas de changement de contenu visible → ni `PAGE_UPDATED` ni `llms.txt`.
+- Banc local (handler Nitro appelé directement) : og:image 3 cas OK, JSON-LD
+  OK, 301 OK. Build OK, `check:fige` OK.
+- **Contenu écarté après vérification** : les Q/R « autorisation d'urbanisme
+  pour terrasser » et « réutiliser la terre » existent déjà sur
+  `/realisations/preparation-terrassement` — ne pas les redoubler sur
+  `/services/preparation-terrain`. **Avant tout nouveau Q/R : `grep -n 'q: "'
+  src/routes/*.tsx`.**
+- Archivage : Positions + Chantier du 13/09 → `docs/seo-journal-archive.md`.
+
+### 13/10/2026 — Balises `<title>` des six `/services/*` : de génériques à ciblées (requête + zone)
+
+- **Constat (mesure prod)** : les 6 services servaient `<title>{H1} — HCE · Jura
+  & Ain` ; « goudronnage », « terrassement », « bordures béton » absents des
+  titres ; `finitions-soignees` avait pour `<title>` (et nom JSON-LD `Service` /
+  `BreadcrumbList`) l'accroche « Vous avez un projet d'aménagement de cour en
+  enrobé ». Le `<title>` est le signal on-page le plus fort et ce que Google
+  affiche dans la SERP.
+- **Fait** : champ obligatoire `seoTitle` (+ `og:title`), et `schemaName`
+  optionnel pour le JSON-LD de `finitions-soignees` (« Finition soignée
+  d'enrobé », formule validée par le client). Titres : « Terrassement et
+  préparation de terrain — Jura & Ain | HCE », « Enrobé à chaud, goudronnage de
+  cour — Jura & Ain | HCE », « Pavage, dallage et médaillons dans l'enrobé —
+  Jura | HCE », « Drainage et pentes d'une cour en enrobé — Jura & Ain | HCE »,
+  « Bordures béton et murets de soutènement — Jura & Ain | HCE », « Finition
+  soignée d'une cour en enrobé — Jura & Ain | HCE » (54-58 car.).
+- **Non touché** : H1 visibles (dont l'accroche de `finitions-soignees`, à
+  soumettre au client — voir 21/09), contenu, `PAGE_UPDATED` (pas de « mise à
+  jour » affichée pour un simple titre), `llms.txt` (couvrait déjà goudronnage).
+- Banc local : build OK, `check:fige` OK, FAQ 11/11, 6 titres servis vérifiés.
+- Archivage : Positions + Chantier du 12/09 → `docs/seo-journal-archive.md`.
+- **Non fait, à proposer** : H1 de l'accueil = « HCE » seul (aucun mot métier).
+  Le changer touche le visuel du héros → à valider par Yanis, pas de texte caché.
+
+### 12/10/2026 — `/realisations/chantier-en-cours` : 373 → 5 604 car. servis (banc local), bloc « le jour de la pose »
+
+- **Pourquoi** : dernière page maigre du site, seule URL sans date ni FAQ.
+  Angle sans rien inventer sur un chantier précis : les 4 questions d'un
+  client le jour de la pose (aucune n'était couverte ailleurs — vérifié par
+  la liste des `q:` du dépôt).
+- **Q/R** : (1) pourquoi l'équipe ne s'arrête pas — 150 °C posé à la main ;
+  guide MTQ Québec 2009 : compactage impossible < 85 °C, < 10 min insuffisant ;
+  (2) fumées de bitume — CIRC 2011 groupe 2B (exposition **professionnelle**),
+  INRS : irritantes, plus de fumées quand la température monte ; (3) quoi
+  préparer chez soi (conseils, aucune promesse au nom de HCE) ; (4) quand
+  marcher/rouler sur l'enrobé neuf — pas de chiffre (aucune source primaire
+  FR trouvée), explication thermoplastique + renvoi GPA art. 1792-6.
+- `REAL_SAVOIR` (section + `FAQPage` 4/4), `PAGE_UPDATED` → lastmod
+  2026-10-12 (**15/15 URLs avec lastmod**), `llms.txt` 12 octobre 2026,
+  commentaires `lastmod.ts`/`sitemap` mis à jour. Build OK, `check:fige` OK.
+- Archivage : Positions + Chantier du 11/09 → `docs/seo-journal-archive.md`.
+- ✅ Vérifié en prod (`f80869e`, `success` ~80 s) : 5 604 car., FAQ 4/4,
+  lastmod 15/15, `llms.txt` 12 octobre, IndexNow 15 URLs → 200, rendu mobile
+  propre (capture Playwright).
+- 🔴 **Découverte : la galerie de ce dossier est VIDE en prod** (« Aucune
+  photo dans cette catégorie pour le moment », 0 image ; `cour-allee-privee`
+  en a 23). Le lead disait « les photos de cette page montrent… » → corrigé
+  dans un 2ᵉ commit, ainsi que la meta description qui promettait des photos.
+  **Action client : ajouter des photos de pose dans « Chantier en cours » via
+  l'admin** (ou retirer la carte de la galerie). Pas touché à la base.
+
+### 11/10/2026 — `/arnaque-goudronnage` : nouvelle page (10 646 car. servis au banc local), 15ᵉ URL du sitemap
+
+- **Pourquoi** : requête réelle (« arnaque goudronnage », « faux bitumeurs »)
+  que le site ne couvrait que par une Q/R de droit dans `cour-allee-privee`.
+- **Contenu** : 6 H2 en questions, chacun suivi d'une réponse directe de 2-3
+  phrases reprise à l'identique dans le `FAQPage` (6/6 au `verif-faq.mjs`) :
+  le procédé, les signes (liste de 7 + signes techniques : 150 °C, rouleau,
+  fondation), vérifier une entreprise (Annuaire des entreprises, attestation
+  décennale jointe au devis — L243-2 code des assurances, modèle arrêté du
+  05/01/2016, attestations émises depuis le 01/07/2016), la loi (renvoi vers
+  `cour-allee-privee` pour L221-10/L221-18 ; exception d'urgence L221-28
+  seulement si sollicitée ; abus de faiblesse L121-8 à L121-10, 3 ans /
+  375 000 €), après coup (rétractation, SignalConso, plainte, 17), et les
+  preuves vérifiables de HCE (SIREN/SIRET, adresse Cize, fixe, créée en 2012,
+  devis détaillé, garantie décennale).
+- **Sources** : France Bleu Berry (alerte gendarmerie Indre), DGCCRF
+  20/02/2024, INC (L243-2), Annuaire des entreprises, UFC-Que Choisir,
+  SignalConso. ⚠️ **Aucune alerte gendarmerie Jura/Ain retrouvée en source
+  primaire** : la page ne prétend pas que le procédé sévit localement.
+- **Rien promis au nom du client** (pas de « HCE ne démarche jamais »).
+- JSON-LD : `BreadcrumbList`, `Article` (author/publisher → `#business`),
+  `FAQPage`. `lastmod` 2026-10-11 ; `llms.txt` mis à jour (11 octobre 2026).
+- **Maillage** : lien en pied de page de l'accueil (13 526 → 13 579 car.) et
+  dans « Sur le même chantier » de `/services/enrobe-a-chaud` (12 633 → 12 761) ;
+  la page lie vers enrobé, préparation, `cour-allee-privee`, réalisations,
+  zone, mentions légales.
+- Banc local : build OK, `check:fige` OK, `verif-lastmod` 15 URLs cohérentes
+  dont 14 avec lastmod. ⚠️ Au banc local l'hydratation client plante (variables
+  Supabase absentes du runner) — c'est l'environnement, pas la page ; le SSR
+  est complet. **Rendu visuel à vérifier en prod.**
+- Archivage : entrées « Positions » et « Chantiers faits » du 07 au 10/09
+  déplacées dans `docs/seo-journal-archive.md` (8 000 → ~7 450 lignes).

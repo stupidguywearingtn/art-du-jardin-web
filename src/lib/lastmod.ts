@@ -43,7 +43,7 @@ export const PAGE_UPDATED = {
   "/realisations/parking-voirie-pro": { iso: "2026-12-02", label: "2 décembre 2026" },
   "/realisations/preparation-terrassement": { iso: "2026-11-30", label: "30 novembre 2026" },
   "/mentions-legales": { iso: "2026-10-22", label: "22 octobre 2026" },
-  "/arnaque-goudronnage": { iso: "2026-11-13", label: "13 novembre 2026" },
+  "/arnaque-goudronnage": { iso: "2026-12-11", label: "11 décembre 2026" },
   "/realisations/chantier-en-cours": { iso: "2026-12-07", label: "7 décembre 2026" },
   "/contact": { iso: "2026-11-27", label: "27 novembre 2026" },
 } satisfies Record<string, PageUpdate>;

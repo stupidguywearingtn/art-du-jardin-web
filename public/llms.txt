@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 9 décembre 2026
+Dernière mise à jour : 11 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -779,7 +779,10 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   d'un chantier voisin » (prix bas, paiement immédiat, pas de devis écrit), l'alerte de la
   gendarmerie du Jura de mars 2021 (plusieurs faits dénoncés dans le département : goudron de
   cour à bas prix, sans devis ni contrat, prix qui augmente en cours de chantier ; conseils :
-  ne rien signer, ne rien payer, relever l'immatriculation, appeler le 17), comment vérifier
+  ne rien signer, ne rien payer, relever l'immatriculation, appeler le 17), pourquoi un prix
+  « au m² » sans épaisseur doit alerter (enrobé compacté ~23-24 kg/m² par cm : 2 cm = deux fois et
+  demie moins de matière que 5 cm ; couche de roulement BBSG 5 à 8 cm, minimum 4 à 5 cm selon la
+  fiche du département de la Meuse ; tonnage des bons de livraison ÷ surface), comment vérifier
   une entreprise en cinq minutes (SIRET sur annuaire-entreprises.data.gouv.fr, attestation
   d'assurance décennale obligatoirement jointe au devis selon l'article L243-2 du code des
   assurances, modèle applicable depuis le 1er juillet 2016), ce que dit la loi (aucun paiement

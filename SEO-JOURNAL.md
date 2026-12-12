@@ -24,6 +24,7 @@ et à compléter en fin de run.
 > d'agriculture 2016 (`/realisations/preparation-terrassement`) — 404, aucune archive, aucune
 > copie officielle trouvée. Libellés de sources seulement (pas de lastmod). Build OK,
 > `check:fige` OK. Archive : état 10-11/11 + positions 11/11.
+> ✅ Vérifié en prod (`6234d93`, `success`) : nouvelle URL Géorisques servie sur `preparation-terrain`, copie Wayback servie sur `chantier-en-cours`.
 
 > ✅ **10/12/2026 — Déploiement OK** (`11790e4` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**technique**, après un jour contenu ; `seo-schema`) : audit des JSON-LD

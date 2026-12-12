@@ -8,6 +8,23 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **12/12/2026 — Déploiement OK** (`994a094` : statut GitHub `success`). Prod = dernier
+> commit. ✅ Vérifié en prod : `/arnaque-goudronnage` FAQ 8/8, lastmod 2026-12-11 (page +
+> sitemap), `llms.txt` 11/12 ; IndexNow 16 URLs → 200. Chantier (**technique**, après un jour
+> contenu ; `seo-technical`) : **crawl des liens** des 16 URLs du sitemap. Internes : tous vers
+> des URLs canoniques (aucune redirection, aucun 404). **Externes (132 liens de sources)** :
+> 90 en 200, 24 en 403 (Légifrance, MTQ… = anti-robot, pas des liens morts), 11 « 000 »
+> (échecs du proxy du runner, non concluants). **5 vraies sources mortes** (404 confirmé par le
+> titre « Page non trouvée »/« Page introuvable » de la page servie) → **4 corrigées** :
+> Smiley 2008 (ISA, URL PDF déplacée → `/content/isa/34/3/179.full.pdf`, PDF 200 vérifié) ;
+> Géorisques argiles (`/dossiers/exposition-…` → `/risques/retrait-gonflement-des-argiles`,
+> « Dossier expert », mentionne la carte d'exposition 2020) ; CCTP Yvelines livre 6 et dépliant
+> loi Labbé DREAL Normandie (dossiers d'upload supprimés) → **copie Wayback** (snapshot 200 selon
+> l'API archive.org), libellé « copie archivée ». **Non corrigée** : fiche chaux Chambre
+> d'agriculture 2016 (`/realisations/preparation-terrassement`) — 404, aucune archive, aucune
+> copie officielle trouvée. Libellés de sources seulement (pas de lastmod). Build OK,
+> `check:fige` OK. Archive : état 10-11/11 + positions 11/11.
+
 > ✅ **10/12/2026 — Déploiement OK** (`11790e4` : statut GitHub `success`). Prod = dernier
 > commit. Chantier (**technique**, après un jour contenu ; `seo-schema`) : audit des JSON-LD
 > servis sur les 16 URLs du sitemap (script : parse, `@context`, URLs absolues, ancien domaine,
@@ -441,39 +458,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`b1bd28e`, `success`) : cour 10 696, parking 11 667, H2 question servi,
 > maçonnerie 10 021 (= banc), IndexNow 16 URLs → 200.
 
-> ✅ **11/11/2026 — Déploiement OK** (`b8cbaca` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; services = H2 du 10/11 en ligne, ex. enrobé 13 463). Chantier
-> (**contenu**, après un jour technique) : **`/zone-intervention`** (8 784, lastmod 30/09 — la
-> plus ancienne) +1 Q/R **« Dans le Jura, à qui demander l'autorisation de raccorder sa cour à
-> une route départementale ? »**. Angle local, complémentaire de la règle générale déjà sur
-> `cour-allee-privee` (L113-2, R*116-2) : Département du Jura, règlement de voirie
-> départementale du 28/05/2010 (lu dans 2 arrêtés jura.fr), exemple réel = arrêté du
-> 11/04/2024, accès riverain RD 39 Châtillon, délégation ARD Champagnole (pente ≤ 5 %,
-> « ne pas envoyer l'eau vers la chaussée », buse Ø 300 mm × 6 m + têtes de sécurité, travaux
-> ≤ 14 j, 5 ans précaire et révocable, redevance 3,92 €/an) — présenté comme un dossier, pas un
-> barème. **Rien d'affirmé sur les démarches faites par HCE.** + lien visible vers
-> `cour-allee-privee`, lead complété. Banc local : **11 143 car.**, FAQ 5/5, lastmod +
-> `llms.txt` 11/11. Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu `/`.
-> Archive : positions du 11/10.
-> ✅ Vérifié en prod (`8ea9744`, `success`) : `/zone-intervention` 11 143 car. (= banc), FAQ
-> 5/5, `llms.txt` (Châtillon servi), IndexNow 16 URLs → 200.
-
-> ✅ **10/11/2026 — Déploiement OK** (`d65ec0d` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; `/contact` 7 314 : Q/R du 09/11 en ligne). Chantier (**technique —
-> titres H2 vs requêtes**, après un jour contenu ; veille 09/11) : sur les 6 `/services/*`,
-> les H2 génériques « Nos prestations » / « Comment HCE travaille » (identiques sur 6 pages)
-> deviennent des questions ciblées (requête + zone), chacune suivie d'une réponse directe
-> de 1-2 phrases qui **résume uniquement** `prestations` / `methode` (rien de neuf affirmé).
-> Champ `sections` dans `ServiceData`. Gabarit : les phrases « Vous avez un projet de
-> {titre} ? », « Demander un devis pour {titre} » et les `alt` de galerie/héros utilisent
-> `schemaName ?? title` → fin de « Demander un devis pour vous avez un projet
-> d'aménagement… » sur `finitions-soignees` (H1 **non touché**, toujours à soumettre au
-> client). Banc local : services +350 à +550 car. (ex. enrobé 13 463), 10 autres URLs
-> identiques à la prod, FAQ 6/6 pages OK, mobile 390 px sans débordement. `lastmod` non
-> touché (aucun fait nouveau). Build OK, `check:fige` OK. Archive : MAJ « en attente » 07-08/10.
-> ✅ Vérifié en prod (`a5c667f`, `success`) : enrobé 13 463 / finitions 11 394 car. (= banc),
-> H2 question servi, plus de « devis pour vous avez un projet », IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -640,6 +624,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 12/12/2026
+
+| Contrôle | 12/12/2026 | vs 11/12 |
+|---|---|---|
+| Déploiement `main` (`994a094`) | **`success`** (Vercel) | = |
+| `/arnaque-goudronnage` (prod) | FAQ 8/8, lastmod 2026-12-11 | ✅ vérifié |
+| Liens externes (132) | 5 morts → 4 corrigés, 1 restant (chaux) | 🆕 1ʳᵉ mesure |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : Performances 28 j, `/arnaque-goudronnage` (impressions
+« arnaque goudronnage » après la section du 11/12) ; nom du site affiché (« HCE » ?).
 
 ### Positions mesurées — 11/12/2026
 
@@ -974,18 +970,14 @@ impressions ; indexation de `/arnaque-goudronnage` (et requête « arnaque goudr
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-intervention`.
 
-### Positions mesurées — 11/11/2026
-
-| Contrôle | 11/11/2026 | vs 10/11 |
-|---|---|---|
-| Déploiement `main` (`b8cbaca`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; services = banc du 10/11 (enrobé 13 463, finitions 11 394) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-intervention`.
-
 ## Chantiers faits
+
+### 12/12/2026 — Sources mortes : 4 liens externes corrigés (ISA, Géorisques, 2 copies Wayback)
+Crawl : `curl` des 16 URLs, extraction des `href`, statut de chaque lien externe ; un 404 n'est
+retenu qu'avec le titre de la page d'erreur servie (WebFetch renvoie des copies en cache, ne pas
+s'y fier). Restant : fiche chaux 2016 (Chambre d'agriculture) sur `preparation-terrassement`.
+À vérifier en prod : `curl -s https://www.hcetp.com/services/preparation-terrain | grep -c
+'risques/retrait-gonflement'` → ≥ 1.
 
 ### 11/12/2026 — `/arnaque-goudronnage` : section « prix au m² sans épaisseur » (23-24 kg/m²/cm)
 Q/R n° 3 (H2 question + réponse directe), FAQ 8/8, +3 sources (MTQ bulletin 2004, fiche BBSG
@@ -1113,6 +1105,16 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 12/12/2026 — prime sur tout ce qui suit.**
+> ✅ `/arnaque-goudronnage` vérifié en prod + IndexNow. ✅ 4 sources mortes corrigées (à
+> vérifier en prod).
+> 1. Contenu demain : `/services/bordures-murets` (lastmod 15/11, la plus ancienne).
+> 2. Lundi 14/12 : veille (étape 6). Core update de décembre : ne rien changer « en réaction ».
+> 3. Source chaux morte (`preparation-terrassement`) : remplacer par une source primaire
+>    équivalente (ex. guide Cerema terres chaulées 2018, à LIRE avant) ou retirer le lien.
+> 4. Refaire le crawl des liens externes ~1×/mois (les sites publics déplacent leurs PDF).
+> 5. Yanis : Search Console (impressions `/arnaque-goudronnage`, nom du site) ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 11/12/2026 — prime sur tout ce qui suit.**
 > ✅ `WebSite` vérifié en prod. ✅ Section « prix au m² sans épaisseur » sur `/arnaque-goudronnage`

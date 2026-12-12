@@ -148,7 +148,7 @@ const REAL_SAVOIR: Record<
       {
         label:
           "E. T. Smiley, « Comparison of Methods to Reduce Sidewalk Damage from Tree Roots », Arboriculture & Urban Forestry 34(3), 2008, p. 179-183",
-        url: "https://auf.isa-arbor.com/content/34/3/179.full.pdf",
+        url: "https://auf.isa-arbor.com/content/isa/34/3/179.full.pdf",
       },
       {
         label:
@@ -430,8 +430,8 @@ const REAL_SAVOIR: Record<
       },
       {
         label:
-          "CCTP Voiries, livre 6 « Matériaux traités aux liants hydrocarbonés à chaud », janvier 2012 — département des Yvelines (art. 6-2-A.4 et 6-3.2.3.2)",
-        url: "https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf",
+          "CCTP Voiries, livre 6 « Matériaux traités aux liants hydrocarbonés à chaud », janvier 2012 — département des Yvelines (art. 6-2-A.4 et 6-3.2.3.2), copie archivée (document retiré du site du département)",
+        url: "https://web.archive.org/web/20240515084845/https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf",
       },
       {
         label:

@@ -157,8 +157,8 @@ const SERVICES: Record<string, ServiceData> = {
           url: "https://www.inc-conso.fr/content/la-realisation-detudes-geotechniques-sur-des-sols-argileux",
         },
         {
-          label: "Géorisques — Exposition au retrait-gonflement des argiles (carte nationale)",
-          url: "https://www.georisques.gouv.fr/dossiers/exposition-au-retrait-gonflement-des-argiles",
+          label: "Géorisques — Dossier expert sur le retrait-gonflement des argiles (carte d'exposition 2020)",
+          url: "https://www.georisques.gouv.fr/risques/retrait-gonflement-des-argiles",
         },
         {
           label: "D. Bonnard et E. Recordon — « Les fondations des chaussées. Les problèmes de la portance et de la résistance au gel » (1958), réédité par la Société suisse de géotechnique",
@@ -705,8 +705,8 @@ const SERVICES: Record<string, ServiceData> = {
         },
         {
           label:
-            "« Mon jardin sans pesticides » — dépliant des ministères (Transition écologique, Santé, Agriculture) pour les particuliers, loi Labbé (DREAL Normandie)",
-          url: "https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/flyer_auto_impression-a5.pdf",
+            "« Mon jardin sans pesticides » — dépliant des ministères (Transition écologique, Santé, Agriculture) pour les particuliers, loi Labbé (DREAL Normandie), copie archivée (document retiré du site de la DREAL)",
+          url: "https://web.archive.org/web/20231227174452/https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/flyer_auto_impression-a5.pdf",
         },
         {
           label: "Météo-France — fiche climatologique de CHAMPAGNOLE (39), indicatif 39097003, normales 1991-2020",

@@ -167,7 +167,7 @@ pas l'objet. Le sol argileux reste une donnée du chantier : une cour qui renvoi
 vers le pied d'une maison peut aggraver ses mouvements. Exposition d'une parcelle : carte
 Géorisques.
 Sources : https://www.inc-conso.fr/content/la-realisation-detudes-geotechniques-sur-des-sols-argileux ;
-https://www.georisques.gouv.fr/dossiers/exposition-au-retrait-gonflement-des-argiles
+https://www.georisques.gouv.fr/risques/retrait-gonflement-des-argiles
 
 ### Le gel peut-il soulever ou casser une cour en enrobé dans le Jura ?
 Oui, si le sol sous la cour est gélif et reçoit de l'eau : c'est le sol qui gonfle (lentilles
@@ -200,7 +200,7 @@ long du bord a empêché le passage, un film polyéthylène souple non. Code civ
 plus de 2 m planté à au moins 2 m de la limite, autres plantations à 50 cm (art. 671) ;
 les racines du voisin qui avancent se coupent soi-même à la limite (art. 673). Une racine
 se traite au décaissement, avant l'enrobé : les arbres proches se signalent à la visite.
-Sources : https://auf.isa-arbor.com/content/34/3/179.full.pdf ·
+Sources : https://auf.isa-arbor.com/content/isa/34/3/179.full.pdf ·
 https://www.inc-conso.fr/content/les-regles-applicables-aux-arbres-aux-arbustes-et-aux-arbrisseaux
 Page : https://www.hcetp.com/realisations/cour-allee-privee
 
@@ -607,7 +607,7 @@ C'est une moyenne (seul un carottage mesure l'épaisseur en un point) ; 3 cm au 
 40 % d'enrobé en moins sur les bons. Une épaisseur écrite au devis détaillé se vérifie, un prix
 « au m² » sans épaisseur non. Demander avant la pose à consulter les bons de livraison du jour.
 Sources : https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/chaussees/Documents/guide-tech-enrobes-bitumineux.pdf ·
-https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf ·
+https://web.archive.org/web/20240515084845/https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf ·
 https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/bulletin-technique-dglc/Documents/2004/04-01.pdf
 Page : https://www.hcetp.com/realisations/chantier-en-cours
 

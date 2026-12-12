@@ -6111,3 +6111,52 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
   est complet. **Rendu visuel à vérifier en prod.**
 - Archivage : entrées « Positions » et « Chantiers faits » du 07 au 10/09
   déplacées dans `docs/seo-journal-archive.md` (8 000 → ~7 450 lignes).
+
+### État des lieux — 10/11/2026 (archivé le 12/12/2026)
+
+> ✅ **10/11/2026 — Déploiement OK** (`d65ec0d` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; `/contact` 7 314 : Q/R du 09/11 en ligne). Chantier (**technique —
+> titres H2 vs requêtes**, après un jour contenu ; veille 09/11) : sur les 6 `/services/*`,
+> les H2 génériques « Nos prestations » / « Comment HCE travaille » (identiques sur 6 pages)
+> deviennent des questions ciblées (requête + zone), chacune suivie d'une réponse directe
+> de 1-2 phrases qui **résume uniquement** `prestations` / `methode` (rien de neuf affirmé).
+> Champ `sections` dans `ServiceData`. Gabarit : les phrases « Vous avez un projet de
+> {titre} ? », « Demander un devis pour {titre} » et les `alt` de galerie/héros utilisent
+> `schemaName ?? title` → fin de « Demander un devis pour vous avez un projet
+> d'aménagement… » sur `finitions-soignees` (H1 **non touché**, toujours à soumettre au
+> client). Banc local : services +350 à +550 car. (ex. enrobé 13 463), 10 autres URLs
+> identiques à la prod, FAQ 6/6 pages OK, mobile 390 px sans débordement. `lastmod` non
+> touché (aucun fait nouveau). Build OK, `check:fige` OK. Archive : MAJ « en attente » 07-08/10.
+> ✅ Vérifié en prod (`a5c667f`, `success`) : enrobé 13 463 / finitions 11 394 car. (= banc),
+> H2 question servi, plus de « devis pour vous avez un projet », IndexNow 16 URLs → 200.
+
+### État des lieux — 11/11/2026 (archivé le 12/12/2026)
+
+> ✅ **11/11/2026 — Déploiement OK** (`b8cbaca` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; services = H2 du 10/11 en ligne, ex. enrobé 13 463). Chantier
+> (**contenu**, après un jour technique) : **`/zone-intervention`** (8 784, lastmod 30/09 — la
+> plus ancienne) +1 Q/R **« Dans le Jura, à qui demander l'autorisation de raccorder sa cour à
+> une route départementale ? »**. Angle local, complémentaire de la règle générale déjà sur
+> `cour-allee-privee` (L113-2, R*116-2) : Département du Jura, règlement de voirie
+> départementale du 28/05/2010 (lu dans 2 arrêtés jura.fr), exemple réel = arrêté du
+> 11/04/2024, accès riverain RD 39 Châtillon, délégation ARD Champagnole (pente ≤ 5 %,
+> « ne pas envoyer l'eau vers la chaussée », buse Ø 300 mm × 6 m + têtes de sécurité, travaux
+> ≤ 14 j, 5 ans précaire et révocable, redevance 3,92 €/an) — présenté comme un dossier, pas un
+> barème. **Rien d'affirmé sur les démarches faites par HCE.** + lien visible vers
+> `cour-allee-privee`, lead complété. Banc local : **11 143 car.**, FAQ 5/5, lastmod +
+> `llms.txt` 11/11. Build OK, `check:fige` OK, `verif-lastmod` : seul écart connu `/`.
+> Archive : positions du 11/10.
+> ✅ Vérifié en prod (`8ea9744`, `success`) : `/zone-intervention` 11 143 car. (= banc), FAQ
+> 5/5, `llms.txt` (Châtillon servi), IndexNow 16 URLs → 200.
+
+### Positions mesurées — 11/11/2026
+
+| Contrôle | 11/11/2026 | vs 10/11 |
+|---|---|---|
+| Déploiement `main` (`b8cbaca`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; services = banc du 10/11 (enrobé 13 463, finitions 11 394) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-intervention`.
+

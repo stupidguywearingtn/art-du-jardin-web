@@ -523,12 +523,16 @@ const SERVICES: Record<string, ServiceData> = {
       "Bordures béton coulées sur place, bordures pavées et petits murets de soutènement dans le Jura et l'Ain : urbanisme, mur mitoyen, gel. Devis détaillé.",
     savoir: {
       heading: "Bordures et murets : les questions qu'on nous pose",
-      lead: "Une bordure tient la rive d'une cour, un muret retient la terre : ce sont deux ouvrages différents, avec chacun leurs règles. Voici pourquoi un muret doit être drainé, quand une autorisation d'urbanisme entre en jeu, à qui appartient le mur qui sépare deux terrains, ce qui distingue une bordure coulée sur place d'une bordure préfabriquée, quel béton choisir face au gel et au sel, et ce que l'hiver jurassien impose au chantier.",
+      lead: "Une bordure tient la rive d'une cour, un muret retient la terre : ce sont deux ouvrages différents, avec chacun leurs règles. Voici quels types de murets existent, pourquoi un muret doit être drainé, quand une autorisation d'urbanisme entre en jeu, à qui appartient le mur qui sépare deux terrains, ce qui distingue une bordure coulée sur place d'une bordure préfabriquée, quel béton choisir face au gel et au sel, et ce que l'hiver jurassien impose au chantier.",
       updated: PAGE_UPDATED["/services/bordures-murets"],
       qa: [
         {
           q: "À quoi sert un muret de soutènement dans une cour ?",
-          a: "À retenir la terre là où le terrain change de niveau, pour que la surface au-dessus reste plane et utilisable. Dès qu'une cour est terrassée dans une pente — le cas courant dans le Jura — il faut soit adoucir le talus, ce qui consomme de la place, soit le retenir par un ouvrage, ce qui n'en consomme pas. Un mur de soutènement peut céder de trois façons, et ce sont exactement les trois vérifications que demande la norme de justification de ces ouvrages, la NF P94-281, document d'application nationale de l'Eurocode 7 : la portance du sol sous la semelle, le glissement du mur sur sa base, et l'excentrement, c'est-à-dire le basculement sous la poussée des terres. HCE réalise de petits murets de soutènement en accompagnement d'un chantier de cour ou d'allée ; au-delà, quand la hauteur retenue devient importante ou qu'un véhicule circule juste derrière, le dimensionnement relève d'un calcul géotechnique et d'un bureau d'études, pas d'une finition de maçonnerie. Cette norme est elle-même en cours de révision : le projet est passé en enquête publique jusqu'au 16 mars 2026, pour une publication attendue fin 2026.",
+          a: "À retenir la terre là où le terrain change de niveau, pour que la surface au-dessus reste plane et utilisable. Dès qu'une cour est terrassée dans une pente — le cas courant dans le Jura — il faut soit adoucir le talus, ce qui consomme de la place, soit le retenir par un ouvrage, ce qui n'en consomme pas. Un mur de soutènement peut céder de trois façons, et ce sont exactement les trois vérifications que demande la norme de justification de ces ouvrages, la NF P94-281, document d'application nationale de l'Eurocode 7 : la portance du sol sous la semelle, le glissement du mur sur sa base, et l'excentrement, c'est-à-dire le basculement sous la poussée des terres. HCE réalise de petits murets de soutènement en accompagnement d'un chantier de cour ou d'allée ; au-delà, quand la hauteur retenue devient importante ou qu'un véhicule circule juste derrière, le dimensionnement relève d'un calcul géotechnique et d'un bureau d'études, pas d'une finition de maçonnerie. Cette norme est elle-même en cours de révision : le projet est passé en enquête publique jusqu'au 16 mars 2026, mais au 13 décembre 2026 la boutique AFNOR affiche toujours l'édition d'avril 2014 comme norme en vigueur.",
+        },
+        {
+          q: "Mur poids, mur en L, gabions : quel type de muret de soutènement choisir ?",
+          a: "Tout dépend de ce qui retient la terre : la seule masse du mur, ou la masse du mur plus celle de la terre posée sur sa semelle. Le guide méthodologique du Cerema consacré à la norme NF P94-281 énumère les ouvrages qu'elle vise : des murs fondés superficiellement, dont le poids joue un rôle important dans le soutènement — murs poids, murs en L ou en Té renversé, murs cellulaires, murs en béton armé ou non, en maçonnerie, en éléments de béton empilés, et murs en gabions, principalement à double torsion. Un mur poids, en béton massif, en maçonnerie ou en gabions, tient par sa propre masse ; un mur en L ou en Té renversé est un voile de béton armé sur une semelle, et la terre qui repose sur cette semelle participe à sa stabilité. Le même guide précise ce qui sort de ce cadre : les ouvrages en remblai ou en sol renforcé relèvent d'une autre norme, et la NF P94-281 ne justifie pas la résistance propre des matériaux du mur. Pour une cour, le choix se fait à la visite sur site, d'après la hauteur de terre à retenir, la place disponible au pied et en tête, ce qui circulera derrière le mur et l'endroit où l'eau doit partir — et, comme pour tout muret de soutènement, au-delà d'une petite hauteur le type et les dimensions se décident avec un bureau d'études.",
         },
         {
           q: "Faut-il un drainage derrière un muret de soutènement ?",
@@ -574,6 +578,15 @@ const SERVICES: Record<string, ServiceData> = {
           label:
             "Agence Qualité Construction — Murs de soutènement : bonnes pratiques de conception et d'exécution (novembre 2022)",
           url: "https://qualiteconstruction.com/wp-content/uploads/2024/05/Plaquette-Murs-Soutenement-Bonnes-Pratiques-Conception-Execution-AQC.pdf",
+        },
+        {
+          label:
+            "Cerema — Eurocode 7, application aux murs (NF P94-281), guide méthodologique, collection Références",
+          url: "https://piles.cerema.fr/IMG/pdf/cerema_guide_methodologique_eurocode7_application_aux_murs__nf_p94-281__mai_2017_cle724b51-1.pdf",
+        },
+        {
+          label: "Boutique AFNOR — NF P94-281 (avril 2014), statut « en vigueur » relevé le 13 décembre 2026",
+          url: "https://www.boutique.afnor.org/fr-fr/norme/nf-p94281/justification-des-ouvrages-geotechniques-normes-dapplication-nationale-de-leu/fa174709/43117",
         },
         {
           label: "Agence Qualité Construction — Murs de soutènement : risques réels (février 2011)",

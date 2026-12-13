@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 11 décembre 2026
+Dernière mise à jour : 13 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -422,6 +422,23 @@ excentrement (basculement sous la poussée des terres). HCE réalise de petits m
 soutènement en accompagnement d'un chantier de cour ou d'allée ; au-delà, le
 dimensionnement relève d'un calcul géotechnique et d'un bureau d'études.
 Source : https://norminfo.afnor.org/norme/prnf-p94-281/justification-des-ouvrages-geotechniques-normes-dapplication-nationale-de-leurocode-7-ouvrages-de-soutenement-murs/210865
+Au 13 décembre 2026, la boutique AFNOR affiche toujours l'édition d'avril 2014 comme
+norme en vigueur (projet de révision passé en enquête publique jusqu'au 16 mars 2026).
+Source : https://www.boutique.afnor.org/fr-fr/norme/nf-p94281/justification-des-ouvrages-geotechniques-normes-dapplication-nationale-de-leu/fa174709/43117
+
+### Mur poids, mur en L, gabions : quel type de muret de soutènement choisir ?
+Tout dépend de ce qui retient la terre : la masse du mur seule, ou la masse du mur plus
+celle de la terre posée sur sa semelle. Le guide méthodologique du Cerema sur la NF P94-281
+énumère les ouvrages visés : murs fondés superficiellement dont le poids joue un rôle
+important — murs poids, en L ou en Té renversé, cellulaires, en béton armé ou non, en
+maçonnerie, en éléments de béton empilés, et gabions (principalement double torsion). Un
+mur poids tient par sa masse ; un mur en L ou en Té renversé est un voile de béton armé sur
+une semelle, et la terre posée sur la semelle participe à sa stabilité. Hors de ce cadre :
+les ouvrages en remblai ou sol renforcé (autre norme) ; la norme ne justifie pas la
+résistance propre des matériaux. Pour une cour, le choix se fait à la visite sur site
+(hauteur à retenir, place au pied et en tête, circulation derrière le mur, évacuation de
+l'eau) ; au-delà d'une petite hauteur, avec un bureau d'études.
+Source : https://piles.cerema.fr/IMG/pdf/cerema_guide_methodologique_eurocode7_application_aux_murs__nf_p94-281__mai_2017_cle724b51-1.pdf
 
 ### Faut-il un drainage derrière un muret de soutènement ?
 Oui : l'eau accumulée derrière un mur s'ajoute à la poussée des terres. L'Agence Qualité
@@ -650,7 +667,7 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
 - [Bordures & murets](https://www.hcetp.com/services/bordures-murets) : bordures béton
   coulées sur place, bordures pavées, petits murets de soutènement. Contient aussi les
   réponses détaillées sur le rôle d'un muret de soutènement et sa norme de justification
-  (NF P94-281), son drainage (massif drainant, drain, barbacanes — AQC), l'autorisation d'urbanisme d'un mur, la mitoyenneté, le choix entre
+  (NF P94-281), les types de murs (poids, en L, gabions — Cerema), son drainage (massif drainant, drain, barbacanes — AQC), l'autorisation d'urbanisme d'un mur, la mitoyenneté, le choix entre
   bordure coulée et bordure préfabriquée, la classe d'exposition du béton au gel et au sel
   (XF1 à XF4, FD P 18-326), et la tenue au gel dans le Jura (normales
   Météo-France de Champagnole), avec leurs sources.

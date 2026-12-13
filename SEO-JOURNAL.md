@@ -8,6 +8,19 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **13/12/2026 — Déploiement OK** (`4321182` : statut GitHub `success`). Prod = dernier
+> commit. ✅ Vérifié en prod : nouvelle URL Géorisques servie (`preparation-terrain`). Chantier
+> (**contenu**, après un jour technique) : **`/services/bordures-murets`** (lastmod 15/11, la
+> plus ancienne). (1) **Fraîcheur** : la Q/R 1 annonçait la révision de la NF P94-281 « attendue
+> fin 2026 » ; boutique AFNOR lue le 13/12 → édition **avril 2014 toujours « en vigueur »**,
+> phrase corrigée (fait daté, source ajoutée). (2) **+1 Q/R** « Mur poids, mur en L, gabions :
+> quel type de muret de soutènement choisir ? » — source : guide méthodologique Cerema
+> « Eurocode 7, application aux murs (NF P94-281) » (pp. 7-8 : types visés, gabions double
+> torsion, exclusions sol renforcé / résistance des matériaux). Aucun type attribué à HCE (non
+> connu). FAQ 6 → 7, lead complété, +2 sources (PDF Cerema et page AFNOR en 200). lastmod +
+> `llms.txt` 13/12. Build OK (Q/R dans le bundle SSR), `check:fige` OK. Archive : état +
+> positions du 12/11.
+
 > ✅ **12/12/2026 — Déploiement OK** (`994a094` : statut GitHub `success`). Prod = dernier
 > commit. ✅ Vérifié en prod : `/arnaque-goudronnage` FAQ 8/8, lastmod 2026-12-11 (page +
 > sitemap), `llms.txt` 11/12 ; IndexNow 16 URLs → 200. Chantier (**technique**, après un jour
@@ -439,26 +452,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`2ca3aed`, `success`) : 11 880 car. (= banc), FAQ 7/7, `llms.txt`
 > (alerte Jura servie), IndexNow 16 URLs → 200.
 
-> ✅ **12/11/2026 — Déploiement OK** (`2b3c08e` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; `/zone-intervention` 11 143 = banc du 11/11). Chantier
-> (**technique — maillage + titres**, après un jour contenu) : (1) **Hypothèse du 01/11
-> tranchée** : les 23 photos servies sur `/realisations/cour-allee-privee` ont été relues
-> (planche-contact, rendu Playwright de la prod) → enrobé + bordures béton + bandes de pavés /
-> dalles en rive (4 photos), **aucun médaillon visible**. Donc `RELATED_SERVICES` du dossier
-> gagne `maconnerie-generale` et `bordures-murets` (lien retour + `about` JSON-LD 2 → 4), et
-> la raison du lien `maconnerie-generale` → dossier passe de « pavés, dallages et médaillons…
-> en photos » à « des bandes de pavés et de dalles posées en rive d'enrobé, en photos ».
-> (2) Bloc « Voir aussi » des 4 `/realisations/*` : les H2 « — Autres réalisations » / « — Les
-> prestations mises en œuvre » (identiques sur 4 pages) deviennent des sur-titres ; H2 =
-> questions (« Quels autres chantiers d'HCE peut-on voir en photos ? », « Quels services
-> d'HCE ce dossier « {titre} » illustre-t-il ? ») + 1 phrase de réponse qui décrit les liens
-> (rien de neuf affirmé). Banc local (`vite dev`) : cour 10 686, parking 11 659, prépa
-> 11 139, chantier 10 385, maçonnerie 10 021 ; mobile 390 px sans débordement (SSR sans JS).
-> `lastmod` / `llms.txt` non touchés (liens et titres seuls). Build OK, `check:fige` OK.
-> Archive : état + positions du 12/10.
-> ✅ Vérifié en prod (`b1bd28e`, `success`) : cour 10 696, parking 11 667, H2 question servi,
-> maçonnerie 10 021 (= banc), IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -625,6 +618,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 13/12/2026
+
+| Contrôle | 13/12/2026 | vs 12/12 |
+|---|---|---|
+| Déploiement `main` (`4321182`) | **`success`** (Vercel) | = |
+| Source Géorisques corrigée (prod) | servie | ✅ vérifié |
+| `/services/bordures-murets` | Question JSON-LD 7 en prod (avant) → +1 attendu | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : Performances 28 j (requêtes « mur de soutènement »,
+« bordure béton Jura ») ; impressions `/arnaque-goudronnage` ; nom du site affiché.
 
 ### Positions mesurées — 12/12/2026
 
@@ -960,18 +965,11 @@ impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/arnaque-goudronnage` (et requête « arnaque goudronnage Jura »).
 
-### Positions mesurées — 12/11/2026
-
-| Contrôle | 12/11/2026 | vs 11/11 |
-|---|---|---|
-| Déploiement `main` (`2b3c08e`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; zone 11 143 (Q/R du 11/11 en ligne) | = banc |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-intervention`.
-
 ## Chantiers faits
+
+### 13/12/2026 — `/services/bordures-murets` : Q/R types de murs (Cerema) + statut NF P94-281 rafraîchi
+À vérifier en prod : `curl -s https://www.hcetp.com/services/bordures-murets | grep -c 'Mur poids, mur
+en L'` ≥ 1 ; lastmod 2026-12-13 (sitemap) ; `llms.txt` 13/12 ; puis IndexNow.
 
 ### 12/12/2026 — Sources mortes : 4 liens externes corrigés (ISA, Géorisques, 2 copies Wayback)
 Crawl : `curl` des 16 URLs, extraction des `href`, statut de chaque lien externe ; un 404 n'est
@@ -1106,6 +1104,15 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 13/12/2026 — prime sur tout ce qui suit.**
+> ✅ Sources 12/12 vérifiées en prod. ✅ `bordures-murets` : Q/R types de murs + statut NF P94-281
+> (à vérifier en prod, puis IndexNow).
+> 1. Lundi 14/12 : veille (étape 6) + technique : source chaux morte (`preparation-terrassement`)
+>    → source primaire équivalente LUE (Cerema terres chaulées) ou retrait du lien.
+> 2. Contenu suivant : la plus ancienne = `/services/drainage-pentes` (lastmod 17/11).
+> 3. Révision NF P94-281 : revérifier le statut AFNOR ~1×/mois (phrase datée du 13/12).
+> 4. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 12/12/2026 — prime sur tout ce qui suit.**
 > ✅ `/arnaque-goudronnage` vérifié en prod + IndexNow. ✅ 4 sources mortes corrigées (à

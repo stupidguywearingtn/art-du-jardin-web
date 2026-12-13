@@ -6160,3 +6160,35 @@ FAQ 5 → 7 (FAQPage = visible, `verif-faq` 7/7), lead mis à jour, source ajout
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-intervention`.
 
+<!-- section d'origine : État des lieux (archivé le 13/12/2026) -->
+> ✅ **12/11/2026 — Déploiement OK** (`2b3c08e` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; `/zone-intervention` 11 143 = banc du 11/11). Chantier
+> (**technique — maillage + titres**, après un jour contenu) : (1) **Hypothèse du 01/11
+> tranchée** : les 23 photos servies sur `/realisations/cour-allee-privee` ont été relues
+> (planche-contact, rendu Playwright de la prod) → enrobé + bordures béton + bandes de pavés /
+> dalles en rive (4 photos), **aucun médaillon visible**. Donc `RELATED_SERVICES` du dossier
+> gagne `maconnerie-generale` et `bordures-murets` (lien retour + `about` JSON-LD 2 → 4), et
+> la raison du lien `maconnerie-generale` → dossier passe de « pavés, dallages et médaillons…
+> en photos » à « des bandes de pavés et de dalles posées en rive d'enrobé, en photos ».
+> (2) Bloc « Voir aussi » des 4 `/realisations/*` : les H2 « — Autres réalisations » / « — Les
+> prestations mises en œuvre » (identiques sur 4 pages) deviennent des sur-titres ; H2 =
+> questions (« Quels autres chantiers d'HCE peut-on voir en photos ? », « Quels services
+> d'HCE ce dossier « {titre} » illustre-t-il ? ») + 1 phrase de réponse qui décrit les liens
+> (rien de neuf affirmé). Banc local (`vite dev`) : cour 10 686, parking 11 659, prépa
+> 11 139, chantier 10 385, maçonnerie 10 021 ; mobile 390 px sans débordement (SSR sans JS).
+> `lastmod` / `llms.txt` non touchés (liens et titres seuls). Build OK, `check:fige` OK.
+> Archive : état + positions du 12/10.
+> ✅ Vérifié en prod (`b1bd28e`, `success`) : cour 10 696, parking 11 667, H2 question servi,
+> maçonnerie 10 021 (= banc), IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées (archivé le 13/12/2026) -->
+### Positions mesurées — 12/11/2026
+
+| Contrôle | 12/11/2026 | vs 11/11 |
+|---|---|---|
+| Déploiement `main` (`2b3c08e`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; zone 11 143 (Q/R du 11/11 en ligne) | = banc |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-intervention`.

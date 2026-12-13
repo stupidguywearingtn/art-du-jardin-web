@@ -20,6 +20,7 @@ et à compléter en fin de run.
 > connu). FAQ 6 → 7, lead complété, +2 sources (PDF Cerema et page AFNOR en 200). lastmod +
 > `llms.txt` 13/12. Build OK (Q/R dans le bundle SSR), `check:fige` OK. Archive : état +
 > positions du 12/11.
+> ✅ Vérifié en prod (`b1a1ed5`, `success`) : Q/R servie, lastmod 2026-12-13 (sitemap), `llms.txt` 13/12 ; IndexNow → 200.
 
 > ✅ **12/12/2026 — Déploiement OK** (`994a094` : statut GitHub `success`). Prod = dernier
 > commit. ✅ Vérifié en prod : `/arnaque-goudronnage` FAQ 8/8, lastmod 2026-12-11 (page +

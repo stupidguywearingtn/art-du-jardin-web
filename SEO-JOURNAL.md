@@ -19,6 +19,7 @@ et à compléter en fin de run.
 > avant traitement (guide technique national Cerema/SR BTP, mai 2018, PDF DREAL Bretagne en
 > 200). Lien mort remplacé par ce guide. lastmod + `llms.txt` 14/12. Build OK (texte dans le
 > bundle SSR), `check:fige` OK. Archive : état + positions du 13/11.
+> ✅ Vérifié en prod (`5a5bb70`, `success`) : guide Cerema servi, lastmod 2026-12-14 (sitemap), `llms.txt` 14/12 ; IndexNow → 200.
 
 > ✅ **13/12/2026 — Déploiement OK** (`4321182` : statut GitHub `success`). Prod = dernier
 > commit. ✅ Vérifié en prod : nouvelle URL Géorisques servie (`preparation-terrain`). Chantier

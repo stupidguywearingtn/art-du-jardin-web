@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 13 décembre 2026
+Dernière mise à jour : 14 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -767,8 +767,9 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   cinq critères cumulatifs, contrat de cession et interdiction des mélanges) et que faire
   d'un fond de forme argileux et détrempé (attendre qu'il s'égoutte, purger et substituer
   sur géotextile, ou traiter à la chaux : la chaux vive abaisse la teneur en eau et fait
-  floculer l'argile, IPI en hausse ; essai d'aptitude NF P94-100, pas sur terre végétale,
-  pas de mise en œuvre sous 5 °C — guide FRTP Normandie 2019, GTS SETRA/LCPC 2000) et que
+  floculer l'argile, IPI en hausse ; essai d'aptitude NF P94-100, contrôle des impuretés
+  qui le perturbent (matière organique, sulfates, sulfures, phosphates), pas de mise en œuvre
+  sous 5 °C — guide FRTP Normandie 2019, guide Cerema 2018, GTS SETRA/LCPC 2000) et que
   faire si la pelle tombe sur un trou ou une cavité (arrêter, ne pas reboucher, informer le
   maire : article L563-6 du code de l'environnement ; sol calcaire du Jura ; inventaire
   Géorisques relevé le 30 novembre 2026 : 5 cavités naturelles à Cize, 4 à Champagnole

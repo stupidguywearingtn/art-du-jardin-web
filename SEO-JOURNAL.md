@@ -8,6 +8,18 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **14/12/2026 — Déploiement OK** (`f653a17` : statut GitHub `success`). Prod = dernier
+> commit (Q/R types de murs du 13/12 déjà vérifiée en prod). Lundi : veille (voir Techniques
+> apprises). Chantier (**technique**, après un jour contenu) : **source morte de
+> `/realisations/preparation-terrassement`** (fiche chaux Chambre d'agriculture 2016, 404).
+> Vérifié en lisant les PDF : le guide FRTP Normandie 2019 (déjà cité) couvre l'essai
+> NF P94-100 et la limite de 5 °C ; seule l'affirmation « ne s'applique pas à la terre
+> végétale » dépendait de la source morte → **retirée** et remplacée par un fait lu : le
+> traitement est perturbé par matière organique, sulfates, sulfures, phosphates, contrôlés
+> avant traitement (guide technique national Cerema/SR BTP, mai 2018, PDF DREAL Bretagne en
+> 200). Lien mort remplacé par ce guide. lastmod + `llms.txt` 14/12. Build OK (texte dans le
+> bundle SSR), `check:fige` OK. Archive : état + positions du 13/11.
+
 > ✅ **13/12/2026 — Déploiement OK** (`4321182` : statut GitHub `success`). Prod = dernier
 > commit. ✅ Vérifié en prod : nouvelle URL Géorisques servie (`preparation-terrain`). Chantier
 > (**contenu**, après un jour technique) : **`/services/bordures-murets`** (lastmod 15/11, la
@@ -439,20 +451,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`1744e95`, `success`) : enrobé 14 010, prépa 10 461 (3 liens dossiers),
 > chantier-en-cours 5 → 7 entrants, parking 6 → 7, IndexNow 16 URLs → 200.
 
-> ✅ **13/11/2026 — Déploiement OK** (`ee6d9ff` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, chiffres = banc du 12/11). Chantier (**contenu**, après un jour
-> technique) : **`/arnaque-goudronnage`** (10 656, lastmod 11/10) +1 Q/R **« Y a-t-il eu des
-> arnaques au goudronnage dans le Jura ? »** — alerte réelle de la **gendarmerie du Jura**
-> lue (Plein Air, 23/03/2021 : « Plusieurs faits ont été dénoncés dans le département ces
-> derniers jours » ; pas de devis/contrat, goudron de mauvaise qualité, prix qui évolue ;
-> conseils : 17, ne rien signer/payer, relever la plaque). Présentée **datée 2021**, + phrase
-> « aucune alerte plus récente Jura/Ain retrouvée ». Rien trouvé pour l'Ain (3 recherches).
-> **Pas de phrase sur la saison de pose** (Hypothèse du 22/10 non tranchée). Source ajoutée,
-> `datePublished` figé au 11/10 (il suivait le lastmod), lastmod + `llms.txt` 13/11. Banc
-> local : **11 880 car.**, FAQ 7/7. Build OK, `check:fige` OK. Archive : état + positions 13/10.
-> ✅ Vérifié en prod (`2ca3aed`, `success`) : 11 880 car. (= banc), FAQ 7/7, `llms.txt`
-> (alerte Jura servie), IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -619,6 +617,17 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 14/12/2026
+
+| Contrôle | 14/12/2026 | vs 13/12 |
+|---|---|---|
+| Déploiement `main` (`f653a17`) | **`success`** (Vercel) | = |
+| Sources mortes connues | 1 → 0 (chaux remplacée) | ✅ |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : Performances 28 j ; rapport « IA générative » par page.
+Spam update du 08/12 en cours (fin ≤ 22/12) : pas de lecture de positions avant fin + 7 j.
 
 ### Positions mesurées — 13/12/2026
 
@@ -955,18 +964,12 @@ impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
 
-### Positions mesurées — 13/11/2026
-
-| Contrôle | 13/11/2026 | vs 12/11 |
-|---|---|---|
-| Déploiement `main` (`ee6d9ff`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; cour 10 696, parking 11 667 (= 12/11) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/arnaque-goudronnage` (et requête « arnaque goudronnage Jura »).
-
 ## Chantiers faits
+
+### 14/12/2026 — `/realisations/preparation-terrassement` : source chaux morte remplacée (Cerema 2018)
+Phrase « terre végétale » retirée (plus sourcée), remplacée par les impuretés listées par le
+guide Cerema 2018. À vérifier en prod : `curl -s https://www.hcetp.com/realisations/preparation-terrassement
+| grep -c 'guide technique national du Cerema'` ≥ 1 ; lastmod 2026-12-14 ; `llms.txt` 14/12 ; IndexNow.
 
 ### 13/12/2026 — `/services/bordures-murets` : Q/R types de murs (Cerema) + statut NF P94-281 rafraîchi
 À vérifier en prod : `curl -s https://www.hcetp.com/services/bordures-murets | grep -c 'Mur poids, mur
@@ -1105,6 +1108,14 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 14/12/2026 — prime sur tout ce qui suit.**
+> ✅ Source chaux remplacée (à vérifier en prod, puis IndexNow). Plus aucune source morte connue.
+> 1. Contenu demain : la plus ancienne = `/services/drainage-pentes` (lastmod 17/11).
+> 2. Spam update en cours (08/12 → ≤ 22/12) et core update de décembre pas encore lancée au
+>    08/12 : ne rien changer « en réaction ».
+> 3. Révision NF P94-281 : revérifier ~mi-janvier. Crawl des liens externes : ~12/01.
+> 4. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 13/12/2026 — prime sur tout ce qui suit.**
 > ✅ Sources 12/12 vérifiées en prod. ✅ `bordures-murets` : Q/R types de murs + statut NF P94-281
@@ -3277,6 +3288,24 @@ récupérer sans rien réécrire. **Sans cette requête, le travail restait perd
 ---
 
 ## Techniques apprises
+
+### 14/12/2026 (lundi) — 📚 Spam update de décembre en cours ; 📚 core update de décembre toujours pas lancée
+- **Spam update de décembre 2026** : démarrée le 08/12 à 08 h 29 UTC, mondiale, toutes langues ;
+  « up to a week » (Search Status Dashboard) vs « up to two weeks » (LinkedIn Search Central),
+  soit fin au plus tard le 22/12 (PPC Land, 08/12/2026 :
+  https://ppc.land/googles-december-spam-update-one-week-on-its-dashboard-two-on-linkedin/).
+  **Applicable** : site sans pratique spam (pas de liens achetés, pas de doorway) → rien à faire ;
+  aucune lecture de positions avant fin + 7 j.
+- **Core update de décembre 2026** : préannoncée le 24/11, « We don't have a date yet », non
+  lancée au 08/12 (même source ; Keywords Everywhere, copie du 13/12 :
+  https://keywordseverywhere.com/news/google-algorithm-updates/december-2026-core-update/).
+  **Applicable** : deux mises à jour peuvent se chevaucher fin décembre → fenêtres de comparaison
+  Search Console à choisir après les deux.
+- Rien de neuf et applicable trouvé sur Google local / GBP (recherche du 14/12, résultats datés).
+- Méthode : avant de remplacer une source morte, vérifier quelles phrases en dépendent
+  réellement (grep dans les PDF restants) ; retirer celle qui n'a plus d'appui plutôt que la
+  « rattacher » à une source qui ne la dit pas.
+- Skills claude-seo / geo-seo-claude : pas re-vérifié (canal inutile, cf. 19/10).
 
 ### 07/12/2026 (lundi) — 📚 Search Console : clics et CTR des AI Overviews / AI Mode ; 📚 core update de décembre pré-annoncée
 - **Search Console ajoute clics + CTR au rapport « IA générative »** (AI Overviews et AI Mode

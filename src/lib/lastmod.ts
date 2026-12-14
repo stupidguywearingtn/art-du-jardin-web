@@ -41,7 +41,7 @@ export const PAGE_UPDATED = {
   "/zone-intervention": { iso: "2026-12-09", label: "9 décembre 2026" },
   "/realisations/cour-allee-privee": { iso: "2026-12-04", label: "4 décembre 2026" },
   "/realisations/parking-voirie-pro": { iso: "2026-12-02", label: "2 décembre 2026" },
-  "/realisations/preparation-terrassement": { iso: "2026-11-30", label: "30 novembre 2026" },
+  "/realisations/preparation-terrassement": { iso: "2026-12-14", label: "14 décembre 2026" },
   "/mentions-legales": { iso: "2026-10-22", label: "22 octobre 2026" },
   "/arnaque-goudronnage": { iso: "2026-12-11", label: "11 décembre 2026" },
   "/realisations/chantier-en-cours": { iso: "2026-12-07", label: "7 décembre 2026" },

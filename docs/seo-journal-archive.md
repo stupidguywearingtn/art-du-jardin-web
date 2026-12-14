@@ -6192,3 +6192,32 @@ impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-interve
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-intervention`.
+
+## Archivé le 14/12/2026
+
+<!-- section d'origine : État des lieux -->
+> ✅ **13/11/2026 — Déploiement OK** (`ee6d9ff` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, chiffres = banc du 12/11). Chantier (**contenu**, après un jour
+> technique) : **`/arnaque-goudronnage`** (10 656, lastmod 11/10) +1 Q/R **« Y a-t-il eu des
+> arnaques au goudronnage dans le Jura ? »** — alerte réelle de la **gendarmerie du Jura**
+> lue (Plein Air, 23/03/2021 : « Plusieurs faits ont été dénoncés dans le département ces
+> derniers jours » ; pas de devis/contrat, goudron de mauvaise qualité, prix qui évolue ;
+> conseils : 17, ne rien signer/payer, relever la plaque). Présentée **datée 2021**, + phrase
+> « aucune alerte plus récente Jura/Ain retrouvée ». Rien trouvé pour l'Ain (3 recherches).
+> **Pas de phrase sur la saison de pose** (Hypothèse du 22/10 non tranchée). Source ajoutée,
+> `datePublished` figé au 11/10 (il suivait le lastmod), lastmod + `llms.txt` 13/11. Banc
+> local : **11 880 car.**, FAQ 7/7. Build OK, `check:fige` OK. Archive : état + positions 13/10.
+> ✅ Vérifié en prod (`2ca3aed`, `success`) : 11 880 car. (= banc), FAQ 7/7, `llms.txt`
+> (alerte Jura servie), IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 13/11/2026
+
+| Contrôle | 13/11/2026 | vs 12/11 |
+|---|---|---|
+| Déploiement `main` (`ee6d9ff`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; cour 10 696, parking 11 667 (= 12/11) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/arnaque-goudronnage` (et requête « arnaque goudronnage Jura »).

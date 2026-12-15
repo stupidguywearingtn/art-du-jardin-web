@@ -6221,3 +6221,35 @@ impressions ; indexation de `/contact`, `/arnaque-goudronnage` et `/zone-interve
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/arnaque-goudronnage` (et requête « arnaque goudronnage Jura »).
+
+<!-- section d'origine : État des lieux (archivé le 15/12/2026) -->
+> ✅ **14/11/2026 — Déploiement OK** (`2cc278a` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; `/arnaque-goudronnage` 11 880 = banc du 13/11). Chantier
+> (**technique — maillage**, après un jour contenu) : audit des liens entrants servis (16
+> URLs) → `/realisations/chantier-en-cours` n'était lié par **aucune page service** (5
+> entrants : hub + 3 dossiers + accueil), alors que `RELATED_SERVICES` le rattache à
+> enrobé et préparation ; idem `parking-voirie-pro` ← préparation. `VOIR_AUSSI`
+> (`services.$slug.tsx`) remis en miroir : enrobé → chantier-en-cours ; préparation →
+> parking + chantier-en-cours (raisons tirées des Q/R existantes, rien de neuf affirmé). H2
+> « — Sur le même chantier » (identique sur 6 pages) → sur-titre + **H2 question propre à
+> chaque service** (« Où voir … en photos, et quels travaux … ? ») + 1 phrase de réponse qui
+> décrit les liens. Banc local SSR : prépa 10 464, enrobé 14 010, maçonnerie 10 327, drainage
+> 10 397, bordures 10 288, finitions 11 718 ; mobile 390 px sans débordement. `lastmod` /
+> `llms.txt` non touchés (liens et titres seuls). Build OK, `check:fige` OK. Archive : état
+> + positions du 14/10. **Écarté** : SSR des photos de `/realisations/*` (voir « en attente »).
+> ✅ Vérifié en prod (`1744e95`, `success`) : enrobé 14 010, prépa 10 461 (3 liens dossiers),
+> chantier-en-cours 5 → 7 entrants, parking 6 → 7, IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 14/11/2026
+
+| Contrôle | 14/11/2026 | vs 13/11 |
+|---|---|---|
+| Déploiement `main` (`2cc278a`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; arnaque 11 880 (Q/R du 13/11 en ligne) | = banc |
+| `verif-lastmod` / `verif-faq` (prod) | 15/16 (seul écart connu `/`) ; FAQ accueil 5/5 | = |
+| Liens entrants servis (min.) | chantier-en-cours 5, drainage 5, finitions 5, parking 6 | 🆕 relevé |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.

@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 14 décembre 2026
+Dernière mise à jour : 15 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -290,6 +290,20 @@ délimiter par les communes « les zones où des mesures doivent être prises po
 l'imperméabilisation des sols ». Avant de goudronner : demander en mairie le zonage
 pluvial et le règlement applicables à l'adresse.
 Source : https://www.senat.fr/questions/base/2015/qSEQ150416001.html
+
+### Où placer un puits d'infiltration pour l'eau d'une cour, et que change le sous-sol calcaire du Jura ?
+Dans la partie basse du terrain, à une distance du bâtiment au moins égale à la profondeur
+du puits, jamais en bas d'une rampe vers un sous-sol, avec décantation en amont, 10 à 20 cm
+de sable minimum sous géotextile et deux nettoyages par an (ADOPTA, fiche n° 8, août 2019).
+10 mm de pluie sur 100 m² = 1 m³ d'eau. Le massif du Jura est en grande partie karstique :
+70 % de ses captages sont d'origine karstique (plaquette Rhône-Méditerranée, 2013) et l'eau
+y circule vite, avec ce qu'elle transporte. La doctrine de l'État pour le Grand Est voisin (février 2020)
+demande, en zone karstique, de ne pas concentrer l'eau d'une surface roulée et de la filtrer
+ou de la décanter avant infiltration ; elle écarte le puits si la nappe peut remonter à
+moins d'un mètre. Essai de perméabilité et question en mairie (captage) avant de choisir.
+Source : https://www.meusegrandsud.fr/fileadmin/user_upload/mediatheque/agglo/Eaux_Pluviales/PLUVIAL_puits_infiltration_FT.pdf
+Source : https://rhone-mediterranee.eaufrance.fr/sites/sierm/files/content/migrate_documents/plaquette_karst_2013_VF.pdf
+Source : https://www.grand-est.developpement-durable.gouv.fr/IMG/pdf/doctrine_pluviale_grand_est-compresse.pdf
 
 ### Quel caniveau à grille poser devant un garage ou en bas d'une descente ?
 Un caniveau de classe adaptée au véhicule le plus lourd, posé au point bas et raccordé à
@@ -661,7 +675,8 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   drainage périphérique, évacuation des eaux pluviales. Contient aussi les réponses
   détaillées sur l'eau (écoulement vers le terrain voisin et Code civil, pente minimum
   de 1,5 %, origine des flaques, obligations d'infiltration des parkings de plus de
-  500 m², drain ou pente, rejet vers la rue ou un réseau et zonage pluvial, classe de
+  500 m², drain ou pente, rejet vers la rue ou un réseau et zonage pluvial,
+  implantation d'un puits d'infiltration en sous-sol karstique, classe de
   caniveau à grille devant un garage selon NF EN 1433, enrobé drainant ou revêtement
   perméable sous les hivers du Jura), avec leurs sources.
 - [Bordures & murets](https://www.hcetp.com/services/bordures-murets) : bordures béton

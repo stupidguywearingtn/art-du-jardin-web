@@ -8,6 +8,19 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **15/12/2026 — Déploiement OK** (`e002681` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, source Cerema servie). Chantier (**contenu**, après un jour technique) :
+> **`/services/drainage-pentes`** (lastmod 17/11, la plus ancienne) +1 Q/R **« Où placer un puits
+> d'infiltration pour l'eau d'une cour, et que change le sous-sol calcaire du Jura ? »** — la Q/R
+> « puits perdu » du 15/10 (`preparation-terrain`) ne traitait que l'usage et les eaux usées.
+> Sources lues en PDF le 15/12 : ADOPTA fiche n° 8 (août 2019 : distance au bâtiment ≥ profondeur,
+> pas en bas d'une rampe, sable 10-20 cm, 2 nettoyages/an, 48 h) ; plaquette karst du Jura (nov.
+> 2013 : 70 % des captages du massif d'origine karstique) ; doctrine DREAL Grand Est (févr. 2020,
+> cas particuliers 5 et 6). La doctrine est présentée comme celle d'une **région voisine**, pas
+> comme une règle du Jura. Rien affirmé sur la géologie de Cize ni sur une pratique d'HCE.
+> FAQ 8 → 9, lead complété, +3 sources, lastmod + `llms.txt` 15/12. Build OK, `check:fige` OK.
+> Archive : état + positions du 14/11.
+
 > ✅ **14/12/2026 — Déploiement OK** (`f653a17` : statut GitHub `success`). Prod = dernier
 > commit (Q/R types de murs du 13/12 déjà vérifiée en prod). Lundi : veille (voir Techniques
 > apprises). Chantier (**technique**, après un jour contenu) : **source morte de
@@ -435,23 +448,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`fbc29c3`, `success`) : 12 521 car. (= banc), FAQ 7/7, `llms.txt`
 > servi, IndexNow 16 URLs → 200.
 
-> ✅ **14/11/2026 — Déploiement OK** (`2cc278a` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; `/arnaque-goudronnage` 11 880 = banc du 13/11). Chantier
-> (**technique — maillage**, après un jour contenu) : audit des liens entrants servis (16
-> URLs) → `/realisations/chantier-en-cours` n'était lié par **aucune page service** (5
-> entrants : hub + 3 dossiers + accueil), alors que `RELATED_SERVICES` le rattache à
-> enrobé et préparation ; idem `parking-voirie-pro` ← préparation. `VOIR_AUSSI`
-> (`services.$slug.tsx`) remis en miroir : enrobé → chantier-en-cours ; préparation →
-> parking + chantier-en-cours (raisons tirées des Q/R existantes, rien de neuf affirmé). H2
-> « — Sur le même chantier » (identique sur 6 pages) → sur-titre + **H2 question propre à
-> chaque service** (« Où voir … en photos, et quels travaux … ? ») + 1 phrase de réponse qui
-> décrit les liens. Banc local SSR : prépa 10 464, enrobé 14 010, maçonnerie 10 327, drainage
-> 10 397, bordures 10 288, finitions 11 718 ; mobile 390 px sans débordement. `lastmod` /
-> `llms.txt` non touchés (liens et titres seuls). Build OK, `check:fige` OK. Archive : état
-> + positions du 14/10. **Écarté** : SSR des photos de `/realisations/*` (voir « en attente »).
-> ✅ Vérifié en prod (`1744e95`, `success`) : enrobé 14 010, prépa 10 461 (3 liens dossiers),
-> chantier-en-cours 5 → 7 entrants, parking 6 → 7, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -618,6 +614,17 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 15/12/2026
+
+| Contrôle | 15/12/2026 | vs 14/12 |
+|---|---|---|
+| Déploiement `main` (`e002681`) | **`success`** (Vercel) | = |
+| Prod | 16/16 URLs en 200 | = |
+| `WebSearch` (US, indicatif) : goudronnage cour Jura / enrobé à chaud Jura / réfection parking | hcetp.com **absent** des 3 ; annuaire 118712 (fiche HCE) présent sur 2/3 | pas de relevé 14/12 |
+
+Autres requêtes non relevées (canal non représentatif). Pas d'accès Search Console. **Yanis** :
+Performances 28 j ; rapport « IA générative » par page.
 
 ### Positions mesurées — 14/12/2026
 
@@ -952,20 +959,10 @@ impressions ; comparer 7 jours avant le 10/11 et 7 jours après le ~24/11.
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
 
-### Positions mesurées — 14/11/2026
-
-| Contrôle | 14/11/2026 | vs 13/11 |
-|---|---|---|
-| Déploiement `main` (`2cc278a`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; arnaque 11 880 (Q/R du 13/11 en ligne) | = banc |
-| `verif-lastmod` / `verif-faq` (prod) | 15/16 (seul écart connu `/`) ; FAQ accueil 5/5 | = |
-| Liens entrants servis (min.) | chantier-en-cours 5, drainage 5, finitions 5, parking 6 | 🆕 relevé |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
-
 ## Chantiers faits
+
+### 15/12/2026 — `/services/drainage-pentes` : Q/R puits d'infiltration et sous-sol karstique
+Q/R n° 7 (avant « caniveau à grille »), FAQ 9, +3 sources. Ne pas refaire une Q/R puits perdu.
 
 ### 14/12/2026 — `/realisations/preparation-terrassement` : source chaux morte remplacée (Cerema 2018)
 Phrase « terre végétale » retirée (plus sourcée), remplacée par les impuretés listées par le
@@ -1109,6 +1106,18 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 15/12/2026 — prime sur tout ce qui suit.**
+> ✅ Source chaux vérifiée en prod. ✅ Q/R puits d'infiltration sur `drainage-pentes`.
+> 1. Technique demain (alternance), au choix ; contenu suivant : la plus ancienne hors accueil et
+>    mentions légales = `/services/finitions-soignees` (lastmod 20/11).
+> 2. Fiche annuaire **118712.fr** « H.C.E Aménagement de Cours en Enrobés » (lue le 15/12) :
+>    « 40 Bis avenue Etienne Lamy », création au 1er avril **2010**. L'adresse « 40 Bis » concorde
+>    avec le registre, Mappy et PagesJaunes : **ne pas la faire « corriger » en 40**, voir les
+>    Hypothèses des 04/10 (40 Bis) et 07/10 (2010), toujours à trancher par le client.
+> 3. Spam update en cours (≤ 22/12), core update pas lancée au 08/12 : rien « en réaction ».
+> 4. Révision NF P94-281 : ~mi-janvier. Crawl des liens externes : ~12/01.
+> 5. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 14/12/2026 — prime sur tout ce qui suit.**
 > ✅ Source chaux remplacée (à vérifier en prod, puis IndexNow). Plus aucune source morte connue.

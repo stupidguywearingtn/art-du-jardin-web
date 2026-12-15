@@ -20,6 +20,7 @@ et à compléter en fin de run.
 > comme une règle du Jura. Rien affirmé sur la géologie de Cize ni sur une pratique d'HCE.
 > FAQ 8 → 9, lead complété, +3 sources, lastmod + `llms.txt` 15/12. Build OK, `check:fige` OK.
 > Archive : état + positions du 14/11.
+> ✅ Vérifié en prod (`026408d`, `success`) : Q/R servie, FAQPage = FAQ visible, lastmod 2026-12-15 (page + sitemap), `llms.txt` 15/12 ; IndexNow envoyé.
 
 > ✅ **14/12/2026 — Déploiement OK** (`f653a17` : statut GitHub `success`). Prod = dernier
 > commit (Q/R types de murs du 13/12 déjà vérifiée en prod). Lundi : veille (voir Techniques

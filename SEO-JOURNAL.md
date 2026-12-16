@@ -8,6 +8,17 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **16/12/2026 — Déploiement OK** (`060c7f4` : `success`). Prod = dernier commit (16/16 en 200).
+> Chantier (**technique**) : 🔴 **les photos du site étaient invisibles pour Google Images.**
+> Mesuré le 16/12 : (1) les `<img>` des services et des 4 dossiers, et le visuel de l'accueil,
+> pointaient vers `wsrv.nl/?url=…`, or `https://wsrv.nl/robots.txt` porte `User-agent: *` /
+> `Disallow: /*?*` ; (2) les originaux Supabase (99 photos sur 102 des dossiers) sont servis avec
+> `x-robots-tag: none`, et wsrv les désigne en `rel="canonical"`. Corrigé : photos du dépôt en
+> copies WebP statiques (`public/photos/web/`, 39 fichiers), photos des dossiers via la nouvelle
+> route `/images/chantiers/<fichier>` (même vignette 700 px, en-têtes propres, cache CDN 30 j,
+> repli sur l'ancienne URL si échec) ; `WebPage.image` des dossiers = ces mêmes URLs ;
+> `max-image-preview:large` sur les 16 pages. Aucun texte ni rendu changé → lastmod inchangés.
+
 > ✅ **15/12/2026 — Déploiement OK** (`e002681` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, source Cerema servie). Chantier (**contenu**, après un jour technique) :
 > **`/services/drainage-pentes`** (lastmod 17/11, la plus ancienne) +1 Q/R **« Où placer un puits
@@ -616,6 +627,18 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
 
+### Positions mesurées — 16/12/2026
+
+| Contrôle | 16/12/2026 | vs 15/12 |
+|---|---|---|
+| Déploiement `main` (`060c7f4`) | **`success`** (Vercel) | = |
+| Prod | 16/16 URLs en 200 ; ancres internes, titres, canonical, H1 : 0 anomalie | = |
+| Photos explorables par Google Images (hors `/photos/` de l'accueil) | **0** → toutes après déploiement | ✅ |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 4 (goudronnage cour Jura, enrobé à chaud Jura, enrobé Champagnole, terrassement Jura) | = (3 relevées le 15/12) |
+
+Pas d'accès Search Console. **Yanis** : Performances › type de recherche « Image », à relever
+maintenant (point zéro) puis dans 3-4 semaines.
+
 ### Positions mesurées — 15/12/2026
 
 | Contrôle | 15/12/2026 | vs 14/12 |
@@ -949,18 +972,12 @@ requêtes à impressions (dont « enrobé drainant », « caniveau »).
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; comparer 7 jours avant le 10/11 et 7 jours après le ~24/11.
 
-### Positions mesurées — 15/11/2026
-
-| Contrôle | 15/11/2026 | vs 14/11 |
-|---|---|---|
-| Déploiement `main` (`ae8a9a9`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maillage du 14/11 servi (enrobé 14 010) | = |
-| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
-
 ## Chantiers faits
+
+### 16/12/2026 — Photos servies depuis www.hcetp.com au lieu de wsrv.nl (bloqué à Google Images)
+`src/lib/optimizeImage.ts`, route `src/routes/images.chantiers.$file.ts`, `public/photos/web/`.
+**Nouvelle image `/assets/`** : générer ses WebP 800/1200 (q 76) et l'ajouter à `LOCAL_WEBP`, sinon
+elle repasse par wsrv. Contrôle : `curl -s <page> | grep -c wsrv.nl` → 0 sur les 16 URLs.
 
 ### 15/12/2026 — `/services/drainage-pentes` : Q/R puits d'infiltration et sous-sol karstique
 Q/R n° 7 (avant « caniveau à grille »), FAQ 9, +3 sources. Ne pas refaire une Q/R puits perdu.
@@ -1107,6 +1124,16 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 16/12/2026 — prime sur tout ce qui suit.**
+> ✅ Photos rendues explorables (domaine propre, plus de wsrv.nl).
+> 1. Contenu demain : `/services/finitions-soignees` (lastmod 20/11, la plus ancienne).
+> 2. Technique suivant : images dans le sitemap (`image:image`) pour les 4 dossiers ; textes
+>    alternatifs des photos de dossier : beaucoup portent le titre du dossier (défaut faute
+>    d'`alt_text` en base) → à remplir dans l'admin, ou carte fichier → texte dans le code après
+>    avoir **regardé** chaque photo.
+> 3. Spam update en cours (≤ 22/12) : rien « en réaction ». NF P94-281 et liens externes : mi-janvier.
+> 4. Yanis : Search Console (« Image » + « Web ») ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 15/12/2026 — prime sur tout ce qui suit.**
 > ✅ Source chaux vérifiée en prod. ✅ Q/R puits d'infiltration sur `drainage-pentes`.
@@ -3299,6 +3326,13 @@ récupérer sans rien réécrire. **Sans cette requête, le travail restait perd
 ---
 
 ## Techniques apprises
+
+### 16/12/2026 — ⚙️ Une image affichée n'est pas une image indexable : vérifier l'hôte de l'image
+Contrôler, pour l'hôte du `src` : son `robots.txt`, l'en-tête `x-robots-tag` et l'en-tête
+`Link: rel="canonical"`. Le stockage public Supabase envoie `x-robots-tag: none`, équivalent de
+`noindex, nofollow` ; wsrv.nl interdit toute URL à paramètres. Sans `max-image-preview`, Google
+« peut » se limiter à un aperçu de taille par défaut. Source : developers.google.com/search/docs/
+crawling-indexing/robots-meta-tag (lu le 16/12/2026).
 
 ### 14/12/2026 (lundi) — 📚 Spam update de décembre en cours ; 📚 core update de décembre toujours pas lancée
 - **Spam update de décembre 2026** : démarrée le 08/12 à 08 h 29 UTC, mondiale, toutes langues ;

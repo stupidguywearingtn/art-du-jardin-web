@@ -63,6 +63,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Enrobé · Cours · Parkings · Terrassement — HCE Jura & Ain" },
+      { name: "robots", content: "index,follow,max-image-preview:large" },
       {
         name: "description",
         content:

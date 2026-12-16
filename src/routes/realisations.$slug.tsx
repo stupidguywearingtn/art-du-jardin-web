@@ -724,7 +724,7 @@ export const Route = createFileRoute("/realisations/$slug")({
       meta: [
         { title: meta.title },
         { name: "description", content: meta.description },
-        { name: "robots", content: "index,follow" },
+        { name: "robots", content: "index,follow,max-image-preview:large" },
         { property: "og:title", content: meta.title },
         { property: "og:description", content: meta.description },
         { property: "og:url", content: `https://www.hcetp.com/realisations/${params.slug}` },
@@ -807,14 +807,15 @@ export const Route = createFileRoute("/realisations/$slug")({
                     : {}),
                   /* `image` (29/11/2026) : les photos réellement rendues dans
                      la grille du HTML servi (même liste, même ordre), 12 au
-                     plus. Absent si la base n'a pas répondu. */
+                     plus. Absent si la base n'a pas répondu. Depuis le 16/12/2026 :
+                     mêmes URLs que les `<img>`, sur notre domaine (les
+                     originaux Supabase portent `x-robots-tag: none`). */
                   ...(loaderData?.photos?.length
                     ? {
                         image: loaderData.photos
                           .slice(0, 12)
-                          .map((p) =>
-                            p.url.startsWith("/") ? `https://www.hcetp.com${p.url}` : p.url,
-                          ),
+                          .map((p) => optimizeGalleryThumbUrl(p.url))
+                          .map((u) => (u.startsWith("/") ? `https://www.hcetp.com${u}` : u)),
                       }
                     : {}),
                 }),
@@ -1019,7 +1020,7 @@ function RealisationsPage() {
                     style={{ background: "var(--surface)" }}
                   >
                     <img
-                      src={optimizeGalleryThumbUrl(p.url, 700)}
+                      src={optimizeGalleryThumbUrl(p.url)}
                       alt={p.alt_text ?? fb.title}
                       loading="lazy"
                       onError={(e) => {
@@ -1181,7 +1182,7 @@ function RealisationsPage() {
                       aria-label={`Ouvrir la photo ${idx + 1}`}
                     >
                       <img
-                        src={optimizeGalleryThumbUrl(p.url, 700)}
+                        src={optimizeGalleryThumbUrl(p.url)}
                         alt={p.alt_text ?? category.title}
                         loading="lazy"
                         onError={(e) => {

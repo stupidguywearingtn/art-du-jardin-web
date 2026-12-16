@@ -25,6 +25,7 @@ import { Route as RealisationsAvantApresRouteImport } from './routes/realisation
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ServicesGarantieSavRouteImport } from './routes/services.garantie-sav'
 import { Route as ApiPublicDevisRouteImport } from './routes/api/public/devis'
+import { Route as ImagesChantiersFileRouteImport } from './routes/images.chantiers.$file'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -110,6 +111,11 @@ const ApiPublicDevisRoute = ApiPublicDevisRouteImport.update({
   path: '/api/public/devis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImagesChantiersFileRoute = ImagesChantiersFileRouteImport.update({
+  id: '/images/chantiers/$file',
+  path: '/images/chantiers/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
   id: '/lovable/email/suppression',
   path: '/lovable/email/suppression',
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/services/garantie-sav': typeof ServicesGarantieSavRoute
   '/realisations/': typeof RealisationsIndexRoute
   '/api/public/devis': typeof ApiPublicDevisRoute
+  '/images/chantiers/$file': typeof ImagesChantiersFileRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/services/garantie-sav': typeof ServicesGarantieSavRoute
   '/realisations': typeof RealisationsIndexRoute
   '/api/public/devis': typeof ApiPublicDevisRoute
+  '/images/chantiers/$file': typeof ImagesChantiersFileRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -196,6 +204,7 @@ export interface FileRoutesById {
   '/services/garantie-sav': typeof ServicesGarantieSavRoute
   '/realisations/': typeof RealisationsIndexRoute
   '/api/public/devis': typeof ApiPublicDevisRoute
+  '/images/chantiers/$file': typeof ImagesChantiersFileRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -220,6 +229,7 @@ export interface FileRouteTypes {
     | '/services/garantie-sav'
     | '/realisations/'
     | '/api/public/devis'
+    | '/images/chantiers/$file'
     | '/lovable/email/suppression'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
@@ -242,6 +252,7 @@ export interface FileRouteTypes {
     | '/services/garantie-sav'
     | '/realisations'
     | '/api/public/devis'
+    | '/images/chantiers/$file'
     | '/lovable/email/suppression'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
@@ -264,6 +275,7 @@ export interface FileRouteTypes {
     | '/services/garantie-sav'
     | '/realisations/'
     | '/api/public/devis'
+    | '/images/chantiers/$file'
     | '/lovable/email/suppression'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
@@ -287,6 +299,7 @@ export interface RootRouteChildren {
   ServicesGarantieSavRoute: typeof ServicesGarantieSavRoute
   RealisationsIndexRoute: typeof RealisationsIndexRoute
   ApiPublicDevisRoute: typeof ApiPublicDevisRoute
+  ImagesChantiersFileRoute: typeof ImagesChantiersFileRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -407,6 +420,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDevisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/images/chantiers/$file': {
+      id: '/images/chantiers/$file'
+      path: '/images/chantiers/$file'
+      fullPath: '/images/chantiers/$file'
+      preLoaderRoute: typeof ImagesChantiersFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/suppression': {
       id: '/lovable/email/suppression'
       path: '/lovable/email/suppression'
@@ -455,6 +475,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesGarantieSavRoute: ServicesGarantieSavRoute,
   RealisationsIndexRoute: RealisationsIndexRoute,
   ApiPublicDevisRoute: ApiPublicDevisRoute,
+  ImagesChantiersFileRoute: ImagesChantiersFileRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

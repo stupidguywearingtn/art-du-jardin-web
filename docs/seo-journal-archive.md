@@ -6253,3 +6253,15 @@ impressions ; indexation de `/arnaque-goudronnage` (et requête « arnaque goudr
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
+
+<!-- archivé le 16/12/2026 -->
+### Positions mesurées — 15/11/2026
+
+| Contrôle | 15/11/2026 | vs 14/11 |
+|---|---|---|
+| Déploiement `main` (`ae8a9a9`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maillage du 14/11 servi (enrobé 14 010) | = |
+| SERP | non relevée (canal `WebSearch` US, non représentatif) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.

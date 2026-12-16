@@ -151,7 +151,7 @@ export const Route = createFileRoute("/realisations/")({
     meta: [
       { title: TITRE },
       { name: "description", content: DESCRIPTION },
-      { name: "robots", content: "index,follow" },
+      { name: "robots", content: "index,follow,max-image-preview:large" },
       { property: "og:title", content: TITRE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: URL_HUB },

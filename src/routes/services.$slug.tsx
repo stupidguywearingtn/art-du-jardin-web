@@ -986,6 +986,7 @@ export const Route = createFileRoute("/services/$slug")({
       ? [
           { title: loaderData.seoTitle },
           { name: "description", content: loaderData.seoDescription ?? loaderData.intro },
+          { name: "robots", content: "index,follow,max-image-preview:large" },
           { property: "og:title", content: loaderData.seoTitle },
           { property: "og:description", content: loaderData.seoDescription ?? loaderData.intro },
           /* Aperçu de partage (19/11/2026) : l'og:image pointait vers

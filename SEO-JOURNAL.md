@@ -14,10 +14,14 @@ et à compléter en fin de run.
 > pointaient vers `wsrv.nl/?url=…`, or `https://wsrv.nl/robots.txt` porte `User-agent: *` /
 > `Disallow: /*?*` ; (2) les originaux Supabase (99 photos sur 102 des dossiers) sont servis avec
 > `x-robots-tag: none`, et wsrv les désigne en `rel="canonical"`. Corrigé : photos du dépôt en
-> copies WebP statiques (`public/photos/web/`, 39 fichiers), photos des dossiers via la nouvelle
+> copies WebP statiques (`public/photos/web/`, 38 fichiers), photos des dossiers via la nouvelle
 > route `/images/chantiers/<fichier>` (même vignette 700 px, en-têtes propres, cache CDN 30 j,
 > repli sur l'ancienne URL si échec) ; `WebPage.image` des dossiers = ces mêmes URLs ;
 > `max-image-preview:large` sur les 16 pages. Aucun texte ni rendu changé → lastmod inchangés.
+> ✅ Vérifié en prod (`07b412e`, `success`) : 0 `wsrv.nl` sur 16 pages, 126/126 images en 200
+> `image/webp`, sans `x-robots-tag` ni `Link` ; Playwright 5 pages : toutes affichées, 0 repli, 0
+> erreur console. Premier affichage après chaque déploiement plus lent (moy. 1,0 s, max 7,2 s par
+> vignette), puis cache CDN (`HIT`). Si ça gêne : préchauffer les URLs après déploiement.
 
 > ✅ **15/12/2026 — Déploiement OK** (`e002681` : statut GitHub `success`). Prod = dernier
 > commit (16/16 en 200, source Cerema servie). Chantier (**contenu**, après un jour technique) :

@@ -8,6 +8,16 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **17/12/2026 — Déploiement OK** (`e1e57ad` : `success`). Prod = dernier commit (16/16 en 200,
+> 0 `wsrv.nl`, `llms.txt` identique au dépôt). Chantier (**contenu**, après un jour technique) :
+> **`/services/finitions-soignees`** (lastmod 20/11, la plus ancienne) +1 Q/R **« Comment reboucher
+> un trou dans une cour en enrobé, et combien de temps la réparation tient-elle ? »**. Le site
+> traitait la cause des nids-de-poule et le pontage des fissures (`enrobe-a-chaud`), pas la
+> réparation d'un trou. Source lue en PDF : guide CERIU (Québec, 2010) : étapes, couches ≤ 50 mm,
+> 3-12 mois à froid, 12-24 mois à chaud (trou isolé, pose manuelle). Présenté comme écrit pour des
+> **rues** québécoises. Rien affirmé sur une offre de petite réparation chez HCE (non connue).
+> FAQ 8 → 9, lead complété, +1 source, lastmod + `llms.txt` 17/12. Build OK, `check:fige` OK.
+
 > ✅ **16/12/2026 — Déploiement OK** (`060c7f4` : `success`). Prod = dernier commit (16/16 en 200).
 > Chantier (**technique**) : 🔴 **les photos du site étaient invisibles pour Google Images.**
 > Mesuré le 16/12 : (1) les `<img>` des services et des 4 dossiers, et le visuel de l'accueil,
@@ -421,49 +431,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`0491dc1`, `success`) : `og:image` = `/og/<slug>.jpg` sur les 6 services,
 > 6 fichiers en 200 (257-270 Ko), texte 16/16 inchangé, IndexNow 16 URLs → 200.
 
-> ✅ **17/11/2026 — Déploiement OK** (`810d7c9` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; enrobé 14 157, drainage 10 554, arnaque 12 075 = vérif. du 16/11).
-> Chantier (**contenu**, après un jour technique) : **`/services/drainage-pentes`** (lastmod
-> 17/10, la plus ancienne des `/services/*`) +1 Q/R **« Un enrobé drainant ou un revêtement
-> perméable est-il une bonne idée pour une cour dans le Jura ? »** — IDRRIM note n° 43 (déc.
-> 2020, lue en PDF) : BBDr « est à éviter » en zone hivernale rigoureuse (surface plus froide,
-> effet réservoir gel/dégel) ; canton de Genève, fiche « Revêtement perméable » (25/07/2024) :
-> pente < 2,5 %, colmatage par les fines, salage/sablage « fortement déconseillés » ;
-> Champagnole 111,7 j de gel (source déjà citée). **Zone H du Jura NON affirmée** (carte image
-> seulement) ; rien affirmé sur ce que pose ou non HCE. Chapeau mis à jour, 3 sources,
-> `PAGE_UPDATED` + `llms.txt` 17/11. Banc local : **12 774 car.**, FAQPage 8 Q. Build OK,
-> `check:fige` OK. Archive : état + positions du 17/10.
-> ✅ Vérifié en prod (`4648acd`, `success`) : 12 774 car. (= banc), lastmod 2026-11-17,
-> `llms.txt` servi, IndexNow 16 URLs → 200.
-
-> ✅ **16/11/2026 — Déploiement OK** (`d9dd85d` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; bordures 12 521 = vérif. du 15/11). Lundi : veille (voir
-> « Techniques apprises » : **core update de novembre en cours depuis le 10/11**). Chantier
-> (**technique — maillage**, après un jour contenu) : liens entrants servis recomptés (16 URLs) →
-> `drainage-pentes` 5 et `finitions-soignees` 5 (minimum du site). +3 liens contextuels, raison
-> tirée des Q/R existantes : enrobé → drainage (pente, flaques) ; drainage → finitions (« surface
-> qui ne retient pas l'eau », point de réception) ; `/arnaque-goudronnage` (section « signes »)
-> → finitions (3 critères d'un enrobé bien posé). **Écarté** : `RELATED_SERVICES` parking →
-> drainage — les 11 photos du dossier relues ne montrent ni caniveau ni grille, et le bloc dit
-> « prestations visibles sur ces photos ». Banc local : enrobé 14 157, drainage 10 554, arnaque
-> 12 075. `lastmod` / `llms.txt` non touchés (liens seuls). Build OK, `check:fige` OK.
-> Archive : état + positions du 16/10.
-> ✅ Vérifié en prod (`e275948`, `success`) : enrobé 14 157, drainage 10 554, arnaque 12 075
-> (= banc) ; entrants servis drainage 6, finitions 7 ; IndexNow 16 URLs → 200.
-
-> ✅ **15/11/2026 — Déploiement OK** (`ae8a9a9` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; enrobé 14 010, prépa 10 461 = vérif. du 14/11). Chantier
-> (**contenu**, après un jour technique) : **`/services/bordures-murets`** (10 288 en prod) +1
-> Q/R **« Quel béton pour une bordure ou un muret exposé au gel et au sel dans le Jura ? »** —
-> classes XF1-XF4 (NF EN 206/CN) choisies selon le niveau de gel (FD P 18-326, par canton) et
-> la fréquence de salage (< 10 j/an ; ≥ 30 j/an) — AFGC 01/02/2018 et 14/02/2023 ; zone de
-> 6 m d'une chaussée salée — FIB/CERIB 03/2021. **Zone de gel du Jura NON affirmée** (seules
-> sources trouvées = copies piratées du FD AFNOR) ; rien affirmé sur le béton qu'utilise HCE.
-> 3 sources, chapeau mis à jour, `PAGE_UPDATED` + `llms.txt` 15/11. Banc local : **12 521
-> car.**, FAQ 7/7. Build OK, `check:fige` OK. Archive : état + positions du 15/10.
-> ✅ Vérifié en prod (`fbc29c3`, `success`) : 12 521 car. (= banc), FAQ 7/7, `llms.txt`
-> servi, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -630,6 +597,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 17/12/2026
+
+| Contrôle | 17/12/2026 | vs 16/12 |
+|---|---|---|
+| Déploiement `main` (`e1e57ad`) | **`success`** (Vercel) | = |
+| Prod | 16/16 URLs en 200, 1 H1 par page, 0 `wsrv.nl` | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) | 4 → 3 (enrobé Champagnole perdue ; bruit possible) |
+
+Pas d'accès Search Console. **Yanis** : Performances 28 j, types « Web » et « Image ».
 
 ### Positions mesurées — 16/12/2026
 
@@ -953,30 +930,10 @@ requêtes à impressions (comparer 7 j avant le 10/11 et 7 j après le 24/11).
 Pas d'accès Search Console (PageSpeed API : quota du jour épuisé). **À relever par Yanis** :
 « Signaux Web essentiels » mobile (LCP de l'accueil) ; après le ~24/11 : « Performances IA ».
 
-### Positions mesurées — 17/11/2026
-
-| Contrôle | 17/11/2026 | vs 16/11 |
-|---|---|---|
-| Déploiement `main` (`810d7c9`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maillage du 16/11 servi | = banc |
-| SERP | non relevée (canal `WebSearch` US) ; core update en cours jusqu'à ~24/11 | — |
-
-Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
-requêtes à impressions (dont « enrobé drainant », « caniveau »).
-
-### Positions mesurées — 16/11/2026
-
-| Contrôle | 16/11/2026 | vs 15/11 |
-|---|---|---|
-| Déploiement `main` (`d9dd85d`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; bordures 12 521 (= banc 15/11) | = |
-| Liens entrants servis (min., avant run) | drainage 5, finitions 5, bordures 6, parking/prépa/chantier 7 | = 14/11 |
-| SERP | non relevée (canal `WebSearch` US) ; **core update en cours 10/11 → ~24/11** : toute variation avant fin novembre = bruit | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
-impressions ; comparer 7 jours avant le 10/11 et 7 jours après le ~24/11.
-
 ## Chantiers faits
+
+### 17/12/2026 — `/services/finitions-soignees` : Q/R reboucher un trou (guide CERIU 2010)
+Q/R n° 8, FAQ 9, +1 source. Ne pas refaire une Q/R nid-de-poule ; fissures = `enrobe-a-chaud`.
 
 ### 16/12/2026 — Photos servies depuis www.hcetp.com au lieu de wsrv.nl (bloqué à Google Images)
 `src/lib/optimizeImage.ts`, route `src/routes/images.chantiers.$file.ts`, `public/photos/web/`.
@@ -1128,6 +1085,16 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 17/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R « reboucher un trou » sur `finitions-soignees`.
+> 1. Technique demain : images dans le sitemap (`image:image`) pour les 4 dossiers ; puis textes
+>    alternatifs des photos de dossier (après avoir **regardé** chaque photo).
+> 2. Contenu suivant : `/services/enrobe-a-chaud` (lastmod 22/11, la plus ancienne hors accueil et
+>    mentions légales).
+> 3. Spam update (≤ 22/12) : rien « en réaction ». NF P94-281 et liens externes : mi-janvier.
+> 4. Client (Naofal) : HCE accepte-t-elle les petites reprises (trou, tranchée) ? Si oui, le dire
+>    sur la page. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 16/12/2026 — prime sur tout ce qui suit.**
 > ✅ Photos rendues explorables (domaine propre, plus de wsrv.nl).

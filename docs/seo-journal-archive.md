@@ -6265,3 +6265,71 @@ impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; indexation de `/arnaque-goudronnage` et `/zone-intervention`.
+
+## Archivé le 17/12/2026 (état du 15 au 17/11, positions des 16 et 17/11/2026)
+
+> ✅ **17/11/2026 — Déploiement OK** (`810d7c9` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; enrobé 14 157, drainage 10 554, arnaque 12 075 = vérif. du 16/11).
+> Chantier (**contenu**, après un jour technique) : **`/services/drainage-pentes`** (lastmod
+> 17/10, la plus ancienne des `/services/*`) +1 Q/R **« Un enrobé drainant ou un revêtement
+> perméable est-il une bonne idée pour une cour dans le Jura ? »** — IDRRIM note n° 43 (déc.
+> 2020, lue en PDF) : BBDr « est à éviter » en zone hivernale rigoureuse (surface plus froide,
+> effet réservoir gel/dégel) ; canton de Genève, fiche « Revêtement perméable » (25/07/2024) :
+> pente < 2,5 %, colmatage par les fines, salage/sablage « fortement déconseillés » ;
+> Champagnole 111,7 j de gel (source déjà citée). **Zone H du Jura NON affirmée** (carte image
+> seulement) ; rien affirmé sur ce que pose ou non HCE. Chapeau mis à jour, 3 sources,
+> `PAGE_UPDATED` + `llms.txt` 17/11. Banc local : **12 774 car.**, FAQPage 8 Q. Build OK,
+> `check:fige` OK. Archive : état + positions du 17/10.
+> ✅ Vérifié en prod (`4648acd`, `success`) : 12 774 car. (= banc), lastmod 2026-11-17,
+> `llms.txt` servi, IndexNow 16 URLs → 200.
+
+> ✅ **16/11/2026 — Déploiement OK** (`d9dd85d` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; bordures 12 521 = vérif. du 15/11). Lundi : veille (voir
+> « Techniques apprises » : **core update de novembre en cours depuis le 10/11**). Chantier
+> (**technique — maillage**, après un jour contenu) : liens entrants servis recomptés (16 URLs) →
+> `drainage-pentes` 5 et `finitions-soignees` 5 (minimum du site). +3 liens contextuels, raison
+> tirée des Q/R existantes : enrobé → drainage (pente, flaques) ; drainage → finitions (« surface
+> qui ne retient pas l'eau », point de réception) ; `/arnaque-goudronnage` (section « signes »)
+> → finitions (3 critères d'un enrobé bien posé). **Écarté** : `RELATED_SERVICES` parking →
+> drainage — les 11 photos du dossier relues ne montrent ni caniveau ni grille, et le bloc dit
+> « prestations visibles sur ces photos ». Banc local : enrobé 14 157, drainage 10 554, arnaque
+> 12 075. `lastmod` / `llms.txt` non touchés (liens seuls). Build OK, `check:fige` OK.
+> Archive : état + positions du 16/10.
+> ✅ Vérifié en prod (`e275948`, `success`) : enrobé 14 157, drainage 10 554, arnaque 12 075
+> (= banc) ; entrants servis drainage 6, finitions 7 ; IndexNow 16 URLs → 200.
+
+> ✅ **15/11/2026 — Déploiement OK** (`ae8a9a9` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; enrobé 14 010, prépa 10 461 = vérif. du 14/11). Chantier
+> (**contenu**, après un jour technique) : **`/services/bordures-murets`** (10 288 en prod) +1
+> Q/R **« Quel béton pour une bordure ou un muret exposé au gel et au sel dans le Jura ? »** —
+> classes XF1-XF4 (NF EN 206/CN) choisies selon le niveau de gel (FD P 18-326, par canton) et
+> la fréquence de salage (< 10 j/an ; ≥ 30 j/an) — AFGC 01/02/2018 et 14/02/2023 ; zone de
+> 6 m d'une chaussée salée — FIB/CERIB 03/2021. **Zone de gel du Jura NON affirmée** (seules
+> sources trouvées = copies piratées du FD AFNOR) ; rien affirmé sur le béton qu'utilise HCE.
+> 3 sources, chapeau mis à jour, `PAGE_UPDATED` + `llms.txt` 15/11. Banc local : **12 521
+> car.**, FAQ 7/7. Build OK, `check:fige` OK. Archive : état + positions du 15/10.
+> ✅ Vérifié en prod (`fbc29c3`, `success`) : 12 521 car. (= banc), FAQ 7/7, `llms.txt`
+> servi, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 17/11/2026
+
+| Contrôle | 17/11/2026 | vs 16/11 |
+|---|---|---|
+| Déploiement `main` (`810d7c9`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; maillage du 16/11 servi | = banc |
+| SERP | non relevée (canal `WebSearch` US) ; core update en cours jusqu'à ~24/11 | — |
+
+Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
+requêtes à impressions (dont « enrobé drainant », « caniveau »).
+
+### Positions mesurées — 16/11/2026
+
+| Contrôle | 16/11/2026 | vs 15/11 |
+|---|---|---|
+| Déploiement `main` (`d9dd85d`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; bordures 12 521 (= banc 15/11) | = |
+| Liens entrants servis (min., avant run) | drainage 5, finitions 5, bordures 6, parking/prépa/chantier 7 | = 14/11 |
+| SERP | non relevée (canal `WebSearch` US) ; **core update en cours 10/11 → ~24/11** : toute variation avant fin novembre = bruit | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
+impressions ; comparer 7 jours avant le 10/11 et 7 jours après le ~24/11.

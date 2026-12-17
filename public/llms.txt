@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 15 décembre 2026
+Dernière mise à jour : 17 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -693,7 +693,9 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   qui évacue les gravats et où (tri à la source par flux), les mentions déchets obligatoires
   sur un devis (décret n° 2020-1817), la validation étape par étape, l'effet du sel de
   déneigement sur l'enrobé (essai Cerema 2015) et celui des taches de gazole ou d'huile
-  (solvants du bitume), et ce qu'un particulier peut encore utiliser contre l'herbe en
+  (solvants du bitume), comment reboucher un trou dans une cour en enrobé et combien de temps
+  cela tient (guide CERIU 2010 : couches de 50 mm au plus ; 3 à 12 mois à froid, 12 à 24 mois
+  à chaud pour un trou isolé repris à la main), et ce qu'un particulier peut encore utiliser contre l'herbe en
   bordure de cour (loi Labbé : plus de désherbant chimique de synthèse depuis le
   1er janvier 2019 ; biocontrôle, faible risque et produits utilisables en agriculture
   biologique autorisés) — avec leurs sources.

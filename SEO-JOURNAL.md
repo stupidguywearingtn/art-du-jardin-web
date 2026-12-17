@@ -17,6 +17,8 @@ et à compléter en fin de run.
 > 3-12 mois à froid, 12-24 mois à chaud (trou isolé, pose manuelle). Présenté comme écrit pour des
 > **rues** québécoises. Rien affirmé sur une offre de petite réparation chez HCE (non connue).
 > FAQ 8 → 9, lead complété, +1 source, lastmod + `llms.txt` 17/12. Build OK, `check:fige` OK.
+> Archive : états du 15 au 17/11, positions des 16 et 17/11.
+> ✅ Vérifié en prod (`d26ebe1`, `success`) : FAQ 9/9, lastmod 2026-12-17 (sitemap), `llms.txt` 17/12 ; IndexNow envoyé.
 
 > ✅ **16/12/2026 — Déploiement OK** (`060c7f4` : `success`). Prod = dernier commit (16/16 en 200).
 > Chantier (**technique**) : 🔴 **les photos du site étaient invisibles pour Google Images.**

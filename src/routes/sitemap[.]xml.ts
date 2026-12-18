@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { PAGE_UPDATED } from "@/lib/lastmod";
+import { fetchServedPhotosBySlug } from "@/hooks/useGallery";
+import { optimizeGalleryThumbUrl } from "@/lib/optimizeImage";
 
 // Hôte réellement servi : l'apex hcetp.com répond 308 vers www.hcetp.com.
 // Le sitemap, les canonical et robots.txt doivent tous pointer vers cet hôte,
@@ -23,6 +25,41 @@ interface SitemapEntry {
 // (l'élément est facultatif par URL) ; depuis le 12/10/2026 toutes en ont un.
 const lastmodOf = (path: string): string | undefined =>
   (PAGE_UPDATED as Record<string, { iso: string }>)[path]?.iso;
+
+/* Extension image (18/12/2026). Les 4 dossiers `/realisations/*` portent
+   ~100 photos de chantier réelles, stockées dans Supabase et servies via
+   `/images/chantiers/<fichier>` (voir `src/lib/optimizeImage.ts`). Elles sont
+   déjà dans le HTML servi (loader SSR du 29/11) ; le sitemap image les
+   déclare en plus, rattachées à leur page, ce que Google recommande pour les
+   images issues d'une base. On n'y met QUE les URLs servies par notre domaine
+   (jamais un repli wsrv.nl, bloqué par son robots.txt), et exactement celles
+   des `<img>` de la page. Seuls `<image:image>`/`<image:loc>` sont encore
+   lus par Google (les autres balises sont abandonnées depuis 2022). Si la
+   base ne répond pas (délai 2,5 s par dossier, jamais d'erreur levée), le
+   sitemap sort simplement sans bloc image : jamais moins qu'avant. */
+const DOSSIER_SLUGS = [
+  "cour-allee-privee",
+  "parking-voirie-pro",
+  "preparation-terrassement",
+  "chantier-en-cours",
+] as const;
+
+const xmlEscape = (v: string): string =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+async function dossierImages(): Promise<Record<string, string[]>> {
+  const lists = await Promise.all(
+    DOSSIER_SLUGS.map(async (slug) => {
+      const photos = await fetchServedPhotosBySlug(slug);
+      const urls = photos
+        .map((p) => optimizeGalleryThumbUrl(p.url))
+        .filter((u) => u.startsWith("/images/chantiers/") || u.startsWith("/photos/web/"))
+        .map((u) => `${BASE_URL}${u}`);
+      return [`/realisations/${slug}`, [...new Set(urls)].slice(0, 1000)] as const;
+    }),
+  );
+  return Object.fromEntries(lists);
+}
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -47,6 +84,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/mentions-legales", changefreq: "yearly", priority: "0.3" },
         ];
 
+        const images = await dossierImages();
+
         const urls = entries.map((e) =>
           [
             `  <url>`,
@@ -54,6 +93,9 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmodOf(e.path) ? `    <lastmod>${lastmodOf(e.path)}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
+            ...(images[e.path] ?? []).map(
+              (u) => `    <image:image>\n      <image:loc>${xmlEscape(u)}</image:loc>\n    </image:image>`,
+            ),
             `  </url>`,
           ]
             .filter(Boolean)
@@ -62,7 +104,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
           ...urls,
           `</urlset>`,
         ].join("\n");

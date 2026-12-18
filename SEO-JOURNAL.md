@@ -8,6 +8,17 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **18/12/2026 — Déploiement OK** (`555df47` : `success`). Prod = dernier commit (16/16 en 200,
+> 0 `wsrv.nl` ; dossiers : 47/16/26/10 vignettes `/images/chantiers/` dans le HTML). Chantier
+> (**technique**, après un jour contenu) : **sitemap image** — `sitemap.xml` déclare désormais,
+> sous chacun des 4 dossiers `/realisations/*`, ses photos en `<image:image><image:loc>` (seules
+> balises encore lues par Google) : **102 images** (49/17/26/10), exactement les URLs des `<img>`
+> servies (`/images/chantiers/…` + 3 copies `/photos/web/…-700.webp`), jamais un repli wsrv.
+> Lu en direct dans la base au moment de la requête (même lecture que la page, délai 2,5 s, sans
+> erreur levée : si la base ne répond pas, sitemap identique à avant). Testé en local avec la clé
+> publique : XML valide, 16 URLs, listes identiques aux pages. Aucun texte changé → lastmod
+> inchangés. Build OK, `check:fige` OK. Archive : rien (> 30 j : aucune entrée, pas de run le 18/11).
+
 > ✅ **17/12/2026 — Déploiement OK** (`e1e57ad` : `success`). Prod = dernier commit (16/16 en 200,
 > 0 `wsrv.nl`, `llms.txt` identique au dépôt). Chantier (**contenu**, après un jour technique) :
 > **`/services/finitions-soignees`** (lastmod 20/11, la plus ancienne) +1 Q/R **« Comment reboucher
@@ -600,6 +611,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
 
+### Positions mesurées — 18/12/2026
+
+| Contrôle | 18/12/2026 | vs 17/12 |
+|---|---|---|
+| Déploiement `main` (`555df47`) | **`success`** (Vercel) | = |
+| Prod | 16/16 URLs en 200, 0 `wsrv.nl` | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) | = |
+
+Pas d'accès Search Console. **Yanis** : Sitemaps › renvoyer `sitemap.xml` (images ajoutées).
+
 ### Positions mesurées — 17/12/2026
 
 | Contrôle | 17/12/2026 | vs 16/12 |
@@ -934,6 +955,11 @@ Pas d'accès Search Console (PageSpeed API : quota du jour épuisé). **À relev
 
 ## Chantiers faits
 
+### 18/12/2026 — Sitemap image : 102 photos des 4 dossiers (`image:image`)
+`src/routes/sitemap[.]xml.ts` (`dossierImages()`). Contrôle prod : `curl -s https://www.hcetp.com/sitemap.xml
+| grep -c '<image:loc>'` ≈ nb de vignettes des dossiers (102 au 18/12) ; 0 = base injoignable.
+Test local : `vite dev` avec `SUPABASE_URL` + `SUPABASE_PUBLISHABLE_KEY` (clé publique du bundle).
+
 ### 17/12/2026 — `/services/finitions-soignees` : Q/R reboucher un trou (guide CERIU 2010)
 Q/R n° 8, FAQ 9, +1 source. Ne pas refaire une Q/R nid-de-poule ; fissures = `enrobe-a-chaud`.
 
@@ -1087,6 +1113,14 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 18/12/2026 — prime sur tout ce qui suit.**
+> ✅ Sitemap image (4 dossiers, 102 photos) — à vérifier en prod (`<image:loc>` > 0), puis IndexNow.
+> 1. Contenu demain : `/services/enrobe-a-chaud` (lastmod 22/11, la plus ancienne).
+> 2. Technique suivant : textes alternatifs des photos de dossier (beaucoup = titre du dossier) —
+>    **regarder** chaque photo avant d'écrire ; correction durable = `alt_text` en base (admin).
+> 3. Spam update (≤ 22/12) : rien « en réaction ». NF P94-281 et liens externes : mi-janvier.
+> 4. Yanis : Search Console › Sitemaps › renvoyer `sitemap.xml` ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 17/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R « reboucher un trou » sur `finitions-soignees`.

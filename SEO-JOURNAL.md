@@ -18,6 +18,7 @@ et à compléter en fin de run.
 > erreur levée : si la base ne répond pas, sitemap identique à avant). Testé en local avec la clé
 > publique : XML valide, 16 URLs, listes identiques aux pages. Aucun texte changé → lastmod
 > inchangés. Build OK, `check:fige` OK. Archive : rien (> 30 j : aucune entrée, pas de run le 18/11).
+> ✅ Vérifié en prod (`d0ff030`, `success`) : 102 `<image:loc>`, XML valide, images en 200 `image/webp` ; IndexNow envoyé (200).
 
 > ✅ **17/12/2026 — Déploiement OK** (`e1e57ad` : `success`). Prod = dernier commit (16/16 en 200,
 > 0 `wsrv.nl`, `llms.txt` identique au dépôt). Chantier (**contenu**, après un jour technique) :
@@ -1115,7 +1116,7 @@ Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jour
 de suite.**
 
 > 🆕 **MISE À JOUR DU 18/12/2026 — prime sur tout ce qui suit.**
-> ✅ Sitemap image (4 dossiers, 102 photos) — à vérifier en prod (`<image:loc>` > 0), puis IndexNow.
+> ✅ Sitemap image (4 dossiers, 102 photos) vérifié en prod + IndexNow.
 > 1. Contenu demain : `/services/enrobe-a-chaud` (lastmod 22/11, la plus ancienne).
 > 2. Technique suivant : textes alternatifs des photos de dossier (beaucoup = titre du dossier) —
 >    **regarder** chaque photo avant d'écrire ; correction durable = `alt_text` en base (admin).

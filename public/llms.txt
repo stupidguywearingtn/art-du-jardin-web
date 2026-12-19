@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 17 décembre 2026
+Dernière mise à jour : 19 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -44,6 +44,21 @@ désigne aujourd'hui la pose d'un enrobé bitumineux. Le goudron véritable est 
 charbon et a cessé d'être utilisé dans les constructions routières au milieu des
 années 1980, son caractère cancérigène ayant été établi. L'enrobé à chaud posé par HCE
 est composé de granulats et de bitume, un liant issu de la distillation du pétrole.
+
+### Une vieille cour « goudronnée » peut-elle contenir du vrai goudron ou de l'amiante ?
+Du goudron, c'est possible si le revêtement date d'avant les années 1990 ; de l'amiante,
+c'est très improbable dans une cour. Rien ne se voit à l'œil nu : seule une analyse en
+laboratoire tranche. Le guide d'aide à la caractérisation des enrobés bitumineux (mis à
+jour le 20 novembre 2013) : « Les goudrons ne sont plus utilisés depuis 1993 » ; les
+autres dérivés de la houille ont suivi au milieu des années 2000. Au-delà de 50 mg/kg de HAP, les croûtes d'enrobé ne se
+réutilisent plus à chaud ; au-delà de 1 000 mg/kg, c'est un déchet dangereux (Cerema,
+avril 2014). Les enrobés amiantés « étaient exclusivement des couches de roulement »
+(jusqu'au début des années 1990, environ 0,4 % de la production) ; le tableau du guide
+indique une possibilité nulle pour les trottoirs, les voies à faible et moyen trafic et
+les parkings à faible trafic. Le guide ne traite pas des cours privées. Question à poser
+au devis : de quand date le revêtement à enlever, et où partiront les croûtes ?
+Sources : https://www.ensemble77.fr/wp-content/uploads/2018/06/Guide_aide_caracterisation_enrobes_bitumineux_USIRF_2013.pdf ·
+https://libios.fr/imgfr/produit/fichier/amiante-et-hap-dans-enrobe-s-bitumineux--cerema.pdf
 
 ### Qu'est-ce qu'un BBSG ?
 BBSG signifie « béton bitumineux semi-grenu », la famille d'enrobé la plus courante pour
@@ -648,8 +663,8 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   processus de chantier, questions fréquentes, demande de devis.
 - [Enrobé à chaud](https://www.hcetp.com/services/enrobe-a-chaud) : pose à la main
   à 150 °C, compactage maîtrisé, enrobé noir/rouge/saumon/bordeaux, garantie décennale.
-  Contient aussi les réponses détaillées sur le goudronnage (goudron et bitume, BBSG et
-  norme NF EN 13108, chaud ou froid, saison de pose dans le Jura) et sur la mise en œuvre
+  Contient aussi les réponses détaillées sur le goudronnage (goudron et bitume, goudron ou amiante
+  dans une vieille cour, BBSG et norme NF EN 13108, chaud ou froid, saison de pose dans le Jura) et sur la mise en œuvre
   elle-même — épaisseurs de couche de roulement, classes granulaires 0/10 et 0/14 et module
   de richesse, conditions dans lesquelles un enrobé neuf peut être posé sur l'ancien,
   origine des dégradations hivernales et entretien des fissures, choix du grade de bitume

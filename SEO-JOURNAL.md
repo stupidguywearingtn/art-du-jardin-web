@@ -8,6 +8,22 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **19/12/2026 — Déploiement OK** (`b6abda6` : `success`). Prod = dernier commit (pages clés
+> en 200, Q/R du 17/12 servie). Chantier (**contenu**, après un jour technique) :
+> **`/services/enrobe-a-chaud`** (lastmod 22/11, la plus ancienne) +1 Q/R **« Une vieille cour
+> « goudronnée » peut-elle contenir du vrai goudron ou de l'amiante ? »** (placée après « Goudronnage
+> et enrobé »). Angle vérifié absent du site (liste des ~115 Q/R relue ; la Q/R gazole/huile
+> existait déjà sur `finitions-soignees`, écartée). Sources lues : guide d'aide à la caractérisation
+> des enrobés bitumineux (comité national CNAM-TS/DGT/FNTP/INRS/OPPBTP/USIRF, màj 20/11/2013 :
+> goudrons arrêtés en 1993, amiante = couches de roulement jusqu'au début des années 90, ~0,4 % de
+> la production, possibilité nulle trottoirs / voies à faible-moyen trafic / parkings à faible
+> trafic, seuil HAP 50 mg/kg) ; Cerema Strasbourg, 04/04/2014 (> 1 000 mg/kg = déchet dangereux,
+> seul un dosage prouve l'absence de HAP). Rien affirmé sur une pratique d'HCE (analyses) ni sur une
+> obligation du particulier (le guide ne traite pas des cours privées). ⚠️ `check:fige` interdit
+> « 2005 » même hors année de création → date des dérivés houillers paraphrasée (« milieu des années
+> 2000 »). FAQ 11 → 12, lead complété, +2 sources, lastmod + `llms.txt` 19/12. Build OK, `check:fige` OK.
+> Archive : rien (aucune entrée > 30 j).
+
 > ✅ **18/12/2026 — Déploiement OK** (`555df47` : `success`). Prod = dernier commit (16/16 en 200,
 > 0 `wsrv.nl` ; dossiers : 47/16/26/10 vignettes `/images/chantiers/` dans le HTML). Chantier
 > (**technique**, après un jour contenu) : **sitemap image** — `sitemap.xml` déclare désormais,
@@ -612,6 +628,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
 
+### Positions mesurées — 19/12/2026
+
+| Contrôle | 19/12/2026 | vs 18/12 |
+|---|---|---|
+| Déploiement `main` (`b6abda6`) | **`success`** (Vercel) | = |
+| Prod | pages clés, `llms.txt`, `sitemap.xml` en 200 | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) | = |
+
+Pas d'accès Search Console. **Yanis** : Sitemaps › renvoyer `sitemap.xml` (si pas fait le 18/12).
+
 ### Positions mesurées — 18/12/2026
 
 | Contrôle | 18/12/2026 | vs 17/12 |
@@ -956,6 +982,9 @@ Pas d'accès Search Console (PageSpeed API : quota du jour épuisé). **À relev
 
 ## Chantiers faits
 
+### 19/12/2026 — `/services/enrobe-a-chaud` : Q/R goudron (HAP) et amiante dans une vieille cour
+Guide de caractérisation des enrobés (màj 2013) + Cerema 2014. FAQ 11 → 12, +2 sources, lastmod/`llms.txt` 19/12.
+
 ### 18/12/2026 — Sitemap image : 102 photos des 4 dossiers (`image:image`)
 `src/routes/sitemap[.]xml.ts` (`dossierImages()`). Contrôle prod : `curl -s https://www.hcetp.com/sitemap.xml
 | grep -c '<image:loc>'` ≈ nb de vignettes des dossiers (102 au 18/12) ; 0 = base injoignable.
@@ -1114,6 +1143,17 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 19/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R goudron/amiante sur `enrobe-a-chaud` (à vérifier en prod, puis IndexNow).
+> 1. Technique demain : textes alternatifs des photos de dossier (**regarder** chaque photo ;
+>    correction durable = `alt_text` en base via l'admin).
+> 2. Lundi 21/12 : veille (étape 6). Spam update (≤ 22/12) : rien « en réaction ».
+> 3. Contenu suivant : la plus ancienne = `/realisations` (26/11) ou `/contact` (27/11).
+> 4. Cohérence à surveiller : la Q/R « Goudronnage et enrobé » (TotalEnergies) dit goudron arrêté
+>    « au milieu des années 1980 », le guide de 2013 dit « depuis 1993 » — compatibles (déclin puis
+>    arrêt complet), ne pas réécrire sans relire TotalEnergies.
+> 5. Yanis : Search Console › Sitemaps ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 18/12/2026 — prime sur tout ce qui suit.**
 > ✅ Sitemap image (4 dossiers, 102 photos) vérifié en prod + IndexNow.

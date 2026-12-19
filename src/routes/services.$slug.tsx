@@ -203,12 +203,16 @@ const SERVICES: Record<string, ServiceData> = {
       "Goudronnage de cour, d'allée ou de parking (Jura, Ain) : enrobé à chaud posé à la main à 150°C, compacté au rouleau. Devis détaillé, garantie décennale.",
     savoir: {
       heading: "Goudronnage, épaisseurs et tenue dans le temps : les questions qu'on nous pose",
-      lead: "« Faire goudronner sa cour » et « poser un enrobé à chaud » désignent aujourd'hui le même chantier. Voici ce que recouvre réellement le mot, ce que disent les normes, et à quelle saison le chantier est possible dans le Jura et l'Ain, et ce que change un enrobé rouge, saumon ou bordeaux. Puis, chiffres et sources à l'appui, ce qui se décide au devis et qu'on ne voit plus une fois la surface finie : quelle épaisseur se pose réellement, ce que veut dire 0/10 ou 0/14 sur un devis, dans quels cas un enrobé neuf peut être posé sur l'ancien, pourquoi un revêtement se dégrade après un hiver, et ce que l'altitude change au choix du bitume.",
+      lead: "« Faire goudronner sa cour » et « poser un enrobé à chaud » désignent aujourd'hui le même chantier. Voici ce que recouvre réellement le mot, ce que peut contenir une vieille cour « goudronnée », ce que disent les normes, et à quelle saison le chantier est possible dans le Jura et l'Ain, et ce que change un enrobé rouge, saumon ou bordeaux. Puis, chiffres et sources à l'appui, ce qui se décide au devis et qu'on ne voit plus une fois la surface finie : quelle épaisseur se pose réellement, ce que veut dire 0/10 ou 0/14 sur un devis, dans quels cas un enrobé neuf peut être posé sur l'ancien, pourquoi un revêtement se dégrade après un hiver, et ce que l'altitude change au choix du bitume.",
       updated: PAGE_UPDATED["/services/enrobe-a-chaud"],
       qa: [
         {
           q: "Goudronnage et enrobé, est-ce la même chose ?",
           a: "Dans le langage courant, oui : quand on parle de « goudronner » une cour, une allée ou un parking, ce qui est posé aujourd'hui est un enrobé bitumineux. Le goudron véritable est un produit issu du charbon, qui a cessé d'être utilisé dans les constructions routières au milieu des années 1980, son caractère cancérigène ayant été établi. L'enrobé à chaud qu'HCE pose dans le Jura et l'Ain est fait de granulats et de bitume, un liant issu de la distillation du pétrole : ce n'est pas du goudron.",
+        },
+        {
+          q: "Une vieille cour « goudronnée » peut-elle contenir du vrai goudron ou de l'amiante ?",
+          a: "Du goudron, c'est possible si le revêtement date d'avant les années 1990 ; de l'amiante, c'est très improbable dans une cour. Ni l'un ni l'autre ne se voit à l'œil nu : seule une analyse en laboratoire tranche. Le guide d'aide à la caractérisation des enrobés bitumineux (mis à jour le 20 novembre 2013, piloté notamment par l'INRS, l'OPPBTP et la FNTP) donne les dates : « Les goudrons ne sont plus utilisés depuis 1993 », et les autres dérivés de la houille ont suivi au milieu des années 2000. Un enrobé ancien, recouvert depuis par une couche neuve, peut donc encore en contenir en profondeur. Le goudron se repère par sa teneur en HAP, des hydrocarbures dont le seuil de 50 mg/kg change le sort du matériau : au-delà, le guide demande d'exclure la réutilisation à chaud des croûtes d'enrobé, et une présentation du Cerema (avril 2014) rappelle qu'au-delà de 1 000 mg/kg le matériau devient un déchet dangereux. Un premier test à la bombe de peinture révélatrice existe, mais selon cette même présentation, « l'absence d'HAP ne peut être démontrée que par un dosage quantitatif ». Pour l'amiante, le guide est rassurant sur les petites surfaces : les enrobés amiantés « étaient exclusivement des couches de roulement », posés jusqu'au début des années 1990 sur des autoroutes, des routes nationales, départementales ou urbaines, estimés à « 0,4 % de la production annuelle d'enrobés à cette époque » ; son tableau des types de voies affiche une possibilité nulle pour les trottoirs, les rues et routes à faible et moyen trafic, et les parkings à faible trafic. Le guide ne traite pas des cours privées, et il fait de l'identification la responsabilité du donneur d'ordre, avant les travaux. Pour une cour à décaisser, la question utile au moment du devis détaillé est donc : de quand date le revêtement à enlever, et où partiront les croûtes ?",
         },
         {
           q: "Pourquoi mon devis d'enrobé parle-t-il de BBSG ?",
@@ -255,6 +259,14 @@ const SERVICES: Record<string, ServiceData> = {
         {
           label: "TotalEnergies — Bitume, asphalte et goudron : quelles différences ?",
           url: "https://services.totalenergies.fr/professionnels/conseils/bitumes/quelles-differences-entre-bitume-asphalte-goudron",
+        },
+        {
+          label: "Comité de pilotage national « Travaux routiers – Risques professionnels » (CNAM-TS, DGT, FNTP, INRS, OPPBTP, USIRF…) — Guide d'aide à la caractérisation des enrobés bitumineux (amiante, HAP), mis à jour le 20 novembre 2013",
+          url: "https://www.ensemble77.fr/wp-content/uploads/2018/06/Guide_aide_caracterisation_enrobes_bitumineux_USIRF_2013.pdf",
+        },
+        {
+          label: "Cerema, laboratoire de Strasbourg (H. Odeon) — « Amiante et HAP dans les enrobés bitumineux », présentation du 4 avril 2014",
+          url: "https://libios.fr/imgfr/produit/fichier/amiante-et-hap-dans-enrobe-s-bitumineux--cerema.pdf",
         },
         {
           label: "TotalEnergies — Enrobés colorés : quelle composition et quelles propriétés ?",

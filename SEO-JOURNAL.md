@@ -23,6 +23,7 @@ et à compléter en fin de run.
 > « 2005 » même hors année de création → date des dérivés houillers paraphrasée (« milieu des années
 > 2000 »). FAQ 11 → 12, lead complété, +2 sources, lastmod + `llms.txt` 19/12. Build OK, `check:fige` OK.
 > Archive : rien (aucune entrée > 30 j).
+> ✅ Vérifié en prod (`e705cd0`, `success`) : Q/R servie, lastmod 2026-12-19 (sitemap), `llms.txt` 19/12 ; IndexNow envoyé (200).
 
 > ✅ **18/12/2026 — Déploiement OK** (`555df47` : `success`). Prod = dernier commit (16/16 en 200,
 > 0 `wsrv.nl` ; dossiers : 47/16/26/10 vignettes `/images/chantiers/` dans le HTML). Chantier

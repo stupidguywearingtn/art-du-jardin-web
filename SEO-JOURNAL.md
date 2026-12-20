@@ -19,6 +19,7 @@ et à compléter en fin de run.
 > appliqué aux 3 `<img>` de `realisations.$slug.tsx` (SSR, grille JS, visionneuse). Texte visible
 > inchangé → pas de lastmod ni `llms.txt`. Build OK, `check:fige` OK. Archive : état, positions,
 > chantier et mise à jour du 19/11.
+> ✅ Vérifié en prod (`1aebb0c`, `success`) : 10/10 et 16/16 `alt` distincts servis ; `cour-allee-privee` inchangé (titre) ; IndexNow 16 URLs → 200.
 
 > ✅ **19/12/2026 — Déploiement OK** (`b6abda6` : `success`). Prod = dernier commit (pages clés
 > en 200, Q/R du 17/12 servie). Chantier (**contenu**, après un jour technique) :

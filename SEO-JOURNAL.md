@@ -8,6 +8,18 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **20/12/2026 — Déploiement OK** (`d5a94cf` : `success`). Prod = dernier commit (8 pages clés
+> en 200, Q/R goudron/amiante du 19/12 servie, 102 `<image:loc>`). Chantier (**technique**, après
+> un jour contenu) : **textes alternatifs des photos de dossier**. Avant : les 102 vignettes avaient
+> pour `alt` le titre du dossier (aucun `alt_text` en base, sauf les 3 copies `/photos/web/`).
+> **26 photos regardées une par une** (planches contact) : `chantier-en-cours` (10) et
+> `parking-voirie-pro` (16) ont désormais un `alt` qui décrit ce qui est visible (engin, support,
+> bordure, saison), sans lieu ni client déduit, « chemin » jamais « allée ». Nouveau
+> `src/lib/photoAlts.ts` : ordre `alt_text` base > table par nom de fichier > titre du dossier ;
+> appliqué aux 3 `<img>` de `realisations.$slug.tsx` (SSR, grille JS, visionneuse). Texte visible
+> inchangé → pas de lastmod ni `llms.txt`. Build OK, `check:fige` OK. Archive : état, positions,
+> chantier et mise à jour du 19/11.
+
 > ✅ **19/12/2026 — Déploiement OK** (`b6abda6` : `success`). Prod = dernier commit (pages clés
 > en 200, Q/R du 17/12 servie). Chantier (**contenu**, après un jour technique) :
 > **`/services/enrobe-a-chaud`** (lastmod 22/11, la plus ancienne) +1 Q/R **« Une vieille cour
@@ -447,21 +459,6 @@ et à compléter en fin de run.
 > ✅ Vérifié en prod (`f6ec32e`, `success`) : 13 429 car. (= banc), Q/R servie, `og:image`
 > 266 465 o en 200, `og:image:alt` propre, lastmod 2026-11-20, `llms.txt` 20/11, IndexNow 16 URLs → 200.
 
-> ✅ **19/11/2026 — Déploiement OK** (`c917649` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = banc du 17/11 ; drainage 12 774). Pas de run le 18/11.
-> Chantier (**technique**, après un jour contenu) : 1ʳᵉ mesure de vitesse (Playwright,
-> Pixel 5, 4G lente 1,6 Mb/s + CPU ×4 ; Lighthouse refusé en run) — voir Positions 19/11 et
-> Hypothèses. Audit on-page 16 URLs + 22 liens internes : tout OK. **Corrigé** : `og:image`
-> des 6 `/services/*` = photo originale de **0,7 à 2,9 Mo** (WhatsApp ne montre pas de
-> vignette au-delà d'~300 Ko) → copies JPEG de la même photo, non recadrées, ≤ 1200 px,
-> **250-263 Ko**, dans `public/og/<slug>.jpg` + `og:image:type/width/height/alt` ; accueil et
-> autres pages : `og:image:width/height` 1200×630 ajoutés (`og-hce.jpg`, 324 Ko, laissé tel
-> quel : le recompresser sous 300 Ko dégradait la photo pour 20 Ko). Texte servi 16/16
-> identique au banc (`vite dev`). Pas de `lastmod` ni `llms.txt` (contenu inchangé). Build
-> OK, `check:fige` OK. Archive : état + positions des 18 et 19/10.
-> ✅ Vérifié en prod (`0491dc1`, `success`) : `og:image` = `/og/<slug>.jpg` sur les 6 services,
-> 6 fichiers en 200 (257-270 Ko), texte 16/16 inchangé, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -628,6 +625,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 20/12/2026
+
+| Contrôle | 20/12/2026 | vs 19/12 |
+|---|---|---|
+| Déploiement `main` (`d5a94cf`) | **`success`** (Vercel) | = |
+| Prod | pages clés, `llms.txt`, `sitemap.xml` (102 images) en 200 | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) | = |
+
+Pas d'accès Search Console. **Yanis** : Performances › type « Image » (28 j) dans quelques semaines.
 
 ### Positions mesurées — 19/12/2026
 
@@ -968,20 +975,11 @@ requêtes à impressions (7 j avant le 10/11 vs 7 j après le 24/11).
 Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
 requêtes à impressions (comparer 7 j avant le 10/11 et 7 j après le 24/11).
 
-### Positions mesurées — 19/11/2026
-
-| Contrôle | 19/11/2026 | vs 17/11 |
-|---|---|---|
-| Déploiement `main` (`c917649`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, = banc 17/11 | = |
-| On-page 16 URLs (title 46-74, desc ≤ 159, canonical = URL, 1 H1, 0 doublon) + 22 liens internes | OK, 0 lien cassé | = |
-| Vitesse mobile simulée (Playwright, 4G lente + CPU ×4, LCP) | accueil **≈ 4,3 s** (FCP ≈ 1,3 s, LCP = H1 « HCE » animé) ; enrobé 4,0 s (photo hero via wsrv.nl, 239 Ko) ; parking 0,9 s ; arnaque 0,8 s ; CLS ≤ 0,025 partout | 🆕 1ʳᵉ mesure |
-| SERP | non relevée (core update jusqu'à ~24/11) | — |
-
-Pas d'accès Search Console (PageSpeed API : quota du jour épuisé). **À relever par Yanis** :
-« Signaux Web essentiels » mobile (LCP de l'accueil) ; après le ~24/11 : « Performances IA ».
-
 ## Chantiers faits
+
+### 20/12/2026 — Textes alternatifs : 26 photos décrites (`chantier-en-cours`, `parking-voirie-pro`)
+`src/lib/photoAlts.ts` (`photoAlt(url, alt_text, titre)`). Restent `cour-allee-privee` (47) et
+`preparation-terrassement` (26) : **regarder** chaque photo (planche `montage` 4 colonnes) avant d'écrire.
 
 ### 19/12/2026 — `/services/enrobe-a-chaud` : Q/R goudron (HAP) et amiante dans une vieille cour
 Guide de caractérisation des enrobés (màj 2013) + Cerema 2014. FAQ 11 → 12, +2 sources, lastmod/`llms.txt` 19/12.
@@ -1103,10 +1101,6 @@ Les 6 services ont désormais des alt propres ; si une photo change, réécrire 
 Q/R n° 8 (FAQPage 8/8), +1 source (dépliant ministères). `galleryAlt` / `heroAlt` (nouveaux champs
 optionnels de `ServiceData`, réutilisables sur les autres services). 11 715 → 13 429 car.
 
-### 19/11/2026 — Aperçus de partage : `og:image` des `/services/*` 0,7-2,9 Mo → ~255 Ko
-`public/og/<slug>.jpg` (6 copies JPEG non recadrées) + `og:image:type/width/height/alt` ;
-`og:image:width/height` 1200×630 sur le défaut (`__root.tsx`). Si un hero change : régénérer.
-
 ### 17/11/2026 — `/services/drainage-pentes` : Q/R enrobé drainant / revêtement perméable en hiver
 Q/R n° 8 (dernière), FAQPage = FAQ visible (8/8), +3 sources (IDRRIM n° 43, Genève, Météo-France).
 10 554 → 12 774 car. (banc local).
@@ -1144,6 +1138,16 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 20/12/2026 — prime sur tout ce qui suit.**
+> ✅ `alt` décrits pour 26 photos (2 dossiers) — à vérifier en prod, puis IndexNow.
+> 1. Lundi 21/12 : veille (étape 6). Spam update (≤ 22/12) : rien « en réaction ».
+> 2. Contenu suivant : `/realisations` (26/11) ou `/contact` (27/11), la plus ancienne.
+> 3. Technique suivant : `alt` des 26 photos de `preparation-terrassement`, puis les 47 de
+>    `cour-allee-privee` (planche contact, une description par photo, rien de déduit).
+> 4. Durable : quiconque ajoute une photo dans l'admin doit remplir son texte alternatif ; une
+>    valeur en base remplace celle du code.
+> 5. Yanis : Search Console › Sitemaps ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 19/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R goudron/amiante sur `enrobe-a-chaud` (à vérifier en prod, puis IndexNow).
@@ -1410,16 +1414,6 @@ de suite.**
 > 3. Si un hero de service change encore : régénérer `public/og/<slug>.jpg` (+ `OG_IMAGES`).
 > 4. Yanis/client : saison de pose ; compteurs de la carte ; Search Console ; fiche Google
 >    Business Profile ; photos `chantier-en-cours`.
-
-> 🆕 **MISE À JOUR DU 19/11/2026 — prime sur tout ce qui suit.**
-> ✅ Aperçus de partage `/services/*` (à vérifier en prod : `og:image` =
-> `/og/<slug>.jpg` en 200, ~255 Ko ; puis IndexNow). Test réel conseillé : coller un lien
-> service dans WhatsApp.
-> 1. Contenu demain : `enrobe-a-chaud` (lastmod 02/10, la plus ancienne) ou `finitions-soignees`.
-> 2. Vitesse accueil : voir Hypothèses 19/11 (animation du H1, à valider par Yanis).
-> 3. Ne pas juger de positions avant la fin du core update (~24/11).
-> 4. Yanis/client : saison de pose (Hypothèse 22/10) ; compteurs de la carte ; Search Console ;
->    fiche Google Business Profile ; photos `chantier-en-cours`.
 
 > 🆕 **MISE À JOUR DU 17/11/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R enrobé drainant sur `drainage-pentes` (à vérifier en prod : ~12 774 car., FAQ 8/8,

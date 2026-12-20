@@ -6333,3 +6333,52 @@ requêtes à impressions (dont « enrobé drainant », « caniveau »).
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances IA » + requêtes à
 impressions ; comparer 7 jours avant le 10/11 et 7 jours après le ~24/11.
+
+## Archivé le 20/12/2026
+
+<!-- section d'origine : État des lieux -->
+> ✅ **19/11/2026 — Déploiement OK** (`c917649` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = banc du 17/11 ; drainage 12 774). Pas de run le 18/11.
+> Chantier (**technique**, après un jour contenu) : 1ʳᵉ mesure de vitesse (Playwright,
+> Pixel 5, 4G lente 1,6 Mb/s + CPU ×4 ; Lighthouse refusé en run) — voir Positions 19/11 et
+> Hypothèses. Audit on-page 16 URLs + 22 liens internes : tout OK. **Corrigé** : `og:image`
+> des 6 `/services/*` = photo originale de **0,7 à 2,9 Mo** (WhatsApp ne montre pas de
+> vignette au-delà d'~300 Ko) → copies JPEG de la même photo, non recadrées, ≤ 1200 px,
+> **250-263 Ko**, dans `public/og/<slug>.jpg` + `og:image:type/width/height/alt` ; accueil et
+> autres pages : `og:image:width/height` 1200×630 ajoutés (`og-hce.jpg`, 324 Ko, laissé tel
+> quel : le recompresser sous 300 Ko dégradait la photo pour 20 Ko). Texte servi 16/16
+> identique au banc (`vite dev`). Pas de `lastmod` ni `llms.txt` (contenu inchangé). Build
+> OK, `check:fige` OK. Archive : état + positions des 18 et 19/10.
+> ✅ Vérifié en prod (`0491dc1`, `success`) : `og:image` = `/og/<slug>.jpg` sur les 6 services,
+> 6 fichiers en 200 (257-270 Ko), texte 16/16 inchangé, IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 19/11/2026
+
+| Contrôle | 19/11/2026 | vs 17/11 |
+|---|---|---|
+| Déploiement `main` (`c917649`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200, = banc 17/11 | = |
+| On-page 16 URLs (title 46-74, desc ≤ 159, canonical = URL, 1 H1, 0 doublon) + 22 liens internes | OK, 0 lien cassé | = |
+| Vitesse mobile simulée (Playwright, 4G lente + CPU ×4, LCP) | accueil **≈ 4,3 s** (FCP ≈ 1,3 s, LCP = H1 « HCE » animé) ; enrobé 4,0 s (photo hero via wsrv.nl, 239 Ko) ; parking 0,9 s ; arnaque 0,8 s ; CLS ≤ 0,025 partout | 🆕 1ʳᵉ mesure |
+| SERP | non relevée (core update jusqu'à ~24/11) | — |
+
+Pas d'accès Search Console (PageSpeed API : quota du jour épuisé). **À relever par Yanis** :
+« Signaux Web essentiels » mobile (LCP de l'accueil) ; après le ~24/11 : « Performances IA ».
+
+<!-- section d'origine : Chantiers faits -->
+### 19/11/2026 — Aperçus de partage : `og:image` des `/services/*` 0,7-2,9 Mo → ~255 Ko
+`public/og/<slug>.jpg` (6 copies JPEG non recadrées) + `og:image:type/width/height/alt` ;
+`og:image:width/height` 1200×630 sur le défaut (`__root.tsx`). Si un hero change : régénérer.
+
+<!-- section d'origine : Chantiers en attente -->
+> 🆕 **MISE À JOUR DU 19/11/2026 — prime sur tout ce qui suit.**
+> ✅ Aperçus de partage `/services/*` (à vérifier en prod : `og:image` =
+> `/og/<slug>.jpg` en 200, ~255 Ko ; puis IndexNow). Test réel conseillé : coller un lien
+> service dans WhatsApp.
+> 1. Contenu demain : `enrobe-a-chaud` (lastmod 02/10, la plus ancienne) ou `finitions-soignees`.
+> 2. Vitesse accueil : voir Hypothèses 19/11 (animation du H1, à valider par Yanis).
+> 3. Ne pas juger de positions avant la fin du core update (~24/11).
+> 4. Yanis/client : saison de pose (Hypothèse 22/10) ; compteurs de la carte ; Search Console ;
+>    fiche Google Business Profile ; photos `chantier-en-cours`.
+

@@ -19,6 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Pencil, Trash2, Plus, Loader2, ImagePlus } from "lucide-react";
 import { optimizeGalleryThumbUrl, optimizeImageUrl } from "@/lib/optimizeImage";
+import { photoAlt } from "@/lib/photoAlts";
 import { resizeKeepRatio } from "@/lib/cropImage";
 import { PAGE_UPDATED, type PageUpdate } from "@/lib/lastmod";
 
@@ -1021,7 +1022,7 @@ function RealisationsPage() {
                   >
                     <img
                       src={optimizeGalleryThumbUrl(p.url)}
-                      alt={p.alt_text ?? fb.title}
+                      alt={photoAlt(p.url, p.alt_text, fb.title)}
                       loading="lazy"
                       onError={(e) => {
                         const img = e.currentTarget;
@@ -1183,7 +1184,7 @@ function RealisationsPage() {
                     >
                       <img
                         src={optimizeGalleryThumbUrl(p.url)}
-                        alt={p.alt_text ?? category.title}
+                        alt={photoAlt(p.url, p.alt_text, category.title)}
                         loading="lazy"
                         onError={(e) => {
                           const img = e.currentTarget;
@@ -1409,7 +1410,7 @@ function RealisationsPage() {
             </button>
             <img
               src={optimizeImageUrl(photos[lightbox].url, 1600)}
-              alt={photos[lightbox].alt_text ?? category.title}
+              alt={photoAlt(photos[lightbox].url, photos[lightbox].alt_text, category.title)}
               className="max-h-[80vh] max-w-[90vw] object-contain"
               onClick={(e) => e.stopPropagation()}
             />

@@ -17,6 +17,7 @@ et à compléter en fin de run.
 > service-public F37501, annuaire France Rénov' Jura. Dit clairement que la simple remise à neuf
 > n'est pas financée et que l'Anah décide. FAQ 9 → 10, +4 sources, lastmod et `llms.txt` 21/12.
 > Lundi : veille faite (« Techniques apprises »). Build OK, `check:fige` OK. Archive : 20/11.
+> ✅ Vérifié en prod (`ec091ed`, `success`) : FAQ 10/10, lastmod 2026-12-21, `llms.txt` 21/12 ; IndexNow 16 URLs → 200.
 
 > ✅ **20/12/2026 — Déploiement OK** (`d5a94cf` : `success`). Prod = dernier commit (8 pages clés
 > en 200, Q/R goudron/amiante du 19/12 servie, 102 `<image:loc>`). Chantier (**technique**, après

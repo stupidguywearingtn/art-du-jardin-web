@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 19 décembre 2026
+Dernière mise à jour : 21 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -594,6 +594,15 @@ pour un parking d'entreprise ou une voirie de copropriété, il faut lire l'atte
 d'assurance et vérifier qu'elle vise ce type d'ouvrage, pas seulement la mention
 « garantie décennale » du devis. Page : https://www.hcetp.com/realisations
 
+### Existe-t-il une aide pour refaire une allée ou une cour quand on a du mal à marcher ?
+Oui, sous conditions : MaPrimeAdapt' (Anah) peut financer un cheminement extérieur adapté à
+l'âge ou au handicap, pas la simple remise à neuf d'une cour. La liste officielle (délibération
+Anah n° 2025-06) cite la « rénovation ou adaptation des cheminements extérieurs, de cour ou de
+passage » et l'aménagement de place de parking. Aide de 50 % ou 70 % selon les revenus, dans la
+limite de 22 000 € HT de travaux ; assistant à maîtrise d'ouvrage obligatoire ; attendre
+l'accord de l'Anah avant les travaux. Conseil : France Rénov' Lons-le-Saunier, 03 84 24 66 76.
+Règles relevées le 21 décembre 2026. Page : https://www.hcetp.com/realisations
+
 ### Comment obtenir un devis ?
 Après une visite sur site, HCE transmet un devis détaillé et sans engagement.
 Demande par téléphone au 03 84 52 61 48 ou via le formulaire de https://www.hcetp.com/.
@@ -746,7 +755,8 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   279-0 bis du CGI sur la voie d'accès principale d'une habitation achevée depuis plus de
   deux ans, « enrobage » nommément cité par le BOFiP, taux normal de 20 % pour les espaces
   verts d'agrément et les locaux professionnels, information certifiée par le client sur le
-  devis ou la facture), la garantie de paiement des marchés privés (article 1799-1 du code
+  devis ou la facture), l'aide MaPrimeAdapt' pour un cheminement extérieur ou une place de
+  parking adaptés à l'âge ou au handicap, la garantie de paiement des marchés privés (article 1799-1 du code
   civil, seuil de 12 000 € HT du décret n° 99-658, exclusion du particulier agissant pour
   son propre compte) et la zone d'intervention d'HCE, avec leurs sources.
 - [Cour & allée privée](https://www.hcetp.com/realisations/cour-allee-privee) : cours

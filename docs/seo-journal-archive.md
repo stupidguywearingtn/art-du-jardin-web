@@ -6382,3 +6382,51 @@ Pas d'accès Search Console (PageSpeed API : quota du jour épuisé). **À relev
 > 4. Yanis/client : saison de pose (Hypothèse 22/10) ; compteurs de la carte ; Search Console ;
 >    fiche Google Business Profile ; photos `chantier-en-cours`.
 
+<!-- section d'origine : État des lieux -->
+> ✅ **20/11/2026 — Déploiement OK** (`6c17d8a` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; finitions 11 715, reste = banc 17-19/11). Le 19/11 après-midi, une
+> autre session a remplacé des photos (hero + galerie `finitions-soignees`, 1 photo
+> `bordures-murets`, visuel Canva de l'accueil) → l'`og:image` de `finitions-soignees`
+> montrait encore l'**ancienne** photo. Chantier (**contenu**, après un jour technique) :
+> **`/services/finitions-soignees`** (lastmod 16/10) : (1) +1 Q/R **« De l'herbe pousse au
+> bord de ma cour en enrobé : ai-je encore le droit d'utiliser un désherbant ? »** — loi
+> Labbé, particuliers depuis le 01/01/2019 (dépliant interministériel « Mon jardin sans
+> pesticides », DREAL Normandie ; citation exacte), collectivités 01/01/2017, biocontrôle /
+> faible risque / bio autorisés ; aucun chiffre ni produit inventé ; (2) `og:image`
+> régénérée depuis le nouveau hero (1200×900, 266 Ko) ; (3) **textes alternatifs propres**
+> aux 3 photos de la galerie + hero (au lieu de « Finition soignée d'enrobé » ×4), décrits
+> d'après les photos ; `og:image:alt` suit ; hero alt seulement si l'image servie = hero du
+> code (pas d'override admin). Lead mis à jour, `PAGE_UPDATED` + `llms.txt` 20/11. Banc
+> local : **13 429 car.**, FAQPage 8 Q. Build OK, `check:fige` OK. Archive : état + positions
+> du 20/10.
+> ✅ Vérifié en prod (`f6ec32e`, `success`) : 13 429 car. (= banc), Q/R servie, `og:image`
+> 266 465 o en 200, `og:image:alt` propre, lastmod 2026-11-20, `llms.txt` 20/11, IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 20/11/2026
+
+| Contrôle | 20/11/2026 | vs 19/11 |
+|---|---|---|
+| Déploiement `main` (`6c17d8a`, commits photos du 19/11 après-midi) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; finitions 11 715 (−3, photos) | = |
+| `og:image` finitions = hero servi ? | **non** (ancienne photo) → corrigé ce run | 🆕 |
+| SERP | non relevée (core update jusqu'à ~24/11) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
+requêtes à impressions (comparer 7 j avant le 10/11 et 7 j après le 24/11).
+
+<!-- section d'origine : Chantiers faits -->
+### 20/11/2026 — `/services/finitions-soignees` : Q/R désherbant (loi Labbé), alt des photos, `og:image`
+Q/R n° 8 (FAQPage 8/8), +1 source (dépliant ministères). `galleryAlt` / `heroAlt` (nouveaux champs
+optionnels de `ServiceData`, réutilisables sur les autres services). 11 715 → 13 429 car.
+
+<!-- section d'origine : Chantiers en attente -->
+> 🆕 **MISE À JOUR DU 20/11/2026 — prime sur tout ce qui suit.**
+> ✅ `finitions-soignees` (à vérifier en prod : ~13 429 car., FAQ 8/8, lastmod 2026-11-20,
+> `llms.txt` 20/11, `og:image` = nouvelle photo ~266 Ko, alt propres ; puis IndexNow).
+> 1. Technique demain : `bordures-murets` a une nouvelle photo de galerie (`bordures-naoufal-2.jpg`)
+>    → lui donner des `galleryAlt` (même mécanisme) ; vérifier l'alt du visuel Canva de l'accueil.
+> 2. Contenu suivant : `enrobe-a-chaud` (lastmod 02/10, la plus ancienne).
+> 3. Si un hero de service change encore : régénérer `public/og/<slug>.jpg` (+ `OG_IMAGES`).
+> 4. Yanis/client : saison de pose ; compteurs de la carte ; Search Console ; fiche Google
+>    Business Profile ; photos `chantier-en-cours`.

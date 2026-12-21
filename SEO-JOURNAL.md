@@ -8,6 +8,16 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **21/12/2026 — Déploiement OK** (`6987505` : `success`). Prod = dernier commit (pages clés en
+> 200, 102 `<image:loc>`, `alt` du 20/12 servis). Chantier (**contenu**, après un jour technique) :
+> **`/realisations`** (lastmod 26/11, prévue au journal du 20/12) +1 Q/R
+> **« Existe-t-il une aide pour refaire une allée ou une cour quand on a du mal à marcher ? »**
+> (après la TVA à 10 %). Sujet absent du site (grep : 0 occurrence MaPrimeAdapt / Anah). Sources
+> lues : délibération Anah n° 2025-06 (PDF), guide MaPrimeAdapt' de février 2026 (PDF), fiche
+> service-public F37501, annuaire France Rénov' Jura. Dit clairement que la simple remise à neuf
+> n'est pas financée et que l'Anah décide. FAQ 9 → 10, +4 sources, lastmod et `llms.txt` 21/12.
+> Lundi : veille faite (« Techniques apprises »). Build OK, `check:fige` OK. Archive : 20/11.
+
 > ✅ **20/12/2026 — Déploiement OK** (`d5a94cf` : `success`). Prod = dernier commit (8 pages clés
 > en 200, Q/R goudron/amiante du 19/12 servie, 102 `<image:loc>`). Chantier (**technique**, après
 > un jour contenu) : **textes alternatifs des photos de dossier**. Avant : les 102 vignettes avaient
@@ -441,25 +451,6 @@ et à compléter en fin de run.
 > prod), pas de `lastmod` / `llms.txt`. Build OK, `check:fige` OK. Archive : état + positions du 21/10.
 > ✅ Vérifié en prod (`2a2f8d9`, `success`) : 3 alt distincts sur chacun des 5 services, 16/16 en 200, IndexNow 16 URLs → 200.
 
-> ✅ **20/11/2026 — Déploiement OK** (`6c17d8a` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; finitions 11 715, reste = banc 17-19/11). Le 19/11 après-midi, une
-> autre session a remplacé des photos (hero + galerie `finitions-soignees`, 1 photo
-> `bordures-murets`, visuel Canva de l'accueil) → l'`og:image` de `finitions-soignees`
-> montrait encore l'**ancienne** photo. Chantier (**contenu**, après un jour technique) :
-> **`/services/finitions-soignees`** (lastmod 16/10) : (1) +1 Q/R **« De l'herbe pousse au
-> bord de ma cour en enrobé : ai-je encore le droit d'utiliser un désherbant ? »** — loi
-> Labbé, particuliers depuis le 01/01/2019 (dépliant interministériel « Mon jardin sans
-> pesticides », DREAL Normandie ; citation exacte), collectivités 01/01/2017, biocontrôle /
-> faible risque / bio autorisés ; aucun chiffre ni produit inventé ; (2) `og:image`
-> régénérée depuis le nouveau hero (1200×900, 266 Ko) ; (3) **textes alternatifs propres**
-> aux 3 photos de la galerie + hero (au lieu de « Finition soignée d'enrobé » ×4), décrits
-> d'après les photos ; `og:image:alt` suit ; hero alt seulement si l'image servie = hero du
-> code (pas d'override admin). Lead mis à jour, `PAGE_UPDATED` + `llms.txt` 20/11. Banc
-> local : **13 429 car.**, FAQPage 8 Q. Build OK, `check:fige` OK. Archive : état + positions
-> du 20/10.
-> ✅ Vérifié en prod (`f6ec32e`, `success`) : 13 429 car. (= banc), Q/R servie, `og:image`
-> 266 465 o en 200, `og:image:alt` propre, lastmod 2026-11-20, `llms.txt` 20/11, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -626,6 +617,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 21/12/2026
+
+| Contrôle | 21/12/2026 | vs 20/12 |
+|---|---|---|
+| Déploiement `main` (`6987505`) | **`success`** (Vercel) | = |
+| Prod | pages clés, `llms.txt`, `sitemap.xml` (102 images) en 200 | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 4 (enrobé à chaud Jura, enrobé Ain, goudronnage cour Jura, terrassement Jura) | +1 (requête Ain formulée « enrobé Ain entreprise cour ») |
+
+Pas d'accès Search Console. **Yanis**, à partir du 26/12 : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 20/12/2026
 
@@ -964,19 +965,11 @@ requêtes à impressions (dont « enrobé rouge », « enrobé couleur »).
 Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
 requêtes à impressions (7 j avant le 10/11 vs 7 j après le 24/11).
 
-### Positions mesurées — 20/11/2026
-
-| Contrôle | 20/11/2026 | vs 19/11 |
-|---|---|---|
-| Déploiement `main` (`6c17d8a`, commits photos du 19/11 après-midi) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; finitions 11 715 (−3, photos) | = |
-| `og:image` finitions = hero servi ? | **non** (ancienne photo) → corrigé ce run | 🆕 |
-| SERP | non relevée (core update jusqu'à ~24/11) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
-requêtes à impressions (comparer 7 j avant le 10/11 et 7 j après le 24/11).
-
 ## Chantiers faits
+
+### 21/12/2026 — `/realisations` : Q/R aide MaPrimeAdapt' pour un accès extérieur
+Délibération Anah 2025-06 + guide de février 2026. **À revérifier en janvier-février 2027**
+(plafonds, taux et ouverture du guichet changent avec le budget).
 
 ### 20/12/2026 — Textes alternatifs : 26 photos décrites (`chantier-en-cours`, `parking-voirie-pro`)
 `src/lib/photoAlts.ts` (`photoAlt(url, alt_text, titre)`). Restent `cour-allee-privee` (47) et
@@ -1098,10 +1091,6 @@ Colas). 14 157 → 16 062 car. (banc local).
 `galleryAlt` + `heroAlt` sur prépa, enrobé, maçonnerie, drainage, bordures (15 photos relues).
 Les 6 services ont désormais des alt propres ; si une photo change, réécrire son alt.
 
-### 20/11/2026 — `/services/finitions-soignees` : Q/R désherbant (loi Labbé), alt des photos, `og:image`
-Q/R n° 8 (FAQPage 8/8), +1 source (dépliant ministères). `galleryAlt` / `heroAlt` (nouveaux champs
-optionnels de `ServiceData`, réutilisables sur les autres services). 11 715 → 13 429 car.
-
 ### 17/11/2026 — `/services/drainage-pentes` : Q/R enrobé drainant / revêtement perméable en hiver
 Q/R n° 8 (dernière), FAQPage = FAQ visible (8/8), +3 sources (IDRRIM n° 43, Genève, Météo-France).
 10 554 → 12 774 car. (banc local).
@@ -1139,6 +1128,15 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 21/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R MaPrimeAdapt' sur `/realisations` (à vérifier en prod, puis IndexNow).
+> 1. Technique demain : `alt` des 26 photos de `preparation-terrassement`, puis les 47 de
+>    `cour-allee-privee` (planche contact, une description par photo, rien de déduit).
+> 2. Contenu suivant : `/services/preparation-terrain` (24/11, la plus ancienne), puis `/contact` (27/11).
+> 3. Core et spam updates terminées (18/12 et 09/12) : lecture des positions à partir du 26/12.
+> 4. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 5. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 20/12/2026 — prime sur tout ce qui suit.**
 > ✅ `alt` décrits pour 26 photos (2 dossiers) — à vérifier en prod, puis IndexNow.
@@ -1405,16 +1403,6 @@ de suite.**
 > 2. Lundi 23/11 : veille (étape 6) ; à partir du ~24/11 (fin du core update) : relever les positions.
 > 3. Yanis/client : saison de pose ; compteurs de la carte ; Search Console ; fiche Google
 >    Business Profile ; photos `chantier-en-cours` ; LCP accueil (animation du H1).
-
-> 🆕 **MISE À JOUR DU 20/11/2026 — prime sur tout ce qui suit.**
-> ✅ `finitions-soignees` (à vérifier en prod : ~13 429 car., FAQ 8/8, lastmod 2026-11-20,
-> `llms.txt` 20/11, `og:image` = nouvelle photo ~266 Ko, alt propres ; puis IndexNow).
-> 1. Technique demain : `bordures-murets` a une nouvelle photo de galerie (`bordures-naoufal-2.jpg`)
->    → lui donner des `galleryAlt` (même mécanisme) ; vérifier l'alt du visuel Canva de l'accueil.
-> 2. Contenu suivant : `enrobe-a-chaud` (lastmod 02/10, la plus ancienne).
-> 3. Si un hero de service change encore : régénérer `public/og/<slug>.jpg` (+ `OG_IMAGES`).
-> 4. Yanis/client : saison de pose ; compteurs de la carte ; Search Console ; fiche Google
->    Business Profile ; photos `chantier-en-cours`.
 
 > 🆕 **MISE À JOUR DU 17/11/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R enrobé drainant sur `drainage-pentes` (à vérifier en prod : ~12 774 car., FAQ 8/8,
@@ -3370,6 +3358,20 @@ récupérer sans rien réécrire. **Sans cette requête, le travail restait perd
 ---
 
 ## Techniques apprises
+
+### 21/12/2026 (lundi) — 📚 Core et spam updates de décembre terminées (corrige l'entrée du 14/12)
+- **Core update de décembre 2026 : du 02/12 au 18/12** (fin 5 h 09 ET ; « The rollout was complete
+  as of December 18, 2026 »), toutes langues. Google ne l'a confirmée qu'après son démarrage : la
+  note « pas lancée au 08/12 » du 14/12 était donc fausse sans qu'on puisse le savoir. Source :
+  https://www.seroundtable.com/google-december-2026-core-update-done-42784.html (18/12/2026).
+- **Spam update : du 08/12 au 09/12**, 28 h 16 et non deux semaines (PPC Land, 09/12/2026 :
+  https://ppc.land/up-to-a-week-up-to-two-googles-december-spam-update-took-28-hours/).
+  **Applicable** : comparer dans la Search Console avant le 02/12 et après le 18/12, pas entre les deux.
+- Étude 203MG sur 15 000 requêtes locales (janvier-juillet 2026, États-Unis) : fiche Google
+  complète et présence dans au moins 2 annuaires corrélées aux citations IA. Corrélations publiées
+  par une agence qui vend du GEO : indice, pas preuve (https://203mg.com/research/local-geo-benchmark-study/).
+  **Applicable** : confirme la priorité fiche Google, côté client.
+- Méthode : les PDF de anah.gouv.fr se téléchargent en curl puis `pdftotext -layout`.
 
 ### 16/12/2026 — ⚙️ Une image affichée n'est pas une image indexable : vérifier l'hôte de l'image
 Contrôler, pour l'hôte du `src` : son `robots.txt`, l'en-tête `x-robots-tag` et l'en-tête

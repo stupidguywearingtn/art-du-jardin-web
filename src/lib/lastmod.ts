@@ -37,7 +37,7 @@ export const PAGE_UPDATED = {
   "/services/drainage-pentes": { iso: "2026-12-15", label: "15 décembre 2026" },
   "/services/bordures-murets": { iso: "2026-12-13", label: "13 décembre 2026" },
   "/services/finitions-soignees": { iso: "2026-12-17", label: "17 décembre 2026" },
-  "/realisations": { iso: "2026-11-26", label: "26 novembre 2026" },
+  "/realisations": { iso: "2026-12-21", label: "21 décembre 2026" },
   "/zone-intervention": { iso: "2026-12-09", label: "9 décembre 2026" },
   "/realisations/cour-allee-privee": { iso: "2026-12-04", label: "4 décembre 2026" },
   "/realisations/parking-voirie-pro": { iso: "2026-12-02", label: "2 décembre 2026" },

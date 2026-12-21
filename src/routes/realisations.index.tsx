@@ -52,7 +52,7 @@ const DOSSIERS: Record<string, string> = {
  */
 const SAVOIR = {
   heading: "Que vérifier avant de signer pour une cour ou un parking en enrobé ?",
-  lead: "Regarder des photos de chantiers ne dit pas ce qui se passe autour : ce qu'on signe à la fin, qui reprend un défaut apparu après coup, à quel taux de TVA les travaux sont facturés, et ce que la loi prévoit sur le paiement. Voici, sources à l'appui, ce que couvre la garantie décennale sur une cour ou un parking, pourquoi un parking ou une voirie n'est pas toujours soumis à l'assurance décennale obligatoire, à partir de quand la décennale court, comment se passe la réception des travaux, ce que change la garantie de parfait achèvement d'un an, quel document l'entreprise doit remettre avant d'ouvrir le chantier, quand le taux réduit de TVA à 10 % s'applique à une allée, ce que le code civil impose au client sur la garantie de paiement, et d'où HCE intervient.",
+  lead: "Regarder des photos de chantiers ne dit pas ce qui se passe autour : ce qu'on signe à la fin, qui reprend un défaut apparu après coup, à quel taux de TVA les travaux sont facturés, et ce que la loi prévoit sur le paiement. Voici, sources à l'appui, ce que couvre la garantie décennale sur une cour ou un parking, pourquoi un parking ou une voirie n'est pas toujours soumis à l'assurance décennale obligatoire, à partir de quand la décennale court, comment se passe la réception des travaux, ce que change la garantie de parfait achèvement d'un an, quel document l'entreprise doit remettre avant d'ouvrir le chantier, quand le taux réduit de TVA à 10 % s'applique à une allée, quelle aide existe pour rendre un accès praticable à pied, ce que le code civil impose au client sur la garantie de paiement, et d'où HCE intervient.",
   updated: PAGE_UPDATED["/realisations"],
   qa: [
     {
@@ -82,6 +82,10 @@ const SAVOIR = {
     {
       q: "Une allée ou une cour en enrobé peut-elle bénéficier de la TVA à 10 % ?",
       a: "Oui lorsqu'il s'agit de la voie d'accès principale d'une maison d'habitation achevée depuis plus de deux ans. La doctrine fiscale publiée au BOFiP admet que « les travaux portant sur les voies d'accès principales à la maison d'habitation (allée privative, voie d'accès au garage, etc.) » relèvent du taux réduit de 10 % de l'article 279-0 bis du code général des impôts, et l'annexe qui détaille les travaux extérieurs cite nommément, parmi ceux qui en bénéficient, les « travaux de revêtement : enrobage, dallage et pavage », l'abaissement de la bordure de trottoir qui permet d'emprunter la voie d'accès au garage, et la pose de bordures et de caniveaux le long de ces voies (BOI-ANNX-000208, version du 31 juillet 2024). Ce qui n'entre pas dans le taux réduit : les éléments d'agrément et d'aménagement d'espaces verts — piscines, bassins d'ornement, éclairage des végétaux — qui restent au taux normal de 20 %, et les travaux réalisés sur un local professionnel, un parking d'entreprise ou une voirie d'activité, puisque le taux réduit ne vise que les locaux à usage d'habitation. Un point pratique qui surprend souvent : c'est le client qui certifie que les conditions sont réunies, et non l'entreprise qui en juge. Le BOFiP précise que « le prestataire devra conserver à l'appui de sa comptabilité le devis ou la facture sur lequel figurent les informations certifiées par le client permettant de bénéficier du taux réduit » (BOI-TVA-LIQ-30-20-90-30, version du 22 octobre 2025). Le taux applicable à un chantier dépend donc de la situation du logement, pas du type d'enrobé posé.",
+    },
+    {
+      q: "Existe-t-il une aide pour refaire une allée ou une cour quand on a du mal à marcher ?",
+      a: "Oui, sous conditions : MaPrimeAdapt', l'aide de l'Anah pour adapter son logement à l'âge ou au handicap, peut financer un cheminement extérieur, mais pas la simple remise à neuf d'une cour. La liste officielle des travaux recevables (délibération Anah n° 2025-06 du 12 mars 2025) cite la « rénovation ou adaptation des cheminements extérieurs, de cour ou de passage », avec en exemples la suppression des marches, seuils et ressauts, la « rénovation des revêtements de sols » et les rampes, ainsi que l'« élargissement ou aménagement de place de parking ». D'après le guide de l'Anah de février 2026, l'aide couvre 50 % ou 70 % du montant des travaux selon les revenus, dans la limite de 22 000 € HT de travaux. Elle s'adresse, sous plafond de ressources, aux propriétaires occupants et aux locataires du parc privé qui ont 70 ans ou plus, 60 à 69 ans avec une perte d'autonomie reconnue (GIR), ou un taux d'incapacité d'au moins 50 %. Deux points à connaître avant de demander un devis : l'accompagnement par un assistant à maîtrise d'ouvrage est obligatoire, et il faut attendre l'accord de l'Anah avant de faire réaliser les travaux. C'est l'Anah qui décide, pas l'entreprise de travaux. Les règles et les plafonds pouvant changer d'une année à l'autre, le bon réflexe est d'appeler d'abord un conseiller France Rénov' : au 03 84 24 66 76 pour l'espace conseil de Lons-le-Saunier, ou au 0 808 800 700 partout en France. Règles relevées le 21 décembre 2026.",
     },
     {
       q: "Le client doit-il garantir le paiement des travaux avant qu'ils commencent ?",
@@ -132,6 +136,25 @@ const SAVOIR = {
       label:
         "BOFiP — BOI-TVA-LIQ-30-20-90-30, taux réduit sur les locaux d'habitation achevés depuis plus de deux ans, version du 22 octobre 2025",
       url: "https://bofip.impots.gouv.fr/bofip/1733-PGP.html/identifiant=BOI-TVA-LIQ-30-20-90-30-20251022",
+    },
+    {
+      label:
+        "Anah — délibération n° 2025-06 du 12 mars 2025, liste des travaux recevables (chemins extérieurs, cours, passages)",
+      url: "https://www.anah.gouv.fr/sites/default/files/2025-04/Deliberation-2025-06_Liste-travaux-recevables_WEBA.pdf",
+    },
+    {
+      label: "Anah — MaPrimeAdapt', le mode d'emploi, février 2026",
+      url: "https://www.anah.gouv.fr/sites/default/files/2026-07/202602_guide-mode-emploi-MPA_WEBA.pdf",
+    },
+    {
+      label:
+        "service-public.gouv.fr — MaPrimeAdapt' : travaux d'adaptation du logement à la perte d'autonomie, fiche vérifiée le 1er janvier 2026",
+      url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F37501",
+    },
+    {
+      label:
+        "pour-les-personnes-agees.gouv.fr — espaces conseil France Rénov' du Jura (fiche de Lons-le-Saunier mise à jour le 1er juillet 2026)",
+      url: "https://www.pour-les-personnes-agees.gouv.fr/annuaire-france-renov/jura-39",
     },
     {
       label:

@@ -15,6 +15,7 @@ et à compléter en fin de run.
 > (planches 3×2) ; chaque texte décrit le visible (grave, géotextile, treillis, bordures, mini-pelle,
 > compacteur), sans lieu ni client déduit. Ajoutées à `src/lib/photoAlts.ts`. Texte visible inchangé
 > → pas de lastmod ni `llms.txt`. Build OK, `check:fige` OK. Archive : entrées du 21/11.
+> ✅ Vérifié en prod (`c5d9d9e`, `success`) : 26/26 `alt` distincts servis ; IndexNow 16 URLs → 200.
 
 > ✅ **21/12/2026 — Déploiement OK** (`6987505` : `success`). Prod = dernier commit (pages clés en
 > 200, 102 `<image:loc>`, `alt` du 20/12 servis). Chantier (**contenu**, après un jour technique) :
@@ -1125,7 +1126,7 @@ Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jour
 de suite.**
 
 > 🆕 **MISE À JOUR DU 22/12/2026 — prime sur tout ce qui suit.**
-> ✅ `alt` des 26 photos de `preparation-terrassement` (à vérifier en prod, puis IndexNow).
+> ✅ `alt` des 26 photos de `preparation-terrassement` (vérifiés en prod, IndexNow fait).
 > 1. Contenu demain : `/services/preparation-terrain` (24/11, la plus ancienne), puis `/contact` (27/11).
 > 2. Technique suivant : `alt` des 47 photos de `cour-allee-privee` (en deux runs si besoin).
 > 3. Lecture des positions à partir du 26/12 (core et spam updates terminées).

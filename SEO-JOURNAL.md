@@ -8,6 +8,14 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **22/12/2026 — Déploiement OK** (`f8a4dd6` : `success`). Prod = dernier commit (pages clés,
+> `llms.txt`, `sitemap.xml` en 200 ; Q/R MaPrimeAdapt' servie). Chantier (**technique**, après un
+> jour contenu) : **`alt` des 26 photos de `/realisations/preparation-terrassement`** (avant : toutes
+> « Préparation & terrassement »). Photos téléchargées depuis la prod et **regardées une par une**
+> (planches 3×2) ; chaque texte décrit le visible (grave, géotextile, treillis, bordures, mini-pelle,
+> compacteur), sans lieu ni client déduit. Ajoutées à `src/lib/photoAlts.ts`. Texte visible inchangé
+> → pas de lastmod ni `llms.txt`. Build OK, `check:fige` OK. Archive : entrées du 21/11.
+
 > ✅ **21/12/2026 — Déploiement OK** (`6987505` : `success`). Prod = dernier commit (pages clés en
 > 200, 102 `<image:loc>`, `alt` du 20/12 servis). Chantier (**contenu**, après un jour technique) :
 > **`/realisations`** (lastmod 26/11, prévue au journal du 20/12) +1 Q/R
@@ -441,17 +449,6 @@ et à compléter en fin de run.
 > positions du 22/10.
 > ✅ Vérifié en prod (`72a48cf`, `success`) : 16 062 car. (= banc), FAQ 11/11, `llms.txt` 22/11, IndexNow 16 URLs → 200.
 
-> ✅ **21/11/2026 — Déploiement OK** (`30fb1f9` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; 6 `/services/*` = banc du 20/11, finitions 13 429). Chantier
-> (**technique**, après un jour contenu) : **textes alternatifs** des 5 autres `/services/*`
-> (prépa, enrobé, maçonnerie, drainage, bordures) — la galerie servait le même libellé ×3
-> (`schemaName`) ; 15 photos relues une à une → `galleryAlt` + `heroAlt` (= photo 1, donc
-> `og:image:alt` suit). Description de ce qu'on voit, rien d'inventé (pas de matériau ni de
-> lieu supposé). Alt du visuel Canva de l'accueil (« HCE — Aménagement de cours en enrobé ») =
-> texte de l'image → laissé (accueil : rien sans accord client). Texte servi inchangé (6/6 =
-> prod), pas de `lastmod` / `llms.txt`. Build OK, `check:fige` OK. Archive : état + positions du 21/10.
-> ✅ Vérifié en prod (`2a2f8d9`, `success`) : 3 alt distincts sur chacun des 5 services, 16/16 en 200, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -618,6 +615,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 22/12/2026
+
+| Contrôle | 22/12/2026 | vs 21/12 |
+|---|---|---|
+| Déploiement `main` (`f8a4dd6`) | **`success`** (Vercel) | = |
+| Prod | pages clés, `llms.txt`, `sitemap.xml` en 200 | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 4 (enrobé à chaud Jura, enrobé Ain, goudronnage cour Jura, terrassement Jura) | = |
+
+Pas d'accès Search Console. **Yanis**, à partir du 26/12 : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 21/12/2026
 
@@ -954,19 +961,10 @@ requêtes à impressions (7 j avant le 10/11 vs 7 j après la fin du core update
 Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
 requêtes à impressions (dont « enrobé rouge », « enrobé couleur »).
 
-### Positions mesurées — 21/11/2026
-
-| Contrôle | 21/11/2026 | vs 20/11 |
-|---|---|---|
-| Déploiement `main` (`30fb1f9`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; 6 services = banc | = |
-| Alt distincts sur les galeries `/services/*` | 6/6 au banc (1/6 en prod avant ce run) | 🆕 |
-| SERP | non relevée (core update jusqu'à ~24/11) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
-requêtes à impressions (7 j avant le 10/11 vs 7 j après le 24/11).
-
 ## Chantiers faits
+
+### 22/12/2026 — Textes alternatifs : 26 photos décrites (`preparation-terrassement`)
+Même méthode que le 20/12. Reste `cour-allee-privee` (47 photos).
 
 ### 21/12/2026 — `/realisations` : Q/R aide MaPrimeAdapt' pour un accès extérieur
 Délibération Anah 2025-06 + guide de février 2026. **À revérifier en janvier-février 2027**
@@ -1088,10 +1086,6 @@ français ; 404 globale traduite. Si un 5ᵉ dossier est créé en base : l'ajou
 Q/R n° 6 (après « chaud ou froid »), FAQPage = FAQ visible (11/11), +2 sources (TotalEnergies,
 Colas). 14 157 → 16 062 car. (banc local).
 
-### 21/11/2026 — Textes alternatifs des galeries `/services/*` (5 services restants)
-`galleryAlt` + `heroAlt` sur prépa, enrobé, maçonnerie, drainage, bordures (15 photos relues).
-Les 6 services ont désormais des alt propres ; si une photo change, réécrire son alt.
-
 ### 17/11/2026 — `/services/drainage-pentes` : Q/R enrobé drainant / revêtement perméable en hiver
 Q/R n° 8 (dernière), FAQPage = FAQ visible (8/8), +3 sources (IDRRIM n° 43, Genève, Météo-France).
 10 554 → 12 774 car. (banc local).
@@ -1129,6 +1123,14 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 22/12/2026 — prime sur tout ce qui suit.**
+> ✅ `alt` des 26 photos de `preparation-terrassement` (à vérifier en prod, puis IndexNow).
+> 1. Contenu demain : `/services/preparation-terrain` (24/11, la plus ancienne), puis `/contact` (27/11).
+> 2. Technique suivant : `alt` des 47 photos de `cour-allee-privee` (en deux runs si besoin).
+> 3. Lecture des positions à partir du 26/12 (core et spam updates terminées).
+> 4. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 5. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 21/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R MaPrimeAdapt' sur `/realisations` (à vérifier en prod, puis IndexNow).
@@ -1396,14 +1398,6 @@ de suite.**
 > 3. Yanis/client : quel liant / quelle centrale pour les enrobés colorés d'HCE (permettrait
 >    d'affirmer un fait propre) ; saison de pose ; Search Console ; fiche Google Business Profile.
 
-
-> 🆕 **MISE À JOUR DU 21/11/2026 — prime sur tout ce qui suit.**
-> ✅ Alt des galeries des 5 services (à vérifier en prod : `alt` distincts ×3 + `og:image:alt`
-> sur chaque `/services/*` ; puis IndexNow).
-> 1. Contenu demain : `enrobe-a-chaud` (lastmod 02/10, la plus ancienne des services).
-> 2. Lundi 23/11 : veille (étape 6) ; à partir du ~24/11 (fin du core update) : relever les positions.
-> 3. Yanis/client : saison de pose ; compteurs de la carte ; Search Console ; fiche Google
->    Business Profile ; photos `chantier-en-cours` ; LCP accueil (animation du H1).
 
 > 🆕 **MISE À JOUR DU 17/11/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R enrobé drainant sur `drainage-pentes` (à vérifier en prod : ~12 774 car., FAQ 8/8,

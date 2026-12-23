@@ -6470,3 +6470,49 @@ Les 6 services ont désormais des alt propres ; si une photo change, réécrire 
 > 3. Yanis/client : saison de pose ; compteurs de la carte ; Search Console ; fiche Google
 >    Business Profile ; photos `chantier-en-cours` ; LCP accueil (animation du H1).
 
+
+## Archivé le 23/12/2026 (entrées du 22/11/2026)
+
+<!-- section d'origine : État des lieux -->
+> ✅ **22/11/2026 — Déploiement OK** (`1c766cb` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; enrobé 14 157 = banc précédent). Chantier (**contenu**, après un jour
+> technique) : **`/services/enrobe-a-chaud`** (lastmod 02/10, la plus ancienne) +1 Q/R
+> **« Comment obtient-on un enrobé rouge, saumon ou bordeaux, et se salit-il plus qu'un
+> noir ? »** — liant clair de synthèse + oxyde de fer pour le rouge, centrale nettoyée,
+> quantités minimales (TotalEnergies, fiche « Enrobés colorés ») ; performances équivalentes
+> au bitume classique (fiche Colas Colclair, juillet 2025) ; plus salissant sous le trafic
+> (huile, carburant, pneus). **Écarté** : la température de fabrication citée par
+> TotalEnergies (160 °C, valeur interdite par CONTENU-FIGE, et contradictoire dans la page
+> même) ; **rien affirmé sur le liant qu'utilise HCE** pour ses couleurs (non connu). Chapeau
+> mis à jour, +2 sources, `PAGE_UPDATED` + `llms.txt` 22/11. Banc local : **16 062 car.**,
+> FAQPage 11/11. Build OK (après `npm install` : `bun install` installe react-start 1.169.7
+> et casse le build « index.html », voir Techniques), `check:fige` OK. Archive : état +
+> positions du 22/10.
+> ✅ Vérifié en prod (`72a48cf`, `success`) : 16 062 car. (= banc), FAQ 11/11, `llms.txt` 22/11, IndexNow 16 URLs → 200.
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 22/11/2026
+
+| Contrôle | 22/11/2026 | vs 21/11 |
+|---|---|---|
+| Déploiement `main` (`1c766cb`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; enrobé 14 157 | = |
+| SERP | non relevée (core update jusqu'à ~24/11) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
+requêtes à impressions (dont « enrobé rouge », « enrobé couleur »).
+
+<!-- section d'origine : Chantiers faits -->
+### 22/11/2026 — `/services/enrobe-a-chaud` : Q/R enrobés colorés (liant clair, salissure)
+Q/R n° 6 (après « chaud ou froid »), FAQPage = FAQ visible (11/11), +2 sources (TotalEnergies,
+Colas). 14 157 → 16 062 car. (banc local).
+
+<!-- section d'origine : Chantiers en attente -->
+> 🆕 **MISE À JOUR DU 22/11/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R enrobés colorés sur `enrobe-a-chaud` (à vérifier en prod : ~16 062 car., FAQ 11/11,
+> lastmod 2026-11-22, `llms.txt` 22/11 ; puis IndexNow).
+> 1. Lundi 23/11 : veille (étape 6) + technique ; à partir du ~24/11 : relever les positions.
+> 2. Contenu suivant : `preparation-terrain` (lastmod 27/10) ou `/realisations` (28/09).
+> 3. Yanis/client : quel liant / quelle centrale pour les enrobés colorés d'HCE (permettrait
+>    d'affirmer un fait propre) ; saison de pose ; Search Console ; fiche Google Business Profile.
+

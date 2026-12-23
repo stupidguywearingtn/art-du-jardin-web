@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 21 décembre 2026
+Dernière mise à jour : 23 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -164,6 +164,21 @@ la fois les surfaces de circulation (cour, allée, parking) et les réseaux ente
 passent dessous : eau, électricité, télécommunications, évacuation des eaux pluviales.
 HCE réalise le terrassement VRD, la viabilisation de terrains, le drainage des sols et
 l'enrochement dans le Jura et l'Ain.
+
+### Viabiliser un terrain : qui creuse la tranchée, et comment les réseaux y sont-ils posés ?
+Chaque gestionnaire de réseau réalise sa partie jusqu'à un coffret ou un regard en limite
+de propriété ; la tranchée sur le terrain est un travail de terrassement. Pour
+l'électricité (Enedis, maison jusqu'à 36 kVA, octobre 2025), le terrassement en partie
+privée revient au client : tranchée de 65 cm de profondeur minimum, fourreau TPC de
+75 mm à l'aplomb de la gaine technique du logement, grillage avertisseur rouge 20 cm
+au-dessus du fourreau, câble privé de moins de 30 m. Couleurs des grillages (NF P98-332,
+reprises par l'INRS) : rouge électricité, jaune gaz, bleu eau potable, marron
+assainissement, vert télécommunications, violet chauffage urbain. Pour l'eau et
+l'assainissement, le règlement du service d'eau de la commune ou du syndicat fixe la
+répartition des travaux. Une tranchée sous une future cour se compacte par couches,
+sinon elle réapparaît en creux sous l'enrobé.
+Sources : https://enedis.fr/media/699/download ;
+https://inrs.fr/dam/jcr:d95e40d1-bb57-445e-a076-e1effcfa1310/ed6164.pdf
 
 ### Pourquoi faut-il compacter le sol par couches avant de poser un enrobé ?
 Parce qu'un enrobé ne rattrape pas un support qui bouge. Une terre remise en place d'un
@@ -682,7 +697,7 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
 - [Préparation de terrain](https://www.hcetp.com/services/preparation-terrain) :
   terrassement, VRD, viabilisation, drainage, enrochement. Contient aussi les réponses
   détaillées sur le terrassement (déclarations DT-DICT et leurs délais, devenir des
-  terres excavées et registre Trackdéchets, compactage par couches, étude de sol loi Elan et argiles, gel et dégel du sol sous une cour), sur le puits perdu
+  terres excavées et registre Trackdéchets, tranchées de viabilisation et couleurs des grillages avertisseurs, compactage par couches, étude de sol loi Elan et argiles, gel et dégel du sol sous une cour), sur le puits perdu
   (eaux pluviales seulement : rejet d'eaux usées interdit, article 13 de l'arrêté du
   7 septembre 2009) et sur l'enrochement comparé au muret de soutènement, avec leurs sources.
 - [Maçonnerie générale](https://www.hcetp.com/services/maconnerie-generale) : pavage,

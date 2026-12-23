@@ -99,7 +99,7 @@ const SERVICES: Record<string, ServiceData> = {
       "Terrassement, VRD et viabilisation dans le Jura et l'Ain : décaissement contrôlé, drainage et compactage par couches avant toute pose d'enrobé. Devis détaillé.",
     savoir: {
       heading: "Terrassement : les questions qu'on nous pose avant d'ouvrir le sol",
-      lead: "Avant de goudronner une cour ou de viabiliser un terrain, il y a le terrassement : des déclarations obligatoires, des délais réglementaires, parfois la question d'un sol argileux, des terres à évacuer, un sol à compacter et, dans le Jura, un gel qui se prépare dès le terrassement. Voici ce que cela implique concrètement dans le Jura et l'Ain.",
+      lead: "Avant de goudronner une cour ou de viabiliser un terrain, il y a le terrassement : des déclarations obligatoires, des délais réglementaires, parfois la question d'un sol argileux, des terres à évacuer, des tranchées de réseaux à viabiliser, un sol à compacter et, dans le Jura, un gel qui se prépare dès le terrassement. Voici ce que cela implique concrètement dans le Jura et l'Ain.",
       updated: PAGE_UPDATED["/services/preparation-terrain"],
       qa: [
         {
@@ -117,6 +117,10 @@ const SERVICES: Record<string, ServiceData> = {
         {
           q: "Le terrassement VRD, qu'est-ce que c'est exactement ?",
           a: "VRD veut dire « voirie et réseaux divers ». C'est la partie du terrassement qui prépare à la fois les surfaces de circulation — cour, allée, parking — et les réseaux enterrés qui passent dessous : eau, électricité, télécommunications, évacuation des eaux pluviales. Sur un terrain à viabiliser, c'est l'étape qui rend la parcelle utilisable avant toute finition de surface. HCE réalise le terrassement VRD, la viabilisation de terrains, le drainage des sols et l'enrochement dans le Jura et l'Ain.",
+        },
+        {
+          q: "Viabiliser un terrain : qui creuse la tranchée, et comment les réseaux y sont-ils posés ?",
+          a: "Viabiliser, c'est amener l'électricité, l'eau, les télécommunications et l'évacuation des eaux jusqu'à la maison. Chaque gestionnaire de réseau réalise sa partie jusqu'à un coffret ou un regard posé en limite de propriété ; la tranchée sur le terrain, elle, est un travail de terrassement qui se prépare avec la cour. Pour l'électricité, la brochure d'Enedis sur le raccordement d'une maison jusqu'à 36 kVA (octobre 2025) range les travaux de terrassement en partie privée dans ce que le client doit faire : une tranchée de 65 cm de profondeur au minimum, un fourreau de type TPC de 75 mm de diamètre qui arrive à l'aplomb de la gaine technique du logement, et un grillage avertisseur rouge posé 20 cm au-dessus du fourreau ; le câble en partie privée doit rester inférieur à 30 mètres. Chaque réseau a sa couleur de grillage, celle de la norme NF P98-332 reprise par l'INRS : rouge pour l'électricité, jaune pour le gaz, bleu pour l'eau potable, marron pour l'assainissement, vert pour les télécommunications, violet pour le chauffage urbain. Ce grillage prévient celui qui creusera au même endroit des années plus tard. Pour l'eau potable et l'assainissement, la répartition des travaux et l'emplacement du compteur ou de la boîte de branchement sont fixés par le règlement du service d'eau de la commune ou du syndicat : il se lit avant de tracer les tranchées. Enfin, une tranchée qui traverse la future cour se remblaie et se compacte par couches comme le reste de la plateforme ; sinon, elle réapparaît en creux sous l'enrobé.",
         },
         {
           q: "Pourquoi faut-il compacter le sol par couches avant de poser un enrobé ?",
@@ -143,6 +147,14 @@ const SERVICES: Record<string, ServiceData> = {
         {
           label: "service-public.gouv.fr — Déclaration de travaux à proximité de réseaux (DT-DICT)",
           url: "https://entreprendre.service-public.gouv.fr/vosdroits/F23491",
+        },
+        {
+          label: "Enedis — Les travaux de raccordement de votre maison ou local pour une puissance inférieure ou égale à 36 kVA (octobre 2025)",
+          url: "https://enedis.fr/media/699/download",
+        },
+        {
+          label: "INRS — ED 6164, Travaux à proximité des réseaux enterrés (2014), annexe 4 : codes couleurs des réseaux (NF P98-332)",
+          url: "https://inrs.fr/dam/jcr:d95e40d1-bb57-445e-a076-e1effcfa1310/ed6164.pdf",
         },
         {
           label: "Ministère de la Transition écologique — Traçabilité des déchets, terres excavées et sédiments",

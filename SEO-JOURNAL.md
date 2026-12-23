@@ -8,6 +8,18 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **23/12/2026 — Déploiement OK** (`65cc193` : `success`). Prod = dernier commit (pages clés,
+> `llms.txt`, `sitemap.xml` en 200 ; `alt` du 22/12 servis). Chantier (**contenu**, après un jour
+> technique) : **`/services/preparation-terrain`** (lastmod 24/11, la plus ancienne) +1 Q/R
+> **« Viabiliser un terrain : qui creuse la tranchée, et comment les réseaux y sont-ils posés ? »**
+> (avant « compacter par couches »). « Viabilisation » était listée en prestation mais jamais
+> expliquée. Sources lues : brochure Enedis « raccordement ≤ 36 kVA » (oct. 2025 : terrassement
+> privé = client, tranchée ≥ 65 cm, fourreau TPC 75 mm, grillage rouge 20 cm au-dessus, câble
+> privé < 30 m) ; INRS ED 6164 (2014), annexe 4 : couleurs NF P98-332. Eau/assainissement :
+> renvoi au règlement du service d'eau (rien inventé). Rien affirmé sur une pratique d'HCE. FAQ
+> 9 → 10, lead complété, +2 sources, lastmod + `llms.txt` 23/12. Build OK, `check:fige` OK.
+> Archive : entrées du 22/11.
+
 > ✅ **22/12/2026 — Déploiement OK** (`f8a4dd6` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt`, `sitemap.xml` en 200 ; Q/R MaPrimeAdapt' servie). Chantier (**technique**, après un
 > jour contenu) : **`alt` des 26 photos de `/realisations/preparation-terrassement`** (avant : toutes
@@ -434,22 +446,6 @@ et à compléter en fin de run.
 > `check:fige` OK. Archive : état + positions du 23/10.
 > ✅ Vérifié en prod (`9c98f22`, `success`) : `/realisations/inexistant` → **404** + `noindex` ; 16/16 en 200, valeurs = banc. IndexNow non relancé (aucune URL indexable modifiée).
 
-> ✅ **22/11/2026 — Déploiement OK** (`1c766cb` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; enrobé 14 157 = banc précédent). Chantier (**contenu**, après un jour
-> technique) : **`/services/enrobe-a-chaud`** (lastmod 02/10, la plus ancienne) +1 Q/R
-> **« Comment obtient-on un enrobé rouge, saumon ou bordeaux, et se salit-il plus qu'un
-> noir ? »** — liant clair de synthèse + oxyde de fer pour le rouge, centrale nettoyée,
-> quantités minimales (TotalEnergies, fiche « Enrobés colorés ») ; performances équivalentes
-> au bitume classique (fiche Colas Colclair, juillet 2025) ; plus salissant sous le trafic
-> (huile, carburant, pneus). **Écarté** : la température de fabrication citée par
-> TotalEnergies (160 °C, valeur interdite par CONTENU-FIGE, et contradictoire dans la page
-> même) ; **rien affirmé sur le liant qu'utilise HCE** pour ses couleurs (non connu). Chapeau
-> mis à jour, +2 sources, `PAGE_UPDATED` + `llms.txt` 22/11. Banc local : **16 062 car.**,
-> FAQPage 11/11. Build OK (après `npm install` : `bun install` installe react-start 1.169.7
-> et casse le build « index.html », voir Techniques), `check:fige` OK. Archive : état +
-> positions du 22/10.
-> ✅ Vérifié en prod (`72a48cf`, `success`) : 16 062 car. (= banc), FAQ 11/11, `llms.txt` 22/11, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -616,6 +612,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 23/12/2026
+
+| Contrôle | 23/12/2026 | vs 22/12 |
+|---|---|---|
+| Déploiement `main` (`65cc193`) | **`success`** (Vercel) | = |
+| Prod | pages clés, `llms.txt`, `sitemap.xml` en 200 | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 4 (enrobé à chaud Jura, enrobé Ain, goudronnage cour Jura, terrassement Jura) | = |
+
+Pas d'accès Search Console. **Yanis**, à partir du 26/12 : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 22/12/2026
 
@@ -951,18 +957,11 @@ Pas d'accès Search Console. **À relever par Yanis** dès la fin annoncée du c
 Pas d'accès Search Console. **À relever par Yanis** à partir du ~25/11 : « Performances IA » +
 requêtes à impressions (7 j avant le 10/11 vs 7 j après la fin du core update).
 
-### Positions mesurées — 22/11/2026
-
-| Contrôle | 22/11/2026 | vs 21/11 |
-|---|---|---|
-| Déploiement `main` (`1c766cb`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; enrobé 14 157 | = |
-| SERP | non relevée (core update jusqu'à ~24/11) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** après le ~24/11 : « Performances IA » +
-requêtes à impressions (dont « enrobé rouge », « enrobé couleur »).
-
 ## Chantiers faits
+
+### 23/12/2026 — `/services/preparation-terrain` : Q/R viabilisation (tranchées, grillages avertisseurs)
+Enedis oct. 2025 + INRS ED 6164. FAQ 10. **Revérifier la brochure Enedis ~1×/an** (cotes et
+diamètre de fourreau). Ne pas refaire une Q/R couleurs de réseaux.
 
 ### 22/12/2026 — Textes alternatifs : 26 photos décrites (`preparation-terrassement`)
 Même méthode que le 20/12. Reste `cour-allee-privee` (47 photos).
@@ -1083,10 +1082,6 @@ Q/R n° 6 (avant « gel »), FAQPage = FAQ visible (9/9), +2 sources (INC, Géor
 `loader` + `notFound()` (même mécanisme que `/services/$slug`), `head` → `noindex`, 404 en
 français ; 404 globale traduite. Si un 5ᵉ dossier est créé en base : l'ajouter à `REAL_CAT_SLUGS`.
 
-### 22/11/2026 — `/services/enrobe-a-chaud` : Q/R enrobés colorés (liant clair, salissure)
-Q/R n° 6 (après « chaud ou froid »), FAQPage = FAQ visible (11/11), +2 sources (TotalEnergies,
-Colas). 14 157 → 16 062 car. (banc local).
-
 ### 17/11/2026 — `/services/drainage-pentes` : Q/R enrobé drainant / revêtement perméable en hiver
 Q/R n° 8 (dernière), FAQPage = FAQ visible (8/8), +3 sources (IDRRIM n° 43, Genève, Météo-France).
 10 554 → 12 774 car. (banc local).
@@ -1124,6 +1119,14 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 23/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R viabilisation sur `preparation-terrain` (à vérifier en prod, puis IndexNow).
+> 1. Technique demain : `alt` des 47 photos de `cour-allee-privee` (en deux runs si besoin).
+> 2. Contenu suivant : `/contact` (27/11), puis `/services/maconnerie-generale` (28/11).
+> 3. Lecture des positions à partir du 26/12 (core et spam updates terminées).
+> 4. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 5. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 22/12/2026 — prime sur tout ce qui suit.**
 > ✅ `alt` des 26 photos de `preparation-terrassement` (vérifiés en prod, IndexNow fait).
@@ -1390,14 +1393,6 @@ de suite.**
 > 3. Technique en réserve : slash final en 307 (Hypothèse 23/11).
 > 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
 >    saison de pose ; compteurs de la carte.
-
-> 🆕 **MISE À JOUR DU 22/11/2026 — prime sur tout ce qui suit.**
-> ✅ Q/R enrobés colorés sur `enrobe-a-chaud` (à vérifier en prod : ~16 062 car., FAQ 11/11,
-> lastmod 2026-11-22, `llms.txt` 22/11 ; puis IndexNow).
-> 1. Lundi 23/11 : veille (étape 6) + technique ; à partir du ~24/11 : relever les positions.
-> 2. Contenu suivant : `preparation-terrain` (lastmod 27/10) ou `/realisations` (28/09).
-> 3. Yanis/client : quel liant / quelle centrale pour les enrobés colorés d'HCE (permettrait
->    d'affirmer un fait propre) ; saison de pose ; Search Console ; fiche Google Business Profile.
 
 
 > 🆕 **MISE À JOUR DU 17/11/2026 — prime sur tout ce qui suit.**

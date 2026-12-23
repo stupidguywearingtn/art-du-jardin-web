@@ -31,7 +31,7 @@ export type PageUpdate = { iso: string; label: string };
    réelle du dernier changement de contenu, pour le seul `<lastmod>` du sitemap. */
 export const PAGE_UPDATED = {
   "/": { iso: "2026-10-22", label: "22 octobre 2026" },
-  "/services/preparation-terrain": { iso: "2026-11-24", label: "24 novembre 2026" },
+  "/services/preparation-terrain": { iso: "2026-12-23", label: "23 décembre 2026" },
   "/services/enrobe-a-chaud": { iso: "2026-12-19", label: "19 décembre 2026" },
   "/services/maconnerie-generale": { iso: "2026-11-28", label: "28 novembre 2026" },
   "/services/drainage-pentes": { iso: "2026-12-15", label: "15 décembre 2026" },

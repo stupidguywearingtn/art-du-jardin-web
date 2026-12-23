@@ -19,6 +19,7 @@ et à compléter en fin de run.
 > renvoi au règlement du service d'eau (rien inventé). Rien affirmé sur une pratique d'HCE. FAQ
 > 9 → 10, lead complété, +2 sources, lastmod + `llms.txt` 23/12. Build OK, `check:fige` OK.
 > Archive : entrées du 22/11.
+> ✅ Vérifié en prod (`ca2eaf8`, `success`) : Q/R servie, lastmod 2026-12-23 (sitemap), `llms.txt` 23/12 ; IndexNow 16 URLs → 200.
 
 > ✅ **22/12/2026 — Déploiement OK** (`f8a4dd6` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt`, `sitemap.xml` en 200 ; Q/R MaPrimeAdapt' servie). Chantier (**technique**, après un

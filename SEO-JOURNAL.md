@@ -17,6 +17,7 @@ et à compléter en fin de run.
 > « allée ». 47 textes distincts ajoutés à `src/lib/photoAlts.ts`. Les 4 dossiers sont désormais
 > décrits (102 photos). Texte visible inchangé → pas de lastmod ni `llms.txt`. Build OK,
 > `check:fige` OK. Archive : entrées du 23/11.
+> ✅ Vérifié en prod (`2ebc624`, `success`) : 47/47 `alt` distincts servis ; IndexNow 16 URLs → 200.
 
 > ✅ **23/12/2026 — Déploiement OK** (`65cc193` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt`, `sitemap.xml` en 200 ; `alt` du 22/12 servis). Chantier (**contenu**, après un jour

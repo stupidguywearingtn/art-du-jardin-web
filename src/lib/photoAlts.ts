@@ -95,6 +95,102 @@ export const PHOTO_ALT_BY_FILE: Readonly<Record<string, string>> = {
   "1794929204702-tnu5ri.jpg": "Mini-pelle terrassant devant une maison à garage, en bord de chaussée",
   "1794929205786-bb2dbz.jpg":
     "Terrain décapé entre une maison et une haie, ouvrier au pied de la façade, camion au fond",
+
+  // ── /realisations/cour-allee-privee (photos regardées le 24/12/2026) ──
+  "1789597103600-0z2sxm.jpg":
+    "Cour en enrobé neuf devant une maison à deux portes de garage, bordée de bordures claires",
+  "1789597117393-l5wyf3.jpg":
+    "Accès en enrobé neuf entre des bordures claires menant à une maison, haie de thuyas à droite",
+  "1789597218168-uqd6c2.jpg":
+    "Long chemin d'accès en enrobé neuf le long d'une maison, bordé de bordures claires",
+  "1789597258431-ti33g2.jpg":
+    "Grande cour en enrobé devant une maison avec escalier extérieur et pelouse",
+  "1789597331790-n6o4rp.jpg":
+    "Raccord entre un enrobé neuf et un pavage en pavés béton gris devant un mur sombre",
+  "1789597384032-v3dufu.jpg":
+    "Chemin en enrobé neuf en courbe jusqu'au garage d'une maison, bordures et pelouse de chaque côté",
+  "1789597514689-z54vzc.jpg":
+    "Enrobé neuf raccordé à une dalle béton par un caniveau à grille",
+  "1789597603419-4yt0in.jpg":
+    "Chemin en pente en enrobé neuf entre des haies, engins de chantier au fond",
+  "1789597651588-54daqj.jpg":
+    "Enrobé neuf au pied d'un mur de soutènement, bordé d'une rangée de pavés en granit",
+  "1789597698984-qje0ev.jpg":
+    "Passage en enrobé neuf entre une maison à bardage bois et un bâtiment, camion au fond",
+  "1789597789739-patrz8.jpg":
+    "Rampe en enrobé neuf montant vers un garage, entourée de sapins",
+  "1789597852519-k4ye62.jpg":
+    "Cour en enrobé devant des maisons de village, haie sur le côté",
+  "1789597938960-yrmwf6.jpg":
+    "Chemin d'accès en enrobé neuf menant à une maison au toit métallique, en lisière de forêt",
+  "1789598112328-8m0tzq.jpg":
+    "Enrobé neuf au pied d'un mur, arrêté par une rangée de pavés en granit",
+  "1790097925534-y61oyj.jpg":
+    "Enrobé neuf posé entre une bordure et un pavage en dalles béton grises",
+  "1790098007360-qbbc5j.jpg":
+    "Cour en enrobé avec regard à grille, chalet en bois et maisons de village au fond",
+  "1790098054146-xey0zr.jpg":
+    "Accès en enrobé neuf entre des bordures béton devant une maison, rubalise de chantier tendue",
+  "1790098096494-7opt9r.jpg":
+    "Cour en enrobé neuf devant une maison contemporaine et son garage, bordée de pelouse",
+  "1790239671579-gwlm1z.jpg":
+    "Cour en enrobé encadrée d'une bande de pavés clairs avec caniveau à grille, arrosoir posé au sol",
+  "1790239678987-q5bxes.jpg":
+    "Chemin en enrobé neuf le long d'un bardage bois, bordure en pavés gris",
+  "1790763857966-052uj9.jpg":
+    "Cour en enrobé neuf entre deux maisons, jusqu'au seuil d'un garage",
+  "1794926070569-64t6fl.jpg":
+    "Cour en enrobé neuf en pente au pied d'un escalier, forêt au fond",
+  "1794926109860-dsiazh.jpg":
+    "Enrobé neuf devant une porte de garage, avec un motif de carrés blancs peint au sol",
+  "1794926328273-d322yt.jpg":
+    "Enrobé neuf devant une maison jaune et son garage, bordé d'une rangée de pavés blancs",
+  "1794926368611-kduabr.jpg":
+    "Chemin en enrobé neuf longeant la façade d'une maison, bordé de bordures claires",
+  "1794926398368-ad4lno.jpg":
+    "Enrobé neuf autour d'un massif de terre délimité par une bordure claire",
+  "1794926466258-yu0bvd.jpg":
+    "Terrasse en enrobé neuf le long d'une maison, traces d'eau en surface, bordure béton",
+  "1794926493849-w7r7ir.jpg":
+    "Enrobé neuf devant une maison, rubalise de chantier tendue en travers",
+  "1794926549806-6o50nl.jpg":
+    "Grande cour en enrobé neuf bordée de bordures claires, arbres d'automne au fond",
+  "1794926788633-w1tom1.jpg":
+    "Bande d'enrobé neuf au pied d'un bardage bois, bordure béton côté pelouse",
+  "1794926805620-ecfari.jpg":
+    "Cour en enrobé neuf le long d'une maison, bordée de gravier",
+  "1794926855893-5gjv7e.jpg":
+    "Accès en enrobé neuf en courbe au pied d'un mur de soutènement, bordure en pavés et feuilles d'automne",
+  "1794926895989-69eo46.jpg":
+    "Chemin en enrobé neuf en pointe entre deux bordures en pavés clairs",
+  "1794926929125-il6fkv.jpg":
+    "Chemin d'accès en enrobé neuf le long d'une maison à bardage bois, arbres d'automne",
+  "1794927216825-ixsmtk.jpg":
+    "Parking en enrobé neuf avec marquage au sol, colline boisée au fond",
+  "1794927275771-mvfoqx.jpg":
+    "Parking en enrobé neuf à contre-jour, traces d'eau en surface",
+  "1794927329958-3e2jdl.jpg":
+    "Cour en enrobé neuf devant un garage à double porte, vue dégagée sur la vallée",
+  "1794927390213-zhh9qw.jpg":
+    "Chemin en enrobé neuf entre des haies jusqu'à une maison, à l'ombre des arbres",
+  "1794927423868-3s3t59.jpg":
+    "Chemin en enrobé neuf longeant des chalets à bardage bois",
+  "1794927442025-7nd68r.jpg":
+    "Enrobé neuf en courbe autour d'un massif planté, avec un lampadaire de jardin",
+  "1794927478541-2mkuvm.jpg":
+    "Chemin en enrobé neuf en pente le long d'une clôture, bordure en pavés de pierre claire",
+  "1794927548976-0cw0c0.jpg":
+    "Cour en enrobé neuf devant une maison blanche, cônes de chantier au fond",
+  "1794927638786-twtl9q.jpg":
+    "Rampe en enrobé neuf le long d'un muret béton et d'une haie",
+  "1794927640079-abty5k.jpg":
+    "Cour en enrobé neuf devant une maison à escalier extérieur, avec avaloir à grille",
+  "1794927641125-p314ew.jpg":
+    "Cour en enrobé neuf au pied d'une maison fleurie, bordée de pierres concassées",
+  "1794927784335-2ofiy3.jpg":
+    "Chemin en enrobé neuf en courbe devant des garages à portes en bois, sapins au fond",
+  "1794927980105-9hskq9.jpg":
+    "Enrobé neuf autour d'une ancienne dépendance en pierre à porte cintrée en bois",
 };
 
 /** Nom du fichier (dernier segment, sans requête) d'une URL de photo. */

@@ -6516,3 +6516,47 @@ Colas). 14 157 → 16 062 car. (banc local).
 > 3. Yanis/client : quel liant / quelle centrale pour les enrobés colorés d'HCE (permettrait
 >    d'affirmer un fait propre) ; saison de pose ; Search Console ; fiche Google Business Profile.
 
+<!-- section d'origine : État des lieux -->
+> ✅ **23/11/2026 (lundi) — Déploiement OK** (`a3790ae` : statut GitHub `success`). Prod =
+> dernier commit (16/16 en 200, = banc du 22/11 ; enrobé 16 062). Veille (voir Techniques).
+> Chantier (**technique**, après un jour contenu) : audit des réponses HTTP (variantes d'URL,
+> slugs inventés) + JSON-LD 16 URLs (FAQPage = FAQ visible 15/15 pages, NAP identique partout,
+> `sameAs` 4/5 en 200, PagesJaunes 403 aux robots). **Trouvé : `/realisations/<n'importe quoi>`
+> répondait HTTP 200**, title « Inexistant — Réalisations HCE », `index,follow`, canonical vers
+> lui-même = soft 404 indexable (régression du garde-fou du 14/09, qui ne retirait que le
+> balisage). **Corrigé** : `loader` → `notFound()` si le slug n'est pas un des 4 dossiers
+> (`REAL_CAT_SLUGS` ; la base sert exactement ces 4, vérifié au rendu de l'accueil et du hub),
+> page 404 en français + `noindex` ; page 404 globale traduite (« Page not found » → « Page
+> introuvable »). Banc local : slug inventé → **404**, 4 dossiers = prod (10 696 / 11 667 /
+> 11 147 / 10 393), FAQ OK. Pas de `lastmod` / `llms.txt` (contenu inchangé). Build OK,
+> `check:fige` OK. Archive : état + positions du 23/10.
+> ✅ Vérifié en prod (`9c98f22`, `success`) : `/realisations/inexistant` → **404** + `noindex` ; 16/16 en 200, valeurs = banc. IndexNow non relancé (aucune URL indexable modifiée).
+
+<!-- section d'origine : Positions mesurées -->
+### Positions mesurées — 23/11/2026
+
+| Contrôle | 23/11/2026 | vs 22/11 |
+|---|---|---|
+| Déploiement `main` (`a3790ae`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; enrobé 16 062 (= banc) | = |
+| `verif-faq` 15 pages / `verif-lastmod` | 15/15 OK / 15/16 (écart connu `/`) | = |
+| Slug `/realisations/*` inventé | **200 indexable** → 404 au banc | 🆕 |
+| Slash final (`/services/x/`) | 307 → URL sans slash (temporaire ; voir Hypothèses) | 🆕 |
+| SERP | non relevée (core update : fin attendue ~24/11, non confirmée le 23/11) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** à partir du ~25/11 : « Performances IA » +
+requêtes à impressions (7 j avant le 10/11 vs 7 j après la fin du core update).
+
+<!-- section d'origine : Chantiers faits -->
+### 23/11/2026 — `/realisations/<slug inconnu>` : soft 404 → vrai 404
+`loader` + `notFound()` (même mécanisme que `/services/$slug`), `head` → `noindex`, 404 en
+français ; 404 globale traduite. Si un 5ᵉ dossier est créé en base : l'ajouter à `REAL_CAT_SLUGS`.
+
+<!-- section d'origine : Chantiers en attente -->
+> 🆕 **MISE À JOUR DU 23/11/2026 — prime sur tout ce qui suit.**
+> ✅ 404 des slugs `/realisations/*` inventés — vérifié en prod le 23/11.
+> 1. Contenu demain : `preparation-terrain` (lastmod 27/10) ou `/realisations` (28/09).
+> 2. À partir du ~25/11 (si Google confirme la fin du core update) : relever les positions.
+> 3. Technique en réserve : slash final en 307 (Hypothèse 23/11).
+> 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
+>    saison de pose ; compteurs de la carte.

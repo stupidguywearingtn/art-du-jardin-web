@@ -8,6 +8,16 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **24/12/2026 — Déploiement OK** (`66f53cd` : `success`). Prod = dernier commit (pages clés,
+> `llms.txt`, `sitemap.xml` en 200 ; Q/R viabilisation du 23/12 servie). Chantier (**technique**,
+> après un jour contenu) : **`alt` des 47 photos de `/realisations/cour-allee-privee`** (avant :
+> toutes « Cour & allée privée », le titre du dossier). Photos téléchargées depuis la prod et
+> **regardées une par une** (8 planches 3×2) ; chaque texte décrit le visible (cour, chemin, rampe,
+> bordures, pavés, caniveau, regard, saison), sans lieu ni client déduit, « chemin » jamais
+> « allée ». 47 textes distincts ajoutés à `src/lib/photoAlts.ts`. Les 4 dossiers sont désormais
+> décrits (102 photos). Texte visible inchangé → pas de lastmod ni `llms.txt`. Build OK,
+> `check:fige` OK. Archive : entrées du 23/11.
+
 > ✅ **23/12/2026 — Déploiement OK** (`65cc193` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt`, `sitemap.xml` en 200 ; `alt` du 22/12 servis). Chantier (**contenu**, après un jour
 > technique) : **`/services/preparation-terrain`** (lastmod 24/11, la plus ancienne) +1 Q/R
@@ -432,21 +442,6 @@ et à compléter en fin de run.
 > Archive : état + positions du 24/10.
 > ✅ Vérifié en prod (`a3e3a8e`, `success`) : prépa 12 176 car. (= banc), FAQ 9/9, `llms.txt` 24/11, IndexNow 16 URLs → 200.
 
-> ✅ **23/11/2026 (lundi) — Déploiement OK** (`a3790ae` : statut GitHub `success`). Prod =
-> dernier commit (16/16 en 200, = banc du 22/11 ; enrobé 16 062). Veille (voir Techniques).
-> Chantier (**technique**, après un jour contenu) : audit des réponses HTTP (variantes d'URL,
-> slugs inventés) + JSON-LD 16 URLs (FAQPage = FAQ visible 15/15 pages, NAP identique partout,
-> `sameAs` 4/5 en 200, PagesJaunes 403 aux robots). **Trouvé : `/realisations/<n'importe quoi>`
-> répondait HTTP 200**, title « Inexistant — Réalisations HCE », `index,follow`, canonical vers
-> lui-même = soft 404 indexable (régression du garde-fou du 14/09, qui ne retirait que le
-> balisage). **Corrigé** : `loader` → `notFound()` si le slug n'est pas un des 4 dossiers
-> (`REAL_CAT_SLUGS` ; la base sert exactement ces 4, vérifié au rendu de l'accueil et du hub),
-> page 404 en français + `noindex` ; page 404 globale traduite (« Page not found » → « Page
-> introuvable »). Banc local : slug inventé → **404**, 4 dossiers = prod (10 696 / 11 667 /
-> 11 147 / 10 393), FAQ OK. Pas de `lastmod` / `llms.txt` (contenu inchangé). Build OK,
-> `check:fige` OK. Archive : état + positions du 23/10.
-> ✅ Vérifié en prod (`9c98f22`, `success`) : `/realisations/inexistant` → **404** + `noindex` ; 16/16 en 200, valeurs = banc. IndexNow non relancé (aucune URL indexable modifiée).
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -613,6 +608,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 24/12/2026
+
+| Contrôle | 24/12/2026 | vs 23/12 |
+|---|---|---|
+| Déploiement `main` (`66f53cd`) | **`success`** (Vercel) | = |
+| Prod | pages clés, `llms.txt`, `sitemap.xml` en 200 | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE présente sur 4 (enrobé à chaud Jura, enrobé Ain, goudronnage cour Jura, terrassement Jura) | = |
+
+Pas d'accès Search Console. **Yanis**, à partir du 26/12 : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 23/12/2026
 
@@ -944,21 +949,13 @@ Pas d'accès Search Console. **À relever par Yanis** dès l'annonce de fin du c
 Pas d'accès Search Console. **À relever par Yanis** dès la fin annoncée du core update :
 « Performances IA » + requêtes à impressions (dont « terrassement Jura »).
 
-### Positions mesurées — 23/11/2026
-
-| Contrôle | 23/11/2026 | vs 22/11 |
-|---|---|---|
-| Déploiement `main` (`a3790ae`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; enrobé 16 062 (= banc) | = |
-| `verif-faq` 15 pages / `verif-lastmod` | 15/15 OK / 15/16 (écart connu `/`) | = |
-| Slug `/realisations/*` inventé | **200 indexable** → 404 au banc | 🆕 |
-| Slash final (`/services/x/`) | 307 → URL sans slash (temporaire ; voir Hypothèses) | 🆕 |
-| SERP | non relevée (core update : fin attendue ~24/11, non confirmée le 23/11) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** à partir du ~25/11 : « Performances IA » +
-requêtes à impressions (7 j avant le 10/11 vs 7 j après la fin du core update).
-
 ## Chantiers faits
+
+### 24/12/2026 — Textes alternatifs : 47 photos décrites (`cour-allee-privee`)
+Même méthode que le 20/12. **Les 4 dossiers sont faits (102/102).** Le titre du dossier en base
+contient « allée » (« Cour & allée privée ») : non touché (base), voir CONTENU-FIGE si à corriger.
+Contrôle prod : `curl -s https://www.hcetp.com/realisations/cour-allee-privee | grep -o 'alt="[^"]*"'
+| sort -u | wc -l` ≥ 47.
 
 ### 23/12/2026 — `/services/preparation-terrain` : Q/R viabilisation (tranchées, grillages avertisseurs)
 Enedis oct. 2025 + INRS ED 6164. FAQ 10. **Revérifier la brochure Enedis ~1×/an** (cotes et
@@ -1079,10 +1076,6 @@ Nitro change sa fusion `defu`, revérifier `.vercel/output/config.json` après b
 Q/R n° 6 (avant « gel »), FAQPage = FAQ visible (9/9), +2 sources (INC, Géorisques).
 10 461 → 12 176 car. (banc local).
 
-### 23/11/2026 — `/realisations/<slug inconnu>` : soft 404 → vrai 404
-`loader` + `notFound()` (même mécanisme que `/services/$slug`), `head` → `noindex`, 404 en
-français ; 404 globale traduite. Si un 5ᵉ dossier est créé en base : l'ajouter à `REAL_CAT_SLUGS`.
-
 ### 17/11/2026 — `/services/drainage-pentes` : Q/R enrobé drainant / revêtement perméable en hiver
 Q/R n° 8 (dernière), FAQPage = FAQ visible (8/8), +3 sources (IDRRIM n° 43, Genève, Météo-France).
 10 554 → 12 774 car. (banc local).
@@ -1120,6 +1113,13 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 24/12/2026 — prime sur tout ce qui suit.**
+> ✅ `alt` des 47 photos de `cour-allee-privee` (à vérifier en prod, puis IndexNow).
+> 1. Contenu demain : `/contact` (27/11), puis `/services/maconnerie-generale` (28/11).
+> 2. Lecture des positions à partir du 26/12 (core et spam updates terminées).
+> 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 4. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 23/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R viabilisation sur `preparation-terrain` (à vérifier en prod, puis IndexNow).
@@ -1384,14 +1384,6 @@ de suite.**
 >    Google a confirmé la fin du core update.
 > 2. Contenu suivant : `/realisations` (lastmod 28/09, la plus ancienne).
 > 3. Piste écartée faute de source libre : essai à la plaque / classes de plateforme PF.
-> 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
->    saison de pose ; compteurs de la carte.
-
-> 🆕 **MISE À JOUR DU 23/11/2026 — prime sur tout ce qui suit.**
-> ✅ 404 des slugs `/realisations/*` inventés — vérifié en prod le 23/11.
-> 1. Contenu demain : `preparation-terrain` (lastmod 27/10) ou `/realisations` (28/09).
-> 2. À partir du ~25/11 (si Google confirme la fin du core update) : relever les positions.
-> 3. Technique en réserve : slash final en 307 (Hypothèse 23/11).
 > 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
 >    saison de pose ; compteurs de la carte.
 

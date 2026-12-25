@@ -63,7 +63,7 @@ const COORDONNEES: { k: string; v: string; href?: string }[] = [
  */
 const SAVOIR = {
   heading: "Ce qu'on nous demande avant d'appeler",
-  lead: "Cinq questions reviennent avant le premier contact : comment joindre l'entreprise, où elle se trouve exactement, ce qu'il faut avoir sous la main pour une demande de devis, comment mesurer soi-même la surface à revêtir, et comment s'assurer qu'on parle bien à HCE et pas à un démarcheur qui en emprunte le nom.",
+  lead: "Six questions reviennent avant le premier contact : comment joindre l'entreprise, où elle se trouve exactement, ce qu'il faut avoir sous la main pour une demande de devis, comment mesurer soi-même la surface à revêtir, qui doit faire la demande quand la cour ou le parking appartient à une copropriété, et comment s'assurer qu'on parle bien à HCE et pas à un démarcheur qui en emprunte le nom.",
   updated: PAGE_UPDATED["/contact"],
   qa: [
     {
@@ -81,6 +81,10 @@ const SAVOIR = {
     {
       q: "Comment mesurer la surface de sa cour ou de son chemin avant de demander un devis ?",
       a: "Pour une forme rectangulaire, la surface est la longueur multipliée par la largeur, en mètres : une cour de 12 m sur 8 m fait 96 m². Une forme irrégulière se découpe en rectangles et en triangles (base × hauteur ÷ 2) dont on additionne les surfaces, et un chemin se mesure comme une bande : sa longueur multipliée par sa largeur moyenne. Sans mètre ruban, le visualiseur cartographique public de l'IGN, cartes.gouv.fr — inauguré le 25 juin 2026 pour prendre la suite du Géoportail —, propose un outil « Mesurer une surface » : sur la photographie aérienne, on clique chaque angle de la zone, un double-clic la ferme, et la surface s'affiche pendant le tracé ; l'outil « Mesurer une distance » donne de la même façon la longueur d'un chemin. Deux limites à garder en tête : un arbre ou un avant-toit peut cacher une partie de la surface sur la photo, et la surface d'une parcelle au cadastre couvre tout le terrain, pas la seule zone à revêtir. Le formulaire de devis de l'accueil demande seulement une longueur et une largeur approximatives ; pour une surface en L ou en plusieurs morceaux, la case « Je ne connais pas les dimensions » permet de décrire le projet librement. Dans tous les cas, la surface est remesurée lors de la visite sur site, avant le devis détaillé.",
+    },
+    {
+      q: "Comment une copropriété fait-elle refaire sa cour ou son parking en enrobé, et qui demande le devis ?",
+      a: "Dans une copropriété, la cour, le parking et les voies d'accès sont le plus souvent des parties communes — le règlement de copropriété le précise : les travaux sont alors décidés par l'assemblée générale, et c'est le syndic qui signe le contrat avec l'entreprise, au nom du syndicat des copropriétaires. Un copropriétaire ne peut pas les commander seul. Refaire à l'identique un enrobé usé ou fissuré relève des travaux d'entretien, votés à la majorité de l'article 24 de la loi du 10 juillet 1965 : la majorité des voix exprimées des copropriétaires présents ou représentés, les abstentions n'étant pas comptées. Deux montants, que l'assemblée générale fixe elle-même, encadrent la consultation des entreprises (article 21 de la même loi) : au-delà du premier, le conseil syndical doit être consulté ; au-delà du second, une mise en concurrence est obligatoire, ce que l'ANIL décrit comme la demande d'au moins deux devis ou un appel d'offres, et que l'assemblée peut déléguer au conseil syndical. Les documents relatifs aux travaux envisagés doivent être joints à l'ordre du jour de l'assemblée : le devis détaillé, qui suppose une visite sur place, se demande donc assez tôt avant la date de l'AG. Créer un parking là où il n'y en avait pas, ou transformer un espace vert, n'est plus de l'entretien et relève d'autres règles de majorité, que le syndic ou l'ADIL du département peuvent préciser.",
     },
     {
       q: "Comment être sûr de parler à la vraie entreprise HCE ?",
@@ -106,6 +110,16 @@ const SAVOIR = {
     {
       label: "IGN — « Après Géoportail, découvrez cartes.gouv.fr », 19 octobre 2026",
       url: "https://www.ign.fr/actualites/apres-geoportail-decouvrez-cartesgouvfr",
+    },
+    {
+      label:
+        "Loi n° 65-557 du 10 juillet 1965 fixant le statut de la copropriété, article 21 (version en vigueur depuis le 1er juin 2020) — montants de consultation du conseil syndical et de mise en concurrence (Légifrance)",
+      url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000039313574",
+    },
+    {
+      label:
+        "ANIL — « Travaux : de la prise de décision à la réalisation » (copropriété : majorité de l'article 24, mise en concurrence, documents joints à l'ordre du jour)",
+      url: "https://www.anil.org/votre-besoin/gerer-un-bien/copropriete/travaux-de-la-prise-de-decision-a-la-realisation/",
     },
     {
       label:

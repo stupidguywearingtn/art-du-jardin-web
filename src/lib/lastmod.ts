@@ -45,7 +45,7 @@ export const PAGE_UPDATED = {
   "/mentions-legales": { iso: "2026-10-22", label: "22 octobre 2026" },
   "/arnaque-goudronnage": { iso: "2026-12-11", label: "11 décembre 2026" },
   "/realisations/chantier-en-cours": { iso: "2026-12-07", label: "7 décembre 2026" },
-  "/contact": { iso: "2026-11-27", label: "27 novembre 2026" },
+  "/contact": { iso: "2026-12-25", label: "25 décembre 2026" },
 } satisfies Record<string, PageUpdate>;
 
 export type UpdatedPath = keyof typeof PAGE_UPDATED;

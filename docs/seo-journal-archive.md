@@ -6560,3 +6560,48 @@ français ; 404 globale traduite. Si un 5ᵉ dossier est créé en base : l'ajou
 > 3. Technique en réserve : slash final en 307 (Hypothèse 23/11).
 > 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
 >    saison de pose ; compteurs de la carte.
+
+
+## Archivé le 25/12/2026 (entrées du 24/11/2026)
+
+> ✅ **24/11/2026 — Déploiement OK** (`f20e675` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = banc du 23/11 ; FAQ accueil 5/5). Chantier (**contenu**,
+> après un jour technique) : **`/services/preparation-terrain`** (lastmod 27/10) +1 Q/R
+> **« Faut-il une étude de sol (loi Elan) avant de terrasser pour une cour ou une allée ? »**
+> — obligation depuis le 01/10/2020 en zones d'exposition moyenne/forte aux argiles, vente de
+> terrain non bâti constructible + contrats de construction/maîtrise d'œuvre ≤ 2 logements
+> (art. L. 132-4 s. CCH, ex-art. 68 loi Elan), exclusions (travaux sans effet sur fondations,
+> eaux, échanges thermiques ; extensions détachées < 20 m²) — source INC (vérifié 05/01/2023)
+> + carte Géorisques. Cour/allée/parking : pas l'objet de l'obligation ; rien affirmé sur
+> l'exposition du Jura ni sur une pratique d'HCE. **Écarté** : Q/R essai à la plaque / classes
+> PF (aucune source primaire lisible : norme AFNOR payante, Techniques de l'ingénieur payant ;
+> guides « Construire en terrain argileux » des préfectures en erreur au fetch). Lead +
+> « sol argileux », +2 sources, `PAGE_UPDATED` + `llms.txt` 24/11. Banc local (`vite dev`) :
+> 10 461 → **12 176 car.**, FAQPage 9/9, sitemap lastmod 2026-11-24. Build OK, `check:fige` OK.
+> Archive : état + positions du 24/10.
+> ✅ Vérifié en prod (`a3e3a8e`, `success`) : prépa 12 176 car. (= banc), FAQ 9/9, `llms.txt` 24/11, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 24/11/2026
+
+| Contrôle | 24/11/2026 | vs 23/11 |
+|---|---|---|
+| Déploiement `main` (`f20e675`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; prépa 10 461 → 12 176 au banc | = |
+| SERP | non relevée (fin du core update de novembre non confirmée au 24/11) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** dès la fin annoncée du core update :
+« Performances IA » + requêtes à impressions (dont « terrassement Jura »).
+
+### 24/11/2026 — `/services/preparation-terrain` : Q/R étude de sol loi Elan (argiles)
+Q/R n° 6 (avant « gel »), FAQPage = FAQ visible (9/9), +2 sources (INC, Géorisques).
+10 461 → 12 176 car. (banc local).
+
+> 🆕 **MISE À JOUR DU 24/11/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R loi Elan sur `preparation-terrain` (à vérifier en prod : ~12 176 car., FAQ 9/9,
+> lastmod 2026-11-24, `llms.txt` 24/11 ; puis IndexNow).
+> 1. Technique demain : slash final en 307 (Hypothèse 23/11), ou relevé des positions si
+>    Google a confirmé la fin du core update.
+> 2. Contenu suivant : `/realisations` (lastmod 28/09, la plus ancienne).
+> 3. Piste écartée faute de source libre : essai à la plaque / classes de plateforme PF.
+> 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
+>    saison de pose ; compteurs de la carte.

@@ -8,6 +8,20 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **25/12/2026 — Déploiement OK** (`89249e8` : `success`). Prod = dernier commit (pages clés,
+> `llms.txt` identique au dépôt, `sitemap.xml` en 200 ; 48 `alt` distincts sur `cour-allee-privee`).
+> Chantier (**contenu**, après un jour technique) : **`/contact`** (lastmod 27/11, prévue au
+> journal) +1 Q/R **« Comment une copropriété fait-elle refaire sa cour ou son parking en enrobé, et
+> qui demande le devis ? »** (avant « vraie entreprise HCE »). Angle absent du site (grep : la
+> copropriété n'apparaissait que comme clientèle et sous l'angle décennale). Sources lues : loi du
+> 10/07/1965, art. 21 (Légifrance, version en vigueur depuis le 01/06/2020 : deux montants fixés
+> par l'AG — consultation du conseil syndical, mise en concurrence) ; ANIL « Travaux : de la prise
+> de décision à la réalisation » (art. 24, ≥ 2 devis ou appel d'offres, délégation au conseil
+> syndical, documents joints à l'ordre du jour). Décret 1967 art. 11 écarté : modifié le
+> 26/12/2025, version récente illisible. Rien affirmé sur une pratique d'HCE. FAQ 5 → 6, lead
+> complété, +2 sources, lastmod + `llms.txt` 25/12. Build OK, `check:fige` OK, `verif-faq` 6/6
+> en local. Archive : entrées du 24/11.
+
 > ✅ **24/12/2026 — Déploiement OK** (`66f53cd` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt`, `sitemap.xml` en 200 ; Q/R viabilisation du 23/12 servie). Chantier (**technique**,
 > après un jour contenu) : **`alt` des 47 photos de `/realisations/cour-allee-privee`** (avant :
@@ -426,23 +440,6 @@ et à compléter en fin de run.
 > `lastmod` / `llms.txt` (contenu inchangé). Build OK, `check:fige` OK. Archive : état + positions du 25/10.
 > ✅ Vérifié en prod (`d1b7144`, `success`) : `/services/enrobe-a-chaud/`, `/realisations/` → **308** sans slash ; query conservée (`/contact/?a=1` → `/contact?a=1`) ; `/` 200 ; `//evil.com/` → 308 relatif `/evil.com/` (normalisation Vercel, sûr) ; 16/16 en 200.
 
-> ✅ **24/11/2026 — Déploiement OK** (`f20e675` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = banc du 23/11 ; FAQ accueil 5/5). Chantier (**contenu**,
-> après un jour technique) : **`/services/preparation-terrain`** (lastmod 27/10) +1 Q/R
-> **« Faut-il une étude de sol (loi Elan) avant de terrasser pour une cour ou une allée ? »**
-> — obligation depuis le 01/10/2020 en zones d'exposition moyenne/forte aux argiles, vente de
-> terrain non bâti constructible + contrats de construction/maîtrise d'œuvre ≤ 2 logements
-> (art. L. 132-4 s. CCH, ex-art. 68 loi Elan), exclusions (travaux sans effet sur fondations,
-> eaux, échanges thermiques ; extensions détachées < 20 m²) — source INC (vérifié 05/01/2023)
-> + carte Géorisques. Cour/allée/parking : pas l'objet de l'obligation ; rien affirmé sur
-> l'exposition du Jura ni sur une pratique d'HCE. **Écarté** : Q/R essai à la plaque / classes
-> PF (aucune source primaire lisible : norme AFNOR payante, Techniques de l'ingénieur payant ;
-> guides « Construire en terrain argileux » des préfectures en erreur au fetch). Lead +
-> « sol argileux », +2 sources, `PAGE_UPDATED` + `llms.txt` 24/11. Banc local (`vite dev`) :
-> 10 461 → **12 176 car.**, FAQPage 9/9, sitemap lastmod 2026-11-24. Build OK, `check:fige` OK.
-> Archive : état + positions du 24/10.
-> ✅ Vérifié en prod (`a3e3a8e`, `success`) : prépa 12 176 car. (= banc), FAQ 9/9, `llms.txt` 24/11, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -609,6 +606,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 25/12/2026
+
+| Contrôle | 25/12/2026 | vs 24/12 |
+|---|---|---|
+| Déploiement `main` (`89249e8`) | **`success`** (Vercel) | = |
+| Prod | pages clés, `llms.txt`, `sitemap.xml` en 200 | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : seulement la liste 118712 « travaux publics dans l'Ain » | ≈ (bruit de l'outil) |
+
+Pas d'accès Search Console. **Yanis**, à partir du 26/12 : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 24/12/2026
 
@@ -939,18 +946,11 @@ impressions (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
 Pas d'accès Search Console. **À relever par Yanis** dès l'annonce de fin du core update :
 « Performances IA » + requêtes à impressions.
 
-### Positions mesurées — 24/11/2026
-
-| Contrôle | 24/11/2026 | vs 23/11 |
-|---|---|---|
-| Déploiement `main` (`f20e675`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; prépa 10 461 → 12 176 au banc | = |
-| SERP | non relevée (fin du core update de novembre non confirmée au 24/11) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** dès la fin annoncée du core update :
-« Performances IA » + requêtes à impressions (dont « terrassement Jura »).
-
 ## Chantiers faits
+
+### 25/12/2026 — `/contact` : Q/R copropriété (vote en AG, syndic, mise en concurrence)
+Sources : Légifrance art. 21 loi 65-557 (`LEGIARTI000039313574`) ; ANIL travaux en copropriété.
+Contrôle prod : `curl -s https://www.hcetp.com/contact | grep -c "copropriété fait-elle"` ≥ 1, lastmod 2026-12-25.
 
 ### 24/12/2026 — Textes alternatifs : 47 photos décrites (`cour-allee-privee`)
 Même méthode que le 20/12. **Les 4 dossiers sont faits (102/102).** Le titre du dossier en base
@@ -1073,10 +1073,6 @@ Q/R n° 2 (après « couverte par la décennale »), FAQPage = FAQ visible (9/9)
 Nitro change sa fusion `defu`, revérifier `.vercel/output/config.json` après build.
 Écran d'erreur générique traduit en français (`router.tsx`).
 
-### 24/11/2026 — `/services/preparation-terrain` : Q/R étude de sol loi Elan (argiles)
-Q/R n° 6 (avant « gel »), FAQPage = FAQ visible (9/9), +2 sources (INC, Géorisques).
-10 461 → 12 176 car. (banc local).
-
 ### 17/11/2026 — `/services/drainage-pentes` : Q/R enrobé drainant / revêtement perméable en hiver
 Q/R n° 8 (dernière), FAQPage = FAQ visible (8/8), +3 sources (IDRRIM n° 43, Genève, Météo-France).
 10 554 → 12 774 car. (banc local).
@@ -1114,6 +1110,13 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 25/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R copropriété sur `/contact` (à vérifier en prod, puis IndexNow).
+> 1. Technique demain (à choisir, une seule chose). Contenu suivant : `/services/maconnerie-generale` (28/11).
+> 2. Lecture des positions à partir du 26/12 (core et spam updates terminées).
+> 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 4. Yanis : Search Console ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 24/12/2026 — prime sur tout ce qui suit.**
 > ✅ `alt` des 47 photos de `cour-allee-privee` (à vérifier en prod, puis IndexNow).
@@ -1376,16 +1379,6 @@ de suite.**
 > 1. Contenu demain : `/realisations` (lastmod 28/09, la plus ancienne).
 > 2. Relevé des positions dès que Google annonce la fin du core update de novembre.
 > 3. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
->    saison de pose ; compteurs de la carte.
-
-> 🆕 **MISE À JOUR DU 24/11/2026 — prime sur tout ce qui suit.**
-> ✅ Q/R loi Elan sur `preparation-terrain` (à vérifier en prod : ~12 176 car., FAQ 9/9,
-> lastmod 2026-11-24, `llms.txt` 24/11 ; puis IndexNow).
-> 1. Technique demain : slash final en 307 (Hypothèse 23/11), ou relevé des positions si
->    Google a confirmé la fin du core update.
-> 2. Contenu suivant : `/realisations` (lastmod 28/09, la plus ancienne).
-> 3. Piste écartée faute de source libre : essai à la plaque / classes de plateforme PF.
-> 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
 >    saison de pose ; compteurs de la carte.
 
 

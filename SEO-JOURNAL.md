@@ -21,6 +21,7 @@ et à compléter en fin de run.
 > 26/12/2025, version récente illisible. Rien affirmé sur une pratique d'HCE. FAQ 5 → 6, lead
 > complété, +2 sources, lastmod + `llms.txt` 25/12. Build OK, `check:fige` OK, `verif-faq` 6/6
 > en local. Archive : entrées du 24/11.
+> ✅ Vérifié en prod (`da8ca0d`, `success`) : FAQ 6/6, lastmod 2026-12-25 (sitemap), `llms.txt` 25/12 ; IndexNow 16 URLs → 200.
 
 > ✅ **24/12/2026 — Déploiement OK** (`66f53cd` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt`, `sitemap.xml` en 200 ; Q/R viabilisation du 23/12 servie). Chantier (**technique**,
@@ -1112,7 +1113,7 @@ Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jour
 de suite.**
 
 > 🆕 **MISE À JOUR DU 25/12/2026 — prime sur tout ce qui suit.**
-> ✅ Q/R copropriété sur `/contact` (à vérifier en prod, puis IndexNow).
+> ✅ Q/R copropriété sur `/contact` (vérifiée en prod, IndexNow fait).
 > 1. Technique demain (à choisir, une seule chose). Contenu suivant : `/services/maconnerie-generale` (28/11).
 > 2. Lecture des positions à partir du 26/12 (core et spam updates terminées).
 > 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.

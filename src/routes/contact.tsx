@@ -169,6 +169,8 @@ export const Route = createFileRoute("/contact")({
           inLanguage: "fr-FR",
           mainEntity: { "@id": "https://www.hcetp.com/#business" },
           publisher: { "@id": "https://www.hcetp.com/#business" },
+          /* 26/12/2026 : date du bloc « Mise à jour » visible (même source PAGE_UPDATED). */
+          dateModified: SAVOIR.updated.iso,
         }),
       },
       {

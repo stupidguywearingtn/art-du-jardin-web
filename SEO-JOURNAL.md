@@ -8,6 +8,17 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **26/12/2026 — Déploiement OK** (`dde6555` : `success`). Prod = dernier commit (16/16 URLs
+> du sitemap en 200, `llms.txt` identique au dépôt, 46 liens internes en 200, JSON-LD 4/4 valides
+> partout, 404 bien en 404). Chantier (**technique**, après un jour contenu) : **`dateModified`
+> dans le JSON-LD des 10 pages qui affichent une date sans la déclarer** (6 services — sur le
+> nœud `FAQPage`, + `url`/`inLanguage` —, `ContactPage`, `WebPage` zone, `CollectionPage`
+> `/realisations`, `WebPage` mentions légales). Même source `PAGE_UPDATED` que la date visible et
+> le `lastmod` : aucune date inventée, aucune avancée. Les 5 autres pages l'avaient déjà (4
+> réalisations, arnaque). Texte visible inchangé → pas de lastmod ni `llms.txt`. Build OK,
+> `check:fige` OK, banc `vite dev` : 10/10 `dateModified` = date affichée. `verif-lastmod` (prod) :
+> seul écart = `/` sans date visible (connu, choix client du 22/10). Archive : entrées du 25/11.
+
 > ✅ **25/12/2026 — Déploiement OK** (`89249e8` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt` identique au dépôt, `sitemap.xml` en 200 ; 48 `alt` distincts sur `cour-allee-privee`).
 > Chantier (**contenu**, après un jour technique) : **`/contact`** (lastmod 27/11, prévue au
@@ -428,18 +439,6 @@ et à compléter en fin de run.
 > Archive : état + positions du 26/10.
 > ✅ Vérifié en prod (`185ad14`, `success`) : `/realisations` 15 788 car. (= banc), FAQ 9/9, lastmod 2026-11-26, `llms.txt` 26/11, IndexNow 16 URLs envoyées.
 
-> ✅ **25/11/2026 — Déploiement OK** (`9dac06f` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = banc du 24/11 ; prépa 12 176). Chantier (**technique**, après
-> un jour contenu) : **slash final en 307 → 308** (Hypothèse 23/11). Cause trouvée : c'est
-> TanStack Router qui canonicalise `/x/` → `/x` avec un `redirect({ href })` à 307 codé en dur
-> (`router-core/load-server.js`), pas Vercel. **Corrigé sans toucher aux dépendances** :
-> `vite.config.ts` → `nitro.vercel.config.routes` = 1 règle `^/([A-Za-z0-9][A-Za-z0-9/_.-]*)/$`
-> → 308 `Location: /$1`, placée par Nitro en tête de `.vercel/output/config.json` (diff du
-> build avant/après : seule cette route s'ajoute). Motif testé : `/` non touché, `//evil.com/`,
-> `/\evil.com/`, `/%2F…/` non redirigés (pas de redirection ouverte). + Écran d'erreur générique
-> (`router.tsx`) traduit (« Something went wrong » → « Une erreur est survenue »). Pas de
-> `lastmod` / `llms.txt` (contenu inchangé). Build OK, `check:fige` OK. Archive : état + positions du 25/10.
-> ✅ Vérifié en prod (`d1b7144`, `success`) : `/services/enrobe-a-chaud/`, `/realisations/` → **308** sans slash ; query conservée (`/contact/?a=1` → `/contact?a=1`) ; `/` 200 ; `//evil.com/` → 308 relatif `/evil.com/` (normalisation Vercel, sûr) ; 16/16 en 200.
 
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
@@ -607,6 +606,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 26/12/2026
+
+| Contrôle | 26/12/2026 | vs 25/12 |
+|---|---|---|
+| Déploiement `main` (`dde6555`) | **`success`** (Vercel) | = |
+| Prod | 16/16 en 200, `llms.txt` = dépôt, 0 lien interne cassé | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis**, dès maintenant : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 25/12/2026
 
@@ -935,19 +944,11 @@ goudronnage / terrassement Jura) + « Performances IA ».
 Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j, requêtes à
 impressions (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
 
-### Positions mesurées — 25/11/2026
-
-| Contrôle | 25/11/2026 | vs 24/11 |
-|---|---|---|
-| Déploiement `main` (`9dac06f`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; prépa 12 176 (= banc 24/11) | = |
-| Slash final (`/services/x/`) | 307 en prod → 308 au build (route Vercel) | 🆕 |
-| SERP | non relevée (fin du core update de novembre non annoncée au 25/11) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** dès l'annonce de fin du core update :
-« Performances IA » + requêtes à impressions.
-
 ## Chantiers faits
+
+### 26/12/2026 — `dateModified` dans le JSON-LD de 10 pages (services, contact, zone, hub, mentions)
+Valeur = `PAGE_UPDATED` (date visible). Services : sur le `FAQPage` (rendu sous la même condition
+`savoir` que la date). Toute nouvelle page datée : ajouter `dateModified` au nœud de page.
 
 ### 25/12/2026 — `/contact` : Q/R copropriété (vote en AG, syndic, mise en concurrence)
 Sources : Légifrance art. 21 loi 65-557 (`LEGIARTI000039313574`) ; ANIL travaux en copropriété.
@@ -1069,11 +1070,6 @@ Q/R n° 2 (après « couverte par la décennale »), FAQPage = FAQ visible (9/9)
 +2 sources (Légifrance L243-1-1, Cass. 21-10.256). Distance Champagnole alignée (3,2 km).
 13 558 → 15 788 car. (banc local).
 
-### 25/11/2026 — Slash final : 307 (TanStack) → 308 (route Vercel)
-`vite.config.ts` › `nitro.vercel.config.routes` (1 règle, avant `handle: filesystem`). Si
-Nitro change sa fusion `defu`, revérifier `.vercel/output/config.json` après build.
-Écran d'erreur générique traduit en français (`router.tsx`).
-
 ### 17/11/2026 — `/services/drainage-pentes` : Q/R enrobé drainant / revêtement perméable en hiver
 Q/R n° 8 (dernière), FAQPage = FAQ visible (8/8), +3 sources (IDRRIM n° 43, Genève, Météo-France).
 10 554 → 12 774 car. (banc local).
@@ -1111,6 +1107,13 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+
+> 🆕 **MISE À JOUR DU 26/12/2026 — prime sur tout ce qui suit.**
+> ✅ `dateModified` sur 10 pages (à vérifier en prod : 10/10 = date visible ; puis IndexNow).
+> 1. Contenu demain : `/services/maconnerie-generale` (lastmod 28/11, la plus ancienne).
+> 2. Lundi 28/12 : veille (étape 6).
+> 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 4. Yanis : Search Console (lecture des positions possible dès maintenant) ; GBP ; compteurs carte.
 
 > 🆕 **MISE À JOUR DU 25/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R copropriété sur `/contact` (vérifiée en prod, IndexNow fait).
@@ -1374,14 +1377,6 @@ de suite.**
 > 2. Contenu suivant : la plus ancienne = `/services/maconnerie-generale` (07/11).
 > 3. « 1000+ chantiers » (accueil + `llms.txt`) : contenu existant, non touché ; source à confirmer par Naofal un jour.
 > 4. Yanis/client : Search Console ; fiche Google Business Profile ; compteurs de la carte.
-
-> 🆕 **MISE À JOUR DU 25/11/2026 — prime sur tout ce qui suit.**
-> ✅ Slash final 308 — vérifié en prod le 25/11. Pas d'IndexNow (aucune URL indexable modifiée).
-> 1. Contenu demain : `/realisations` (lastmod 28/09, la plus ancienne).
-> 2. Relevé des positions dès que Google annonce la fin du core update de novembre.
-> 3. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
->    saison de pose ; compteurs de la carte.
-
 
 > 🆕 **MISE À JOUR DU 17/11/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R enrobé drainant sur `drainage-pentes` (à vérifier en prod : ~12 774 car., FAQ 8/8,

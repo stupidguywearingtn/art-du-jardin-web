@@ -206,6 +206,8 @@ export const Route = createFileRoute("/realisations/")({
           description: DESCRIPTION,
           inLanguage: "fr-FR",
           publisher: { "@id": "https://www.hcetp.com/#business" },
+          /* 26/12/2026 : date du bloc « Mise à jour » visible (même source PAGE_UPDATED). */
+          dateModified: SAVOIR.updated.iso,
           mainEntity: {
             "@type": "ItemList",
             itemListOrder: "https://schema.org/ItemListOrderAscending",

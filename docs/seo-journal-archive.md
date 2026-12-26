@@ -6605,3 +6605,42 @@ Q/R n° 6 (avant « gel »), FAQPage = FAQ visible (9/9), +2 sources (INC, Géor
 > 3. Piste écartée faute de source libre : essai à la plaque / classes de plateforme PF.
 > 4. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
 >    saison de pose ; compteurs de la carte.
+
+## Archivé le 26/12/2026 (entrées du 25/11/2026)
+
+> ✅ **25/11/2026 — Déploiement OK** (`9dac06f` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = banc du 24/11 ; prépa 12 176). Chantier (**technique**, après
+> un jour contenu) : **slash final en 307 → 308** (Hypothèse 23/11). Cause trouvée : c'est
+> TanStack Router qui canonicalise `/x/` → `/x` avec un `redirect({ href })` à 307 codé en dur
+> (`router-core/load-server.js`), pas Vercel. **Corrigé sans toucher aux dépendances** :
+> `vite.config.ts` → `nitro.vercel.config.routes` = 1 règle `^/([A-Za-z0-9][A-Za-z0-9/_.-]*)/$`
+> → 308 `Location: /$1`, placée par Nitro en tête de `.vercel/output/config.json` (diff du
+> build avant/après : seule cette route s'ajoute). Motif testé : `/` non touché, `//evil.com/`,
+> `/\evil.com/`, `/%2F…/` non redirigés (pas de redirection ouverte). + Écran d'erreur générique
+> (`router.tsx`) traduit (« Something went wrong » → « Une erreur est survenue »). Pas de
+> `lastmod` / `llms.txt` (contenu inchangé). Build OK, `check:fige` OK. Archive : état + positions du 25/10.
+> ✅ Vérifié en prod (`d1b7144`, `success`) : `/services/enrobe-a-chaud/`, `/realisations/` → **308** sans slash ; query conservée (`/contact/?a=1` → `/contact?a=1`) ; `/` 200 ; `//evil.com/` → 308 relatif `/evil.com/` (normalisation Vercel, sûr) ; 16/16 en 200.
+
+### Positions mesurées — 25/11/2026
+
+| Contrôle | 25/11/2026 | vs 24/11 |
+|---|---|---|
+| Déploiement `main` (`9dac06f`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; prépa 12 176 (= banc 24/11) | = |
+| Slash final (`/services/x/`) | 307 en prod → 308 au build (route Vercel) | 🆕 |
+| SERP | non relevée (fin du core update de novembre non annoncée au 25/11) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** dès l'annonce de fin du core update :
+« Performances IA » + requêtes à impressions.
+
+### 25/11/2026 — Slash final : 307 (TanStack) → 308 (route Vercel)
+`vite.config.ts` › `nitro.vercel.config.routes` (1 règle, avant `handle: filesystem`). Si
+Nitro change sa fusion `defu`, revérifier `.vercel/output/config.json` après build.
+Écran d'erreur générique traduit en français (`router.tsx`).
+
+> 🆕 **MISE À JOUR DU 25/11/2026 — prime sur tout ce qui suit.**
+> ✅ Slash final 308 — vérifié en prod le 25/11. Pas d'IndexNow (aucune URL indexable modifiée).
+> 1. Contenu demain : `/realisations` (lastmod 28/09, la plus ancienne).
+> 2. Relevé des positions dès que Google annonce la fin du core update de novembre.
+> 3. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
+>    saison de pose ; compteurs de la carte.

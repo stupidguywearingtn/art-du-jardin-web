@@ -176,6 +176,8 @@ export const Route = createFileRoute("/mentions-legales")({
              Il aide un agent à savoir que l'identité publiée ici est celle de
              référence, et pas une mention de passage dans du contenu. */
           about: { "@id": "https://www.hcetp.com/#business" },
+          /* 26/12/2026 : date du bloc « Mise à jour » visible (même source PAGE_UPDATED). */
+          dateModified: PAGE_UPDATED["/mentions-legales"].iso,
         }),
       },
     ],

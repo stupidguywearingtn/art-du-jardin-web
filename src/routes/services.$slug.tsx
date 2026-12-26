@@ -1110,6 +1110,11 @@ export const Route = createFileRoute("/services/$slug")({
                   children: JSON.stringify({
                     "@context": "https://schema.org",
                     "@type": "FAQPage",
+                    /* 26/12/2026 : url + date du bloc « Mise à jour » visible
+                       (rendu sous la même condition `savoir`). */
+                    url: `https://www.hcetp.com/services/${params.slug}`,
+                    inLanguage: "fr-FR",
+                    dateModified: loaderData.savoir.updated.iso,
                     mainEntity: loaderData.savoir.qa.map((f) => ({
                       "@type": "Question",
                       name: f.q,

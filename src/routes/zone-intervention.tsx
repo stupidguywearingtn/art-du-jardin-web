@@ -197,6 +197,8 @@ export const Route = createFileRoute("/zone-intervention")({
           description: DESCRIPTION,
           inLanguage: "fr-FR",
           publisher: { "@id": "https://www.hcetp.com/#business" },
+          /* 26/12/2026 : date du bloc « Mise à jour » visible (même source PAGE_UPDATED). */
+          dateModified: SAVOIR.updated.iso,
         }),
       },
       {

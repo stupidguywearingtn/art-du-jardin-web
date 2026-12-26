@@ -18,6 +18,7 @@ et à compléter en fin de run.
 > réalisations, arnaque). Texte visible inchangé → pas de lastmod ni `llms.txt`. Build OK,
 > `check:fige` OK, banc `vite dev` : 10/10 `dateModified` = date affichée. `verif-lastmod` (prod) :
 > seul écart = `/` sans date visible (connu, choix client du 22/10). Archive : entrées du 25/11.
+> ✅ Vérifié en prod (`b6d2eab`, `success`) : 10/10 `dateModified` = `<time>` visible ; IndexNow 16 URLs envoyées.
 
 > ✅ **25/12/2026 — Déploiement OK** (`89249e8` : `success`). Prod = dernier commit (pages clés,
 > `llms.txt` identique au dépôt, `sitemap.xml` en 200 ; 48 `alt` distincts sur `cour-allee-privee`).
@@ -1109,7 +1110,7 @@ Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jour
 de suite.**
 
 > 🆕 **MISE À JOUR DU 26/12/2026 — prime sur tout ce qui suit.**
-> ✅ `dateModified` sur 10 pages (à vérifier en prod : 10/10 = date visible ; puis IndexNow).
+> ✅ `dateModified` sur 10 pages (vérifié en prod, IndexNow fait).
 > 1. Contenu demain : `/services/maconnerie-generale` (lastmod 28/11, la plus ancienne).
 > 2. Lundi 28/12 : veille (étape 6).
 > 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.

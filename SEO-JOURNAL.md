@@ -19,6 +19,7 @@ et à compléter en fin de run.
 > de sablage, pas de sel sur dalles engazonnées. Rien affirmé sur une pratique d'HCE. FAQ 10 → 11,
 > lead complété, +1 source, lastmod + `llms.txt` 27/12. Build OK, `check:fige` OK. Archive :
 > état + positions du 26/11.
+> ✅ Vérifié en prod (`e901824`, `success`) : Q/R servie, lastmod 2026-12-27 (sitemap), `llms.txt` 27/12 ; IndexNow 16 URLs → 200.
 
 > ✅ **26/12/2026 — Déploiement OK** (`dde6555` : `success`). Prod = dernier commit (16/16 URLs
 > du sitemap en 200, `llms.txt` identique au dépôt, 46 liens internes en 200, JSON-LD 4/4 valides
@@ -1104,7 +1105,7 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
 > 🆕 **MISE À JOUR DU 27/12/2026 — prime sur tout ce qui suit.**
-> ✅ Q/R pavés drainants sur `maconnerie-generale` (à vérifier en prod, puis IndexNow).
+> ✅ Q/R pavés drainants sur `maconnerie-generale` (vérifiée en prod, IndexNow fait).
 > 1. Lundi 28/12 : veille (étape 6) + un chantier technique. Contenu suivant : la plus ancienne
 >    = `/realisations/parking-voirie-pro` (02/12).
 > 2. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.

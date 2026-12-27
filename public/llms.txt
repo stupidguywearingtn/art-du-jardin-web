@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 25 décembre 2026
+Dernière mise à jour : 27 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -446,6 +446,19 @@ par an (Météo-France, normales 1991-2020) : pour une entrée salée l'hiver, l
 se vérifie sur la fiche produit. Pose sur mortier : entre +5 °C et +30 °C (guide CERIB 2017).
 Source : https://www.cerib.com/wp-content/uploads/2016/11/referentiel-nf-paves-voirie.pdf
 
+### Peut-on poser des pavés qui laissent passer l'eau de pluie ?
+Oui : pavés et dalles à joints larges (joints de 5 à 30 mm), pavés en béton poreux, dalles
+drainantes engazonnées ou gravillonnées. Toute la structure doit rester sans éléments fins :
+joints en gravillons 2/4, 2/6 ou 4/6 (ou terre-sable pour un parking de véhicules légers),
+lit de pose de 3 cm ± 1 cm, géotextile sur une base poreuse, pente cumulée entre 1 % et 5 %.
+Pavés à joints larges de 6 cm sur sable : trafic T5 seulement ; 8 cm et plus : jusqu'à T3+.
+Joints vides interdits sous circulation ; joints limités à 2 cm sur un cheminement accessible.
+Entretien : nettoyage avant l'hiver (lavage, aspiration, haute pression 40-50 bar maximum sous
+moins de 30°), regarnissage des joints. Hiver (Jura) : surfaces qui givrent plus vite, pas de
+sablage, sel de classe A (NF EN 16811-1) à dose mesurée, raclettes non métalliques, pas de sel
+sur les dalles engazonnées. Page : https://www.hcetp.com/services/maconnerie-generale
+Source : https://www.fib.org/wp-content/uploads/2021/04/DP136_Guide-mise-en-oeuvre-revements-drainants-prefa-beton.pdf
+
 ### Comment vérifier qu'un pavage est bien posé à la fin du chantier ?
 Le guide de pose CERIB / FIB (juillet 2017) chiffre les contrôles : planéité à la règle de
 3 m dans deux directions, creux de 10 mm au plus ; désaffleurement entre deux pavés voisins
@@ -721,7 +734,8 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   pavés et dalles, le sens de pose des pavés sous circulation (appareillage, coupes),
   les autorisations d'urbanisme des aires de stationnement, le choix entre joints sablés
   et joints cimentés, la résistance des pavés au gel et au sel (option « D », référentiel
-  NF 072) et les contrôles de réception d'un pavage (planéité, désaffleurement,
+  NF 072), les pavés qui laissent passer l'eau (joints larges, béton poreux, dalles
+  engazonnées : structure sans fines, entretien et hiver, guide CERIB/FIB 2021) et les contrôles de réception d'un pavage (planéité, désaffleurement,
   nivellement), avec leurs sources.
 - [Drainage & pentes](https://www.hcetp.com/services/drainage-pentes) : études de pente,
   drainage périphérique, évacuation des eaux pluviales. Contient aussi les réponses

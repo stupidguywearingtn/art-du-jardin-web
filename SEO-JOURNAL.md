@@ -8,6 +8,18 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **27/12/2026 — Déploiement OK** (`211323d` : `success`). Prod = dernier commit. Chantier
+> (**contenu**, après un jour technique) : **`/services/maconnerie-generale`** (lastmod 28/11, la
+> plus ancienne) +1 Q/R **« Peut-on poser des pavés qui laissent passer l'eau de pluie, et que
+> demandent-ils sous l'hiver du Jura ? »** (avant « vérifier un pavage »). Angle absent du site
+> (grep : drainant/perméable seulement pour l'enrobé, sur `drainage-pentes`). Source lue : guide
+> CERIB/FIB DP 136 (mars 2021) — joints 5-30 mm, gravillons 2/4-4/6 sans fines, lit 3 ± 1 cm,
+> pente 1-5 %, 6 cm sur sable = T5, ≥ 8 cm jusqu'à T3+, joints vides proscrits, 2 cm sur
+> cheminement accessible, nettoyage avant l'hiver ≤ 40-50 bar, sel classe A NF EN 16811-1, pas
+> de sablage, pas de sel sur dalles engazonnées. Rien affirmé sur une pratique d'HCE. FAQ 10 → 11,
+> lead complété, +1 source, lastmod + `llms.txt` 27/12. Build OK, `check:fige` OK. Archive :
+> état + positions du 26/11.
+
 > ✅ **26/12/2026 — Déploiement OK** (`dde6555` : `success`). Prod = dernier commit (16/16 URLs
 > du sitemap en 200, `llms.txt` identique au dépôt, 46 liens internes en 200, JSON-LD 4/4 valides
 > partout, 404 bien en 404). Chantier (**technique**, après un jour contenu) : **`dateModified`
@@ -422,24 +434,6 @@ et à compléter en fin de run.
 > Archive : état + positions du 27/10.
 > ✅ Vérifié en prod (`24c44a2`, `success`) : `"latitude":46.723401` sur `/`, « 46.723401, 5.918576 » sur `/contact`, lastmod `/contact` 2026-11-27, `llms.txt` 27/11, 16/16 en 200, IndexNow 16 URLs → 200.
 
-> ✅ **26/11/2026 — Déploiement OK** (`c29c7db` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = 25/11). Chantier (**contenu**, après un jour technique) :
-> **`/realisations`** (lastmod 28/09, la plus ancienne) +1 Q/R **« Un parking ou une voirie en
-> enrobé doit-il toujours être couvert par une assurance décennale ? »** — art. L243-1-1 C. ass. :
-> voiries, ouvrages piétonniers, parcs de stationnement exclus des assurances obligatoires sauf
-> accessoire d'un ouvrage assujetti ; ouvrages existants avant le chantier exclus sauf
-> incorporés ; Cass. 3e civ. 22/06/2023 n° 21-10.256 (FS-B) : texte « d'interprétation stricte »
-> (arrêt rendu sur la rédaction 2005, signalé). Texte FR lu via loidici.biz + traduction
-> french-business-law (Légifrance refusé au fetch) ; **rien affirmé sur le cas précis d'une cour
-> de maison** (aucune source) ni sur l'attestation d'HCE. H2 FAQ « Ce qu'on nous demande avant de
-> signer » → **« Que vérifier avant de signer pour une cour ou un parking en enrobé ? »** ; lead
-> mis à jour ; +2 sources. **Corrigé** : Q/R « Où HCE réalise-t-elle ces chantiers ? » disait
-> « à deux kilomètres de Champagnole » → « 3,2 km à vol d'oiseau du centre » (= `/contact`,
-> `zone-intervention`, `llms.txt`). `PAGE_UPDATED` + `llms.txt` 26/11 (+1 Q/R). Banc local :
-> 13 558 → **15 788 car.**, FAQPage 9/9, sitemap lastmod 2026-11-26. Build OK, `check:fige` OK.
-> Archive : état + positions du 26/10.
-> ✅ Vérifié en prod (`185ad14`, `success`) : `/realisations` 15 788 car. (= banc), FAQ 9/9, lastmod 2026-11-26, `llms.txt` 26/11, IndexNow 16 URLs envoyées.
-
 
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
@@ -607,6 +601,15 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 27/12/2026
+
+| Contrôle | 27/12/2026 | vs 26/12 |
+|---|---|---|
+| Déploiement `main` (`211323d`) | **`success`** (Vercel) | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis** : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 26/12/2026
 
@@ -934,18 +937,10 @@ goudronnage / terrassement Jura) + « Performances IA ».
 Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
 goudronnage / terrassement Jura) + « Performances IA ».
 
-### Positions mesurées — 26/11/2026
-
-| Contrôle | 26/11/2026 | vs 25/11 |
-|---|---|---|
-| Déploiement `main` (`c29c7db`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `/realisations` 13 558 → 15 788 au banc | = |
-| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable, cf. leçon) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j, requêtes à
-impressions (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
-
 ## Chantiers faits
+
+### 27/12/2026 — `/services/maconnerie-generale` : Q/R pavés drainants (joints larges, poreux, engazonnés)
+Source : CERIB/FIB DP 136 (fib.org). Contrôle prod : `curl -s https://www.hcetp.com/services/maconnerie-generale | grep -c "laissent passer l'eau de pluie"` ≥ 1, lastmod 2026-12-27.
 
 ### 26/12/2026 — `dateModified` dans le JSON-LD de 10 pages (services, contact, zone, hub, mentions)
 Valeur = `PAGE_UPDATED` (date visible). Services : sur le `FAQPage` (rendu sous la même condition
@@ -1108,6 +1103,13 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+> 🆕 **MISE À JOUR DU 27/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R pavés drainants sur `maconnerie-generale` (à vérifier en prod, puis IndexNow).
+> 1. Lundi 28/12 : veille (étape 6) + un chantier technique. Contenu suivant : la plus ancienne
+>    = `/realisations/parking-voirie-pro` (02/12).
+> 2. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 3. Yanis : Search Console (positions lisibles dès maintenant) ; GBP ; compteurs carte.
+
 
 > 🆕 **MISE À JOUR DU 26/12/2026 — prime sur tout ce qui suit.**
 > ✅ `dateModified` sur 10 pages (vérifié en prod, IndexNow fait).

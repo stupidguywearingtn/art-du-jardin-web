@@ -6644,3 +6644,34 @@ Nitro change sa fusion `defu`, revérifier `.vercel/output/config.json` après b
 > 2. Relevé des positions dès que Google annonce la fin du core update de novembre.
 > 3. Yanis/client : Search Console ; fiche Google Business Profile ; liant des enrobés colorés ;
 >    saison de pose ; compteurs de la carte.
+
+## Archivé le 27/12/2026 (entrées du 26/11/2026)
+
+> ✅ **26/11/2026 — Déploiement OK** (`c29c7db` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = 25/11). Chantier (**contenu**, après un jour technique) :
+> **`/realisations`** (lastmod 28/09, la plus ancienne) +1 Q/R **« Un parking ou une voirie en
+> enrobé doit-il toujours être couvert par une assurance décennale ? »** — art. L243-1-1 C. ass. :
+> voiries, ouvrages piétonniers, parcs de stationnement exclus des assurances obligatoires sauf
+> accessoire d'un ouvrage assujetti ; ouvrages existants avant le chantier exclus sauf
+> incorporés ; Cass. 3e civ. 22/06/2023 n° 21-10.256 (FS-B) : texte « d'interprétation stricte »
+> (arrêt rendu sur la rédaction 2005, signalé). Texte FR lu via loidici.biz + traduction
+> french-business-law (Légifrance refusé au fetch) ; **rien affirmé sur le cas précis d'une cour
+> de maison** (aucune source) ni sur l'attestation d'HCE. H2 FAQ « Ce qu'on nous demande avant de
+> signer » → **« Que vérifier avant de signer pour une cour ou un parking en enrobé ? »** ; lead
+> mis à jour ; +2 sources. **Corrigé** : Q/R « Où HCE réalise-t-elle ces chantiers ? » disait
+> « à deux kilomètres de Champagnole » → « 3,2 km à vol d'oiseau du centre » (= `/contact`,
+> `zone-intervention`, `llms.txt`). `PAGE_UPDATED` + `llms.txt` 26/11 (+1 Q/R). Banc local :
+> 13 558 → **15 788 car.**, FAQPage 9/9, sitemap lastmod 2026-11-26. Build OK, `check:fige` OK.
+> Archive : état + positions du 26/10.
+> ✅ Vérifié en prod (`185ad14`, `success`) : `/realisations` 15 788 car. (= banc), FAQ 9/9, lastmod 2026-11-26, `llms.txt` 26/11, IndexNow 16 URLs envoyées.
+
+### Positions mesurées — 26/11/2026
+
+| Contrôle | 26/11/2026 | vs 25/11 |
+|---|---|---|
+| Déploiement `main` (`c29c7db`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; `/realisations` 13 558 → 15 788 au banc | = |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable, cf. leçon) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j, requêtes à
+impressions (enrobé / goudronnage / terrassement Jura) + « Performances IA ».

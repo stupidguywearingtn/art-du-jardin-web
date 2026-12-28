@@ -710,6 +710,29 @@ export const Route = createFileRoute("/realisations/$slug")({
   ),
   component: RealisationsRoute,
   head: ({ params, loaderData }) => {
+    /* Images de partage des dossiers (fichiers dans public/og/, 28/12/2026). */
+    const OG_REAL: Record<string, { w: number; h: number; alt: string }> = {
+      "cour-allee-privee": {
+        w: 900,
+        h: 1200,
+        alt: "Chemin en enrobé neuf en pente le long d'un mur de soutènement en blocs de pierre, sous un ciel nuageux",
+      },
+      "parking-voirie-pro": {
+        w: 1200,
+        h: 900,
+        alt: "Aire en enrobé neuf et dalle béton au bord d'une rue de village, devant un bâtiment à bardage",
+      },
+      "preparation-terrassement": {
+        w: 960,
+        h: 1200,
+        alt: "Couche de grave compactée bordée de pavés gris posés en L",
+      },
+      "chantier-en-cours": {
+        w: 960,
+        h: 1200,
+        alt: "Enrobé fraîchement répandu contre une bordure en dalles, rouleau compacteur en attente",
+      },
+    };
     if (!isKnownSlug(params.slug)) {
       return {
         meta: [{ title: "Page introuvable — HCE" }, { name: "robots", content: "noindex" }],
@@ -729,6 +752,25 @@ export const Route = createFileRoute("/realisations/$slug")({
         { property: "og:title", content: meta.title },
         { property: "og:description", content: meta.description },
         { property: "og:url", content: `https://www.hcetp.com/realisations/${params.slug}` },
+        /* Aperçu de partage (28/12/2026) : les 4 dossiers héritaient de
+           l'image générique `og-hce.jpg` alors qu'ils montrent leurs propres
+           photos. Copie JPEG ≤ 1200 px, < 280 Ko, non recadrée, sans
+           métadonnées, de la PREMIÈRE photo servie dans la grille au 28/12
+           (même méthode que `/services/*`, 19/11/2026) ; texte alternatif
+           écrit après avoir regardé la photo. Statique : si l'ordre change
+           dans l'admin, l'aperçu reste une vraie photo du dossier. */
+        ...(OG_REAL[params.slug]
+          ? [
+              {
+                property: "og:image",
+                content: `https://www.hcetp.com/og/realisations-${params.slug}.jpg`,
+              },
+              { property: "og:image:type", content: "image/jpeg" },
+              { property: "og:image:width", content: String(OG_REAL[params.slug].w) },
+              { property: "og:image:height", content: String(OG_REAL[params.slug].h) },
+              { property: "og:image:alt", content: OG_REAL[params.slug].alt },
+            ]
+          : []),
       ],
       links: [{ rel: "canonical", href: `https://www.hcetp.com/realisations/${params.slug}` }],
       /* Fil d'ariane à trois niveaux depuis le 20/09/2026 : le hub

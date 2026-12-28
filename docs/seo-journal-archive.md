@@ -6675,3 +6675,32 @@ Nitro change sa fusion `defu`, revérifier `.vercel/output/config.json` après b
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j, requêtes à
 impressions (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
+
+## Archivé le 28/12/2026 (entrées du 27/11/2026)
+
+> ✅ **27/11/2026 — Déploiement OK** (`223d64b` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200 ; `/realisations` 15 788 = banc 26/11). Chantier (**technique**, après
+> un jour contenu) : relecture du JSON-LD `HomeAndConstructionBusiness` contre `seo-local` /
+> `seo-schema`. **Trouvé : `geo` à 4 décimales (46.7234 / 5.9186) alors que la doc Google
+> LocalBusiness exige « at least 5 decimal places »** (relu le 27/11 sur
+> developers.google.com). **Corrigé** avec la valeur source déjà relevée le 08/09 au registre
+> (46.7234009 / 5.9185757, archive) → **46.723401 / 5.918576** partout : JSON-LD accueil,
+> `/contact` (tableau, lien OSM, Q/R), carte de l'accueil, `llms.txt`. (L'API
+> recherche-entreprises était injoignable depuis le runner le 27/11 : valeur non re-relevée.)
+> Reste conforme : nom, adresse structurée, tél., horaires, `areaServed`, `image`, `sameAs`,
+> SIREN/SIRET. `PAGE_UPDATED["/contact"]` + `llms.txt` 27/11. Banc local (`vite dev`) :
+> accueil 5 537, `/contact` 7 314 → 7 323 car., FAQ 5/5 sur les deux. Build OK, `check:fige` OK.
+> Archive : état + positions du 27/10.
+> ✅ Vérifié en prod (`24c44a2`, `success`) : `"latitude":46.723401` sur `/`, « 46.723401, 5.918576 » sur `/contact`, lastmod `/contact` 2026-11-27, `llms.txt` 27/11, 16/16 en 200, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 27/11/2026
+
+| Contrôle | 27/11/2026 | vs 26/11 |
+|---|---|---|
+| Déploiement `main` (`223d64b`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 26/11 | = |
+| `geo` JSON-LD | 4 décimales (non conforme Google) → 6 au build | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
+goudronnage / terrassement Jura) + « Performances IA ».

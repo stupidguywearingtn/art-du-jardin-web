@@ -8,6 +8,18 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **28/12/2026 (lundi) — Déploiement OK** (`318e101` : `success`). Prod = dernier commit (pages
+> clés en 200, `llms.txt` identique au dépôt, 16/16 : 1 H1, canonical = URL, JSON-LD valides, `?utm`
+> → canonical propre, 404 en 404, `/signin` `/reset-password` `/demo` en noindex). Chantier
+> (**technique**, après un jour contenu) : **aperçus de partage des 4 dossiers `/realisations/*`**
+> (`og:image` = image générique `og-hce.jpg`, sans texte alternatif). Première photo servie de
+> chaque grille, **regardée** (planche), copiée en JPEG ≤ 1200 px, < 280 Ko, non recadrée, sans
+> métadonnées (EXIF/GPS retirés) dans `public/og/realisations-<slug>.jpg` ; `og:image` +
+> `type`/`width`/`height`/`alt` (alt écrit d'après la photo, « chemin » jamais « allée »). Même
+> méthode que `/services/*` (19/11). Texte visible inchangé → pas de lastmod ni `llms.txt`. Build
+> OK, `check:fige` OK, banc `vite dev` : une seule `og:image` par page (celle de la racine est
+> bien remplacée). Lundi : veille faite. Archive : état + positions du 27/11.
+
 > ✅ **27/12/2026 — Déploiement OK** (`211323d` : `success`). Prod = dernier commit. Chantier
 > (**contenu**, après un jour technique) : **`/services/maconnerie-generale`** (lastmod 28/11, la
 > plus ancienne) +1 Q/R **« Peut-on poser des pavés qui laissent passer l'eau de pluie, et que
@@ -420,21 +432,6 @@ et à compléter en fin de run.
 > `check:fige` OK. Archive : état + positions du 28/10 + fragment orphelin « levé.** Yanis a mergé… ».
 > ✅ Vérifié en prod (`5291643`, `success`) : `maconnerie-generale` 13 012 car. (= banc), FAQ 10/10, lastmod 2026-11-28, `llms.txt` 28/11, IndexNow 16 URLs → 200.
 
-> ✅ **27/11/2026 — Déploiement OK** (`223d64b` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200 ; `/realisations` 15 788 = banc 26/11). Chantier (**technique**, après
-> un jour contenu) : relecture du JSON-LD `HomeAndConstructionBusiness` contre `seo-local` /
-> `seo-schema`. **Trouvé : `geo` à 4 décimales (46.7234 / 5.9186) alors que la doc Google
-> LocalBusiness exige « at least 5 decimal places »** (relu le 27/11 sur
-> developers.google.com). **Corrigé** avec la valeur source déjà relevée le 08/09 au registre
-> (46.7234009 / 5.9185757, archive) → **46.723401 / 5.918576** partout : JSON-LD accueil,
-> `/contact` (tableau, lien OSM, Q/R), carte de l'accueil, `llms.txt`. (L'API
-> recherche-entreprises était injoignable depuis le runner le 27/11 : valeur non re-relevée.)
-> Reste conforme : nom, adresse structurée, tél., horaires, `areaServed`, `image`, `sameAs`,
-> SIREN/SIRET. `PAGE_UPDATED["/contact"]` + `llms.txt` 27/11. Banc local (`vite dev`) :
-> accueil 5 537, `/contact` 7 314 → 7 323 car., FAQ 5/5 sur les deux. Build OK, `check:fige` OK.
-> Archive : état + positions du 27/10.
-> ✅ Vérifié en prod (`24c44a2`, `success`) : `"latitude":46.723401` sur `/`, « 46.723401, 5.918576 » sur `/contact`, lastmod `/contact` 2026-11-27, `llms.txt` 27/11, 16/16 en 200, IndexNow 16 URLs → 200.
-
 
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
@@ -602,6 +599,17 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 28/12/2026
+
+| Contrôle | 28/12/2026 | vs 27/12 |
+|---|---|---|
+| Déploiement `main` (`318e101`) | **`success`** (Vercel) | = |
+| Prod | 16/16 en 200, `llms.txt` = dépôt, contrôle balises 16/16 OK | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis** : Performances, 7 j après le 18/12 contre 7 j avant le 02/12 ;
+et, nouveau, le filtre IA par page (voir Techniques apprises du 28/12).
 
 ### Positions mesurées — 27/12/2026
 
@@ -926,19 +934,11 @@ goudronnage / terrassement Jura) + « Performances IA ».
 Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
 goudronnage / terrassement Jura) + « Performances IA ».
 
-### Positions mesurées — 27/11/2026
-
-| Contrôle | 27/11/2026 | vs 26/11 |
-|---|---|---|
-| Déploiement `main` (`223d64b`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 26/11 | = |
-| `geo` JSON-LD | 4 décimales (non conforme Google) → 6 au build | 🆕 |
-| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
-goudronnage / terrassement Jura) + « Performances IA ».
-
 ## Chantiers faits
+
+### 28/12/2026 — `og:image` propres aux 4 dossiers `/realisations/*` (+ `og:image:alt`)
+Contrôle prod : `curl -s https://www.hcetp.com/realisations/chantier-en-cours | grep -o 'og/realisations-[a-z-]*.jpg'` → 1 résultat ; l'image répond 200 `image/jpeg`.
+Si une photo de tête change dans l'admin : l'aperçu reste valable (vraie photo du dossier), à régénérer seulement si la photo est supprimée.
 
 ### 27/12/2026 — `/services/maconnerie-generale` : Q/R pavés drainants (joints larges, poreux, engazonnés)
 Source : CERIB/FIB DP 136 (fib.org). Contrôle prod : `curl -s https://www.hcetp.com/services/maconnerie-generale | grep -c "laissent passer l'eau de pluie"` ≥ 1, lastmod 2026-12-27.
@@ -1104,6 +1104,12 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+> 🆕 **MISE À JOUR DU 28/12/2026 — prime sur tout ce qui suit.**
+> ✅ `og:image` des 4 dossiers (à vérifier en prod, puis IndexNow).
+> 1. Contenu demain : `/realisations/parking-voirie-pro` (02/12, la plus ancienne).
+> 2. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 3. Yanis : Search Console (positions + rapport IA par page) ; GBP ; compteurs carte.
+
 > 🆕 **MISE À JOUR DU 27/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R pavés drainants sur `maconnerie-generale` (vérifiée en prod, IndexNow fait).
 > 1. Lundi 28/12 : veille (étape 6) + un chantier technique. Contenu suivant : la plus ancienne
@@ -3336,6 +3342,26 @@ récupérer sans rien réécrire. **Sans cette requête, le travail restait perd
 ---
 
 ## Techniques apprises
+
+### 28/12/2026 (lundi) — 📚 Données IA de la Search Console dans l'API ; 📚 liens externes en chute dans les AI Overviews
+- **API Search Analytics : champ `scope: "generativeAi"`** (annonce Google du 09/12/2026), données
+  depuis le 18/05/2026, dimensions `page`/`country`/`device`/`date` seulement, types `web`,
+  `webMultimodal`, `discover` ; pas de position ni de requête ; AI Overviews et AI Mode confondus ;
+  réponse vide = zéro visibilité IA, pas une erreur (PPC Land, 10/12/2026 :
+  https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/). **Applicable** : si
+  Yanis fournit un jour un accès API (compte de service en lecture), le skill `seo-google` peut
+  relever quelles pages de hcetp.com apparaissent dans les réponses IA, chaque run.
+- **Peec AI : 15,0 % des AI Overviews avec un lien externe (11/12), contre ~71 % en septembre**
+  (rapporté par Search Engine Roundtable, via la revue de décembre de therankmasters.com :
+  https://www.therankmasters.com/insights/ai-visibility/ai-search-news-december-2026 ; étude non
+  lue à la source). **Applicable** : un clic venant d'un AI Overview devient rare ; la citation
+  pèse surtout comme notoriété → mentions de la marque hors site et fiche Google restent prioritaires.
+- Yext (6,9 M citations, ChatGPT/Gemini/Perplexity, page mise à jour le 26/10/2026) : les sites
+  d'entreprise restent la 1re source citée en local, annuaires « très souvent » cités comme
+  vérification, avis/social en baisse ; aucun pourcentage lisible (graphiques en image)
+  (https://ipullrank.com/local-ai-search-data). Confirme la ligne actuelle, rien à changer.
+- Rien de neuf trouvé sur Google Business Profile / pack local en décembre. Skills claude-seo /
+  geo-seo-claude : pas re-vérifié (canal inutile, cf. 19/10).
 
 ### 21/12/2026 (lundi) — 📚 Core et spam updates de décembre terminées (corrige l'entrée du 14/12)
 - **Core update de décembre 2026 : du 02/12 au 18/12** (fin 5 h 09 ET ; « The rollout was complete

@@ -19,6 +19,7 @@ et à compléter en fin de run.
 > méthode que `/services/*` (19/11). Texte visible inchangé → pas de lastmod ni `llms.txt`. Build
 > OK, `check:fige` OK, banc `vite dev` : une seule `og:image` par page (celle de la racine est
 > bien remplacée). Lundi : veille faite. Archive : état + positions du 27/11.
+> ✅ Vérifié en prod (`0a8a0b2`, `success`) : 4/4 `og:image` servies, images en 200 `image/jpeg` (< 280 Ko) ; IndexNow 16 URLs → 200.
 
 > ✅ **27/12/2026 — Déploiement OK** (`211323d` : `success`). Prod = dernier commit. Chantier
 > (**contenu**, après un jour technique) : **`/services/maconnerie-generale`** (lastmod 28/11, la
@@ -1105,7 +1106,7 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
 > 🆕 **MISE À JOUR DU 28/12/2026 — prime sur tout ce qui suit.**
-> ✅ `og:image` des 4 dossiers (à vérifier en prod, puis IndexNow).
+> ✅ `og:image` des 4 dossiers (vérifiées en prod, IndexNow fait).
 > 1. Contenu demain : `/realisations/parking-voirie-pro` (02/12, la plus ancienne).
 > 2. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
 > 3. Yanis : Search Console (positions + rapport IA par page) ; GBP ; compteurs carte.

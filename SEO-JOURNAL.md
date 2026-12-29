@@ -20,6 +20,7 @@ et à compléter en fin de run.
 > décret « à tout moment » au 23/11/2026, applicabilité aux voies privées non sourcée). FAQ 8 → 9,
 > lead « neuf questions », +3 sources, lastmod + `llms.txt` 29/12. Build OK, `check:fige` OK.
 > Archive : état + positions du 28/11.
+> ✅ Vérifié en prod (`f4edd0d`, `success`) : Q/R servie, FAQPage 9/9, lastmod 2026-12-29 (sitemap), `llms.txt` 29/12 ; IndexNow 16 URLs → 200. Erreur du run corrigée : l'archivage avait emporté le bloc de référence « identité légale / rendu serveur » qui suivait l'entrée du 28/11 — restauré (`f4edd0d`). Leçon : archiver une entrée datée jusqu'au premier bloc non daté, pas jusqu'au titre suivant.
 
 > ✅ **28/12/2026 (lundi) — Déploiement OK** (`318e101` : `success`). Prod = dernier commit (pages
 > clés en 200, `llms.txt` identique au dépôt, 16/16 : 1 H1, canonical = URL, JSON-LD valides, `?utm`
@@ -1101,7 +1102,7 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
 > 🆕 **MISE À JOUR DU 29/12/2026 — prime sur tout ce qui suit.**
-> ✅ Q/R agrégats d'enrobés sur `parking-voirie-pro` (à vérifier en prod, puis IndexNow).
+> ✅ Q/R agrégats d'enrobés sur `parking-voirie-pro` (vérifiée en prod, IndexNow fait).
 > 1. Technique demain (une seule chose). Contenu suivant : la plus ancienne = `cour-allee-privee` (04/12).
 > 2. Ralentisseurs : attendre la parution du nouveau décret (remplace le 94-447) avant d'en faire une Q/R.
 > 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.

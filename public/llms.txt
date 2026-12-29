@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 27 décembre 2026
+Dernière mise à jour : 29 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -300,6 +300,20 @@ enduit à froid, Vinci Construction), et un voile de peinture préalable sur enr
 contre les remontées grasses : un parking posé en fin d'automne dans le Jura peut devoir
 attendre un jour sec et doux pour être tracé. Le calepinage se fixe au plan avant la pose.
 Source : https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_7epartie_vc_20250404.pdf
+
+### Que devient l'ancien enrobé raboté d'un parking, et peut-on en remettre dans l'enrobé neuf ?
+Il peut repartir en centrale, concassé et criblé, pour entrer dans un enrobé neuf
+(agrégats d'enrobés), à condition que l'ancien revêtement ne contienne pas de goudron :
+cela se vérifie avant le rabotage. Bilan 2018 présenté par le Cerema (31 janvier 2023) :
+7,8 millions de tonnes d'agrégats recyclés pour 35 millions de tonnes d'enrobés produites.
+Routes de France (octobre 2023) : 22 % des enrobés de déconstruction réutilisés en centrale
+en 2022, taux moyen visé de 50 % en 2050. Les agrégats sont essayés et classés selon
+NF EN 13108-8 (octobre 2016), qui exclut les agrégats contaminés au-delà des seuils de
+danger ; au-delà de 50 mg/kg de HAP (goudron), la réutilisation à chaud est exclue (guide
+d'aide à la caractérisation des enrobés bitumineux). Guide Cerema-IDRRIM de juillet 2021 :
+fabrication à chaud en centrale, taux inférieur à 40 %. Faire analyser un revêtement
+d'avant les années 1990 et demander au devis détaillé où partent les matériaux rabotés.
+Source : https://www.cerema.fr/system/files/documents/2023/02/ppt_ctt_31-01-2023.pdf
 
 ### Faut-il un drain, ou la pente suffit-elle ?
 Les deux ne traitent pas la même eau. La pente évacue l'eau de surface qui tombe sur la
@@ -817,6 +831,9 @@ Page : https://www.hcetp.com/realisations/chantier-en-cours
   les réponses détaillées sur la réfection d'un parking professionnel — refaire toute la
   structure ou seulement la couche de roulement, pourquoi l'épaisseur se calcule à partir
   du trafic poids lourds et non de la surface (norme de dimensionnement NF P98-086),
+  ce que devient l'ancien enrobé raboté (agrégats d'enrobés recyclés en centrale sauf
+  goudron au-delà de 50 mg/kg de HAP, NF EN 13108-8, taux inférieur à 40 % selon le guide
+  Cerema-IDRRIM de 2021),
   pourquoi les ornières apparaissent dans les allées de manœuvre et aux places de
   stationnement (essai d'orniérage NF EN 12697-22+A1), le nombre et les cotes des places
   accessibles (2 % minimum, 3,30 m sur 5 m, dévers maximal de 2 % — arrêté du 20 avril

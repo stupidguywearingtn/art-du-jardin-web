@@ -174,12 +174,16 @@ const REAL_SAVOIR: Record<
   },
   "parking-voirie-pro": {
     heading: "Refaire un parking professionnel : ce qui se décide avant la première tonne d'enrobé",
-    lead: "Un parking d'entreprise ne se traite pas comme une cour de maison : ce sont le trafic poids lourds, l'accessibilité des places et, depuis 2023, l'ombrage qui commandent le projet — pas la surface à couvrir. Voici huit questions qui se posent avant un chantier de réfection, avec les textes qui s'appliquent — les deux dernières portent sur l'eau de pluie qui ruisselle sur l'enrobé et sur le marquage des places.",
+    lead: "Un parking d'entreprise ne se traite pas comme une cour de maison : ce sont le trafic poids lourds, l'accessibilité des places et, depuis 2023, l'ombrage qui commandent le projet — pas la surface à couvrir. Voici neuf questions qui se posent avant un chantier de réfection, avec les textes qui s'appliquent — les deux dernières portent sur l'eau de pluie qui ruisselle sur l'enrobé et sur le marquage des places.",
     updated: PAGE_UPDATED["/realisations/parking-voirie-pro"],
     qa: [
       {
         q: "Faut-il refaire tout un parking, ou seulement la couche de surface ?",
         a: "Cela dépend de ce qui est abîmé, et la différence se voit à l'œil. Si le revêtement est fissuré, désenrobé ou terni mais que la surface reste plane, c'est la couche de roulement qui est en fin de vie et elle peut se renouveler seule. Si l'on voit des affaissements, des ornières profondes, des faïençages en mailles serrées ou des nids-de-poule qui reviennent toujours au même endroit, c'est le corps de chaussée qui travaille en dessous : un tapis neuf posé par-dessus reproduira le même défaut en une à deux saisons. Ce second cas relève d'un calcul de structure, pas d'un choix d'épaisseur au jugé : la norme française NF P98-086, homologuée le 17 mai 2019 et toujours en vigueur (réexamen systématique prévu au 17 mai 2029), « détaille la démarche de vérification des épaisseurs des couches » et couvre six familles de structures de chaussée — souple, bitumineuse, semi-rigide, mixte, inverse et en béton. Seule une visite sur place permet de trancher entre les deux : c'est l'objet du devis détaillé établi après visite.",
+      },
+      {
+        q: "Que devient l'ancien enrobé raboté d'un parking, et peut-on en remettre dans l'enrobé neuf ?",
+        a: "Il peut repartir en centrale d'enrobage, où il est concassé et criblé pour entrer dans la fabrication d'un enrobé neuf : on parle alors d'agrégats d'enrobés. La pratique est courante, mais à une condition qui se vérifie avant le rabotage et non après : que l'ancien revêtement ne contienne pas de goudron. Les volumes sont importants : lors d'une journée technique du Cerema tenue à Caen le 31 janvier 2023, le bilan présenté pour 2018 comptait 7,8 millions de tonnes d'agrégats d'enrobés recyclés pour 35 millions de tonnes d'enrobés produites en France, et la feuille de route de décarbonation de Routes de France (octobre 2023) chiffre à 22 % en 2022 la part des enrobés issus de la déconstruction réutilisée en centrale, avec un taux moyen d'agrégats visé de 50 % en 2050. Avant d'entrer dans un mélange, ces agrégats sont essayés et classés selon la norme NF EN 13108-8 (octobre 2016, en vigueur), qui exclut expressément les agrégats contaminés au-delà des seuils de danger : ceux-là relèvent des règles de santé et d'environnement de chaque pays. En France, le guide d'aide à la caractérisation des enrobés bitumineux fixe le repère à 50 mg/kg de HAP, la signature du goudron : au-delà, la réutilisation à chaud des croûtes d'enrobé est exclue. Le taux d'agrégats introduit n'est pas libre non plus : le guide Cerema-IDRRIM de juillet 2021 présenté à cette même journée vise la fabrication à chaud en centrale avec un taux inférieur à 40 %, et la formule dépend de la teneur en liant et de l'homogénéité des agrégats, des matériaux étrangers qu'ils contiennent, du trafic et du choix du maître d'ouvrage. Pour un parking à refaire, la conséquence est pratique : faire analyser l'ancien revêtement s'il peut dater d'avant les années 1990, et demander que le devis détaillé dise où partent les matériaux rabotés.",
       },
       {
         q: "Quelle épaisseur d'enrobé faut-il pour un parking qui reçoit des camions ?",
@@ -214,6 +218,20 @@ const REAL_SAVOIR: Record<
       {
         label: "NF P98-086 — dimensionnement structurel des chaussées neuves (AFNOR Norm'Info)",
         url: "https://norminfo.afnor.org/norme/nf-p98-086/dimensionnement-structurel-des-chaussees-routieres-application-aux-chaussees-neuves/121315",
+      },
+      {
+        label:
+          "Cerema / CTT Caen — « Techniques routières innovantes et durables », journée technique du 31 janvier 2023 (bilan 2018 des agrégats d'enrobés, guide Cerema-IDRRIM de juillet 2021)",
+        url: "https://www.cerema.fr/system/files/documents/2023/02/ppt_ctt_31-01-2023.pdf",
+      },
+      {
+        label:
+          "Routes de France — feuille de route de l'industrie routière pour la décarbonation, octobre 2023 (copie FNTP Auvergne-Rhône-Alpes)",
+        url: "https://frtpaura.fntp.fr/wp-content/uploads/sites/2/2024/06/231106_feuille_decarbonation_routesfrance_ir_octobre_2023_interactif.pdf",
+      },
+      {
+        label: "NF EN 13108-8 (octobre 2016) — mélanges bitumineux, partie 8 : agrégats d'enrobés (AFNOR)",
+        url: "https://www.boutique.afnor.org/en-gb/standard/nf-en-131088/bituminous-mixtures-material-specifications-part-8-reclaimed-asphalt/fa179879/57968",
       },
       {
         label: "NF EN 12697-22+A1 — essai d'orniérage des mélanges bitumineux (AFNOR)",

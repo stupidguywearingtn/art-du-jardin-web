@@ -8,6 +8,19 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **29/12/2026 — Déploiement OK** (`9ae0985` : `success`). Chantier (**contenu**, après un
+> jour technique) : **`/realisations/parking-voirie-pro`** (lastmod 02/12, la plus ancienne) +1 Q/R
+> **« Que devient l'ancien enrobé raboté d'un parking, et peut-on en remettre dans l'enrobé
+> neuf ? »** (2e position). Angle absent du site (grep : « recycl » seulement pour la chaux).
+> Sources lues : Cerema/CTT Caen 31/01/2023 (2018 : 7,8 Mt d'agrégats recyclés / 35 Mt produites ;
+> guide Cerema-IDRRIM 07/2021 : taux < 40 %) ; Routes de France 10/2023 (22 % en 2022, 50 % visé
+> en 2050) ; AFNOR NF EN 13108-8 (10/2016, en vigueur, exclut les agrégats contaminés) ; seuil
+> 50 mg/kg HAP repris de la Q/R `enrobe-a-chaud` (guide caractérisation 2013). Rien affirmé sur
+> une pratique d'HCE. Écarté : ralentisseurs (décret 94-447 en cours de remplacement, nouveau
+> décret « à tout moment » au 23/11/2026, applicabilité aux voies privées non sourcée). FAQ 8 → 9,
+> lead « neuf questions », +3 sources, lastmod + `llms.txt` 29/12. Build OK, `check:fige` OK.
+> Archive : état + positions du 28/11.
+
 > ✅ **28/12/2026 (lundi) — Déploiement OK** (`318e101` : `success`). Prod = dernier commit (pages
 > clés en 200, `llms.txt` identique au dépôt, 16/16 : 1 H1, canonical = URL, JSON-LD valides, `?utm`
 > → canonical propre, 404 en 404, `/signin` `/reset-password` `/demo` en noindex). Chantier
@@ -416,114 +429,6 @@ et à compléter en fin de run.
 > (texte inchangé). Build OK, `check:fige` OK. Archive : état + positions du 29/10.
 > ✅ Vérifié en prod (`7c6aef4`, `success`) : `<img>` servies 10 / 17 / 49 / 26 (= après JS), `"image":[` présent, 0 « Chargement des photos », aucune erreur d'hydratation (Playwright), 16/16 en 200. Coût : TTFB des dossiers ~0,8-1,3 s contre ~0,3-0,45 s ailleurs (2 requêtes base en série) — piste : une seule requête jointe un jour technique. IndexNow 16 URLs → 200.
 
-> ✅ **28/11/2026 — Déploiement OK** (`7de33af` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = banc 27/11 ; `"latitude":46.723401` servi). Chantier
-> (**contenu**, après un jour technique) : **`/services/maconnerie-generale`** (lastmod 07/11,
-> la plus ancienne) +2 Q/R tirées du guide de pose CERIB / FIB 2017 (PDF relu le 28/11, déjà en
-> sources) : **« Dans quel sens poser les pavés d'une entrée où passent des voitures ? »**
-> (joints discontinus dans le sens de circulation, chevrons si très fort trafic, coupes ≥ ½ pavé,
-> alignement tous les 5 m, panachage des teintes) et **« Comment vérifier qu'un pavage est bien
-> posé à la fin du chantier ? »** (règle de 3 m ≤ 10 mm, désaffleurement ≤ 2 mm / 3 mm chanfrein,
-> nivellement ± 10 mm sur 95 % des points, jamais > 20 mm ; regarnissage des joints ; dalles sur
-> mortier : 10 j avant circulation si > 10 °C). **Précision ajoutée** à la Q/R joints : sur lit de
-> sable, le guide **proscrit** mortier et coulis dans les joints ; le joint cimenté va avec une pose
-> sur mortier, exceptionnelle pour des pavés. Rien affirmé sur une pratique d'HCE hors contenu
-> existant. Lead mis à jour, `PAGE_UPDATED` + `llms.txt` 28/11 (+2 Q/R, index). Banc local
-> (`vite dev`) : 10 324 → **13 012 car.**, FAQPage 10/10, sitemap lastmod 2026-11-28. Build OK,
-> `check:fige` OK. Archive : état + positions du 28/10 + fragment orphelin « levé.** Yanis a mergé… ».
-> ✅ Vérifié en prod (`5291643`, `success`) : `maconnerie-generale` 13 012 car. (= banc), FAQ 10/10, lastmod 2026-11-28, `llms.txt` 28/11, IndexNow 16 URLs → 200.
-
-
-> ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
-> l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
-> n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
-> actuel**. La consigne du run nomme aussi encore `hcebtp.com` : elle est périmée
-> sur ce point.
-> **Mesurer toujours `www.hcetp.com`.** Les scripts de `scripts/` sont déjà à jour.
-
-*Au 09/09/2026.*
-
-**Identité légale de l'entreprise — référence vérifiée, ne plus la rechercher.**
-Relevée le 08/09/2026 au registre national des entreprises
-(`recherche-entreprises.api.gouv.fr`) :
-
-```
-SIREN 521683573 · SIRET siège 52168357300039
-H.C.E. - HINI - COURS - ENROBE (sigle H.C.E.) · SARL · NAF 43.12A
-40 B avenue Etienne Lamy, 39300 Cize · géocodage INSEE 46.7234 / 5.9186
-Entreprise active · création au registre 01/04/2010 (le site dit 2012, figé client)
-```
-
-**Le site est rendu côté serveur** : vu comme Googlebot, l'accueil renvoie
-4 640 caractères de texte et tous les `<h1>`/`<h2>` dans le HTML brut. La
-non-indexation n'est donc **pas** un problème de rendu JavaScript. Question
-tranchée le 08/09, ne pas la rouvrir.
-
-> ⚠️ **Nuance apportée le 14/09/2026 — le rendu serveur n'est PAS uniforme.**
-> L'affirmation ci-dessus vaut pour l'accueil et les `/services/*`. Elle était
-> **fausse pour les quatre `/realisations/$slug`**, qui ne servaient que 62
-> caractères (« Chargement… ») : leur contenu était derrière un `if (loading)`
-> alimenté par un `useEffect`, qui ne s'exécute jamais côté serveur. Corrigé le
-> 14/09. **Il reste au moins un endroit dans ce cas : les cartes de la galerie
-> de l'accueil** (aucun `href` vers `/realisations/*` dans le HTML servi) — voir
-> le candidat n°1 des chantiers en attente.
-> **Règle à en tirer : « le site est rendu côté serveur » est vrai page par
-> page, jamais globalement. Un composant qui charge ses données dans un
-> `useEffect` et masque tout derrière un état de chargement est invisible aux
-> robots, même sur un site SSR.**
-
-> ⚙️ **Outils de contrôle versionnés — les utiliser, ne pas en réécrire.**
-> `scripts/mesure-texte-servi.mjs` (volume de texte servi, depuis le 17/09),
-> `scripts/verif-faq.mjs` (le `FAQPage` correspond au texte visible, depuis le
-> 23/09) et `scripts/verif-lastmod.mjs` (le `lastmod` du sitemap correspond à la
-> date affichée par la page, depuis le 27/09). Les trois prennent une base ou des
-> URLs en argument et marchent aussi bien sur le banc d'essai local que sur la
-> production. Les deux derniers sortent en code 1 à la première incohérence :
-> **les lancer avant tout push qui touche au contenu ou aux dates.**
->
-> ⚙️ **Depuis le 17/09/2026, la mesure du texte servi a un instrument unique et
-> versionné : `scripts/mesure-texte-servi.mjs`.** L'utiliser pour TOUTE mesure
-> (production comme banc d'essai local, avant comme après). Les tables des 14,
-> 15 et 16/09 ci-dessous viennent d'extracteurs jetables différents et **ne sont
-> pas comparables au caractère près** avec les valeurs du 17/09 et suivantes ;
-> la table de référence à jour est celle du 17/09.
-
-**Volume de texte servi, référence mesurée le 14/09/2026** (vu comme Googlebot,
-`<script>` **et** `<style>` retirés). Toute page qui s'écarte franchement de ces
-valeurs signale un problème de rendu :
-
-| URL | Texte servi |
-|---|---|
-| accueil | 5 160 car. |
-| `/services/drainage-pentes` | 5 207 car. |
-| `/services/preparation-terrain` | 4 483 car. |
-| `/services/enrobe-a-chaud` | 3 784 car. |
-| `/services/maconnerie-generale` | **890 car.** (pas de bloc `savoir`) |
-| `/realisations/$slug` (les 4) | 357 à 386 car. *(62 avant le 14/09)* |
-| `/realisations/avant-apres` | 188 car. |
-| `/realisations` | ~~**404 — la route n'existe pas**~~ **créée le 20/09/2026, 6 258 car.** |
-
-*Constats du 07/09 ci-dessous, toujours valables.*
-
-**Le site est en ligne et sain, mais invisible.** Aucun moteur ne connaît le
-domaine. Ce n'est pas un problème de code — c'est un problème de découverte.
-
-- **Hébergement réel : Vercel**, pas Lovable Cloud. `server: Vercel` sur l'apex
-  comme sur `www`. Le déploiement se fait au push sur `main`.
-- **`hcebtp.com` répond 308 vers `www.hcebtp.com`.** L'hôte réellement servi est
-  donc `www`. (Corrigé le 07/09 : tous les canonical pointaient vers l'apex.)
-- Pages vérifiées en ligne le 07/09 : accueil et `/services/enrobe-a-chaud` en
-  HTTP 200, titres et descriptions présents et distincts, `lang="fr"`.
-- `robots.txt` : `Allow: /`, aucun blocage. `sitemap.xml` : HTTP 200, 12 URLs.
-- Données structurées en place : `Organization` (root), `LocalBusiness` +
-  `FAQPage` (accueil), `Service` (pages services). ~~Le `FAQPage` correspond bien
-  à la FAQ visible — même source `FAQS`.~~ **Faux jusqu'au 09/09/2026** : la
-  constante était bien commune, mais cinq réponses sur six n'étaient pas rendues
-  dans la page. Corrigé le 09/09, vérifié en ligne — les six réponses sont
-  maintenant dans le HTML servi.
-- Le contenu figé par le client est correctement servi : 2012, 14 ans, 150 °C,
-  « posé à la main », « Devis détaillé », garantie décennale, pas de section avis.
-
 ### NAP canonique — référence, ne pas laisser diverger
 
 Tel que publié dans le pied de page du site, repris à l'identique dans le
@@ -600,6 +505,15 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 29/12/2026
+
+| Contrôle | 29/12/2026 | vs 28/12 |
+|---|---|---|
+| Déploiement `main` (`9ae0985`) | **`success`** (Vercel) | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis** : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 28/12/2026
 
@@ -923,19 +837,10 @@ goudronnage / terrassement Jura) + « Performances IA ».
 Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
 goudronnage / terrassement Jura) + « Performances IA ».
 
-### Positions mesurées — 28/11/2026
-
-| Contrôle | 28/11/2026 | vs 27/11 |
-|---|---|---|
-| Déploiement `main` (`7de33af`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 27/11 | = |
-| `/services/maconnerie-generale` | 10 324 → 13 012 au banc | 🆕 |
-| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
-goudronnage / terrassement Jura) + « Performances IA ».
-
 ## Chantiers faits
+
+### 29/12/2026 — `/realisations/parking-voirie-pro` : Q/R recyclage de l'ancien enrobé (agrégats d'enrobés)
+Contrôle prod : `curl -s https://www.hcetp.com/realisations/parking-voirie-pro | grep -c "ancien enrobé raboté"` ≥ 1, lastmod 2026-12-29.
 
 ### 28/12/2026 — `og:image` propres aux 4 dossiers `/realisations/*` (+ `og:image:alt`)
 Contrôle prod : `curl -s https://www.hcetp.com/realisations/chantier-en-cours | grep -o 'og/realisations-[a-z-]*.jpg'` → 1 résultat ; l'image répond 200 `image/jpeg`.
@@ -1105,6 +1010,13 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+> 🆕 **MISE À JOUR DU 29/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R agrégats d'enrobés sur `parking-voirie-pro` (à vérifier en prod, puis IndexNow).
+> 1. Technique demain (une seule chose). Contenu suivant : la plus ancienne = `cour-allee-privee` (04/12).
+> 2. Ralentisseurs : attendre la parution du nouveau décret (remplace le 94-447) avant d'en faire une Q/R.
+> 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 4. Yanis : Search Console (positions + rapport IA par page) ; GBP ; compteurs carte.
+
 > 🆕 **MISE À JOUR DU 28/12/2026 — prime sur tout ce qui suit.**
 > ✅ `og:image` des 4 dossiers (vérifiées en prod, IndexNow fait).
 > 1. Contenu demain : `/realisations/parking-voirie-pro` (02/12, la plus ancienne).

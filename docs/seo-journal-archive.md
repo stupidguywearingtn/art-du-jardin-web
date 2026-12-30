@@ -6738,3 +6738,34 @@ goudronnage / terrassement Jura) + « Performances IA ».
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
 goudronnage / terrassement Jura) + « Performances IA ».
+
+> ✅ **29/11/2026 — Déploiement OK** (`0d4f22a` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = banc 28/11 ; `maconnerie-generale` 13 012). Chantier
+> (**technique**, après un jour contenu) : **Hypothèse 16/11 tranchée** — rendu Playwright de la
+> prod : `chantier-en-cours` affiche **10 photos** (parking 17, cour 49, prépa 26) ; le « 0 » du
+> 16/11 n'est plus vrai (photos ajoutées depuis, ou chargement tardif). **Vrai défaut trouvé à la
+> place : le HTML servi ne contient AUCUNE `<img>` sur les 4 `/realisations/*`** (curl
+> Googlebot : 0) — les photos n'arrivent que dans un `useEffect`, donc invisibles pour les
+> crawlers d'IA sans JS. **Corrigé** : `loader` de `/realisations/$slug` lit les photos au rendu
+> serveur (`fetchServedPhotosBySlug`, `useGallery.tsx` : lecture seule, même client public et
+> mêmes tables que le hook, délai max 2,5 s, `[]` à la moindre erreur → rendu identique à
+> avant) ; l'état servi rend la même grille 4:5 (sans visionneuse/admin, qui arrivent avec le
+> JS) ; `WebPage.image` = 12 premières photos. En navigation client, rien ne change (le loader
+> renvoie `[]`, le hook charge comme avant). Banc local (photos simulées, la base n'est pas
+> joignable hors Vercel) : 3 `<img>` servies + `image` JSON-LD ; sans base : « Chargement des
+> photos… » et 10 393 car. (= prod) ; seule erreur d'hydratation = attribut devtools
+> `data-tsd-source` du `__root` (dev uniquement, préexistant). Pas de `lastmod` / `llms.txt`
+> (texte inchangé). Build OK, `check:fige` OK. Archive : état + positions du 29/10.
+> ✅ Vérifié en prod (`7c6aef4`, `success`) : `<img>` servies 10 / 17 / 49 / 26 (= après JS), `"image":[` présent, 0 « Chargement des photos », aucune erreur d'hydratation (Playwright), 16/16 en 200. Coût : TTFB des dossiers ~0,8-1,3 s contre ~0,3-0,45 s ailleurs (2 requêtes base en série) — piste : une seule requête jointe un jour technique. IndexNow 16 URLs → 200.
+
+### Positions mesurées — 29/11/2026
+
+| Contrôle | 29/11/2026 | vs 28/11 |
+|---|---|---|
+| Déploiement `main` (`0d4f22a`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 28/11 | = |
+| `<img>` dans le HTML servi, `/realisations/*` | 0 / 0 / 0 / 0 (10-49 après JS) → loader SSR | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
+goudronnage / terrassement Jura) + « Performances IA ».

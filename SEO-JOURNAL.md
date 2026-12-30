@@ -8,6 +8,17 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **30/12/2026 — Déploiement OK** (`d26bfc9` : `success`). Prod = dernier commit (16/16 en 200,
+> 1 H1 partout, JSON-LD 4/4 valides, `llms.txt` = dépôt). Chantier (**technique**, après un jour
+> contenu) : **poids des photos de l'accueil** (9 `<img>` = 3,41 Mo ; 6 fichiers > 300 Ko, dont
+> `27-parking-enrobe-montagne.jpg` 792 Ko en 1920 px derrière un voile noir à 75 %). **8 fichiers
+> réencodés en place, mêmes noms et mêmes URL** (donc valable que l'URL vienne du code ou de la base
+> via `v()`/admin), même cadrage, métadonnées retirées, largeur adaptée à l'affichage (×2 écran
+> Retina) : fond CTA 1600 px, cartes « matière » 768 px (affichées ≤ 360 px), étapes « process »
+> 800 px (`max-w-sm`), « geste » 1200 px, texture 1280 px (aussi en seed galerie). **3 174 → 1 482 Ko
+> (−53 %)** sur ces 8 fichiers. Planche avant/après regardée : aucune différence visible. Texte
+> inchangé → pas de lastmod ni `llms.txt`. Build OK, `check:fige` OK. Archive : état + positions du 29/11.
+
 > ✅ **29/12/2026 — Déploiement OK** (`9ae0985` : `success`). Chantier (**contenu**, après un
 > jour technique) : **`/realisations/parking-voirie-pro`** (lastmod 02/12, la plus ancienne) +1 Q/R
 > **« Que devient l'ancien enrobé raboté d'un parking, et peut-on en remettre dans l'enrobé
@@ -411,25 +422,6 @@ et à compléter en fin de run.
 > lastmod 2026-11-30. Build OK, `check:fige` OK. Archive : état + positions du 30/10.
 > ✅ Vérifié en prod (`9406ef8`, `success`) : 13 756 car. (banc 13 779 : écart = bloc photos servi par la base en prod), FAQ 7/7, `llms.txt` 30/11, IndexNow 16 URLs → 200.
 
-> ✅ **29/11/2026 — Déploiement OK** (`0d4f22a` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = banc 28/11 ; `maconnerie-generale` 13 012). Chantier
-> (**technique**, après un jour contenu) : **Hypothèse 16/11 tranchée** — rendu Playwright de la
-> prod : `chantier-en-cours` affiche **10 photos** (parking 17, cour 49, prépa 26) ; le « 0 » du
-> 16/11 n'est plus vrai (photos ajoutées depuis, ou chargement tardif). **Vrai défaut trouvé à la
-> place : le HTML servi ne contient AUCUNE `<img>` sur les 4 `/realisations/*`** (curl
-> Googlebot : 0) — les photos n'arrivent que dans un `useEffect`, donc invisibles pour les
-> crawlers d'IA sans JS. **Corrigé** : `loader` de `/realisations/$slug` lit les photos au rendu
-> serveur (`fetchServedPhotosBySlug`, `useGallery.tsx` : lecture seule, même client public et
-> mêmes tables que le hook, délai max 2,5 s, `[]` à la moindre erreur → rendu identique à
-> avant) ; l'état servi rend la même grille 4:5 (sans visionneuse/admin, qui arrivent avec le
-> JS) ; `WebPage.image` = 12 premières photos. En navigation client, rien ne change (le loader
-> renvoie `[]`, le hook charge comme avant). Banc local (photos simulées, la base n'est pas
-> joignable hors Vercel) : 3 `<img>` servies + `image` JSON-LD ; sans base : « Chargement des
-> photos… » et 10 393 car. (= prod) ; seule erreur d'hydratation = attribut devtools
-> `data-tsd-source` du `__root` (dev uniquement, préexistant). Pas de `lastmod` / `llms.txt`
-> (texte inchangé). Build OK, `check:fige` OK. Archive : état + positions du 29/10.
-> ✅ Vérifié en prod (`7c6aef4`, `success`) : `<img>` servies 10 / 17 / 49 / 26 (= après JS), `"image":[` présent, 0 « Chargement des photos », aucune erreur d'hydratation (Playwright), 16/16 en 200. Coût : TTFB des dossiers ~0,8-1,3 s contre ~0,3-0,45 s ailleurs (2 requêtes base en série) — piste : une seule requête jointe un jour technique. IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -596,6 +588,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 30/12/2026
+
+| Contrôle | 30/12/2026 | vs 29/12 |
+|---|---|---|
+| Déploiement `main` (`d26bfc9`) | **`success`** (Vercel) | = |
+| Prod | 16/16 en 200, 1 H1, JSON-LD valides, `llms.txt` = dépôt | = |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis** : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 29/12/2026
 
@@ -916,19 +918,14 @@ Pas d'accès Search Console. **Core update finie le 24/11 → à partir du 01/12
 relever** « Performances » (comparer 7 j après le 24/11 vs 7 j avant le 10/11 : enrobé /
 goudronnage / terrassement Jura) + « Performances IA ».
 
-### Positions mesurées — 29/11/2026
-
-| Contrôle | 29/11/2026 | vs 28/11 |
-|---|---|---|
-| Déploiement `main` (`0d4f22a`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 28/11 | = |
-| `<img>` dans le HTML servi, `/realisations/*` | 0 / 0 / 0 / 0 (10-49 après JS) → loader SSR | 🆕 |
-| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
-
-Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
-goudronnage / terrassement Jura) + « Performances IA ».
-
 ## Chantiers faits
+
+### 30/12/2026 — Photos de l'accueil allégées en place (8 fichiers, −53 %)
+`scripts` non ajouté (one-shot sharp : resize largeur, mozjpeg/webp q68-80, sans EXIF). Originaux
+dans l'historique git (`d26bfc9`). Contrôle prod : `curl -s -o /dev/null -w '%{size_download}'
+https://www.hcetp.com/photos/27-parking-enrobe-montagne.jpg` ≈ 355 000 (au lieu de 792 160).
+Restent lourds, non servis par le code : `public/photos/*.png` (2,5-3,3 Mo) et `01`-`26-*.jpg` —
+à vérifier s'ils sont référencés en base avant tout retrait.
 
 ### 29/12/2026 — `/realisations/parking-voirie-pro` : Q/R recyclage de l'ancien enrobé (agrégats d'enrobés)
 Contrôle prod : `curl -s https://www.hcetp.com/realisations/parking-voirie-pro | grep -c "ancien enrobé raboté"` ≥ 1, lastmod 2026-12-29.
@@ -1101,6 +1098,12 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+> 🆕 **MISE À JOUR DU 30/12/2026 — prime sur tout ce qui suit.**
+> ✅ Photos de l'accueil allégées (à vérifier en prod : tailles servies, puis IndexNow inutile — texte inchangé).
+> 1. Contenu demain : la plus ancienne = `/realisations/cour-allee-privee` (04/12).
+> 2. Lundi 04/01 : veille (étape 6). Ralentisseurs : attendre le nouveau décret.
+> 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 4. Yanis : Search Console (positions + rapport IA par page) ; GBP ; compteurs carte.
 > 🆕 **MISE À JOUR DU 29/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R agrégats d'enrobés sur `parking-voirie-pro` (vérifiée en prod, IndexNow fait).
 > 1. Technique demain (une seule chose). Contenu suivant : la plus ancienne = `cour-allee-privee` (04/12).

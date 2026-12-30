@@ -18,6 +18,7 @@ et à compléter en fin de run.
 > 800 px (`max-w-sm`), « geste » 1200 px, texture 1280 px (aussi en seed galerie). **3 174 → 1 482 Ko
 > (−53 %)** sur ces 8 fichiers. Planche avant/après regardée : aucune différence visible. Texte
 > inchangé → pas de lastmod ni `llms.txt`. Build OK, `check:fige` OK. Archive : état + positions du 29/11.
+> ✅ Vérifié en prod (`c570adc`, `success`) : fichiers servis aux nouvelles tailles (355 / 219 / 97 Ko), accueil en 200.
 
 > ✅ **29/12/2026 — Déploiement OK** (`9ae0985` : `success`). Chantier (**contenu**, après un
 > jour technique) : **`/realisations/parking-voirie-pro`** (lastmod 02/12, la plus ancienne) +1 Q/R
@@ -921,7 +922,7 @@ goudronnage / terrassement Jura) + « Performances IA ».
 ## Chantiers faits
 
 ### 30/12/2026 — Photos de l'accueil allégées en place (8 fichiers, −53 %)
-`scripts` non ajouté (one-shot sharp : resize largeur, mozjpeg/webp q68-80, sans EXIF). Originaux
+Pas de script ajouté (one-shot sharp : resize largeur, mozjpeg/webp q68-80, sans EXIF). Originaux
 dans l'historique git (`d26bfc9`). Contrôle prod : `curl -s -o /dev/null -w '%{size_download}'
 https://www.hcetp.com/photos/27-parking-enrobe-montagne.jpg` ≈ 355 000 (au lieu de 792 160).
 Restent lourds, non servis par le code : `public/photos/*.png` (2,5-3,3 Mo) et `01`-`26-*.jpg` —

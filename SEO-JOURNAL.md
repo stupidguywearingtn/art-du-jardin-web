@@ -23,6 +23,7 @@ et à compléter en fin de run.
 > challenge`** (≈ 1 requête sur 4-5, toutes UA confondues, y compris une UA Googlebot non
 > vérifiée). Probablement la protection anti-bot de Vercel sur une IP de datacenter ; les vrais
 > robots vérifiés (Googlebot, GPTBot…) sont en principe exemptés. Voir Hypothèses.
+> ✅ Vérifié en prod (`6766a2f`, `success`) : Q/R servie, lastmod 2026-12-31 (sitemap) ; IndexNow 16 URLs → 200.
 
 > ✅ **30/12/2026 — Déploiement OK** (`d26bfc9` : `success`). Prod = dernier commit (16/16 en 200,
 > 1 H1 partout, JSON-LD 4/4 valides, `llms.txt` = dépôt). Chantier (**technique**, après un jour
@@ -1102,7 +1103,7 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
 > 🆕 **MISE À JOUR DU 31/12/2026 — prime sur tout ce qui suit.**
-> ✅ Q/R gaines sous la cour sur `cour-allee-privee` (à vérifier en prod, puis IndexNow).
+> ✅ Q/R gaines sous la cour sur `cour-allee-privee` (vérifiée en prod, IndexNow fait).
 > 1. Technique demain (une seule chose). Contenu suivant : la plus ancienne = `chantier-en-cours` (07/12).
 > 2. Lundi 04/01 : veille (étape 6). Ralentisseurs : attendre le nouveau décret.
 > 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.

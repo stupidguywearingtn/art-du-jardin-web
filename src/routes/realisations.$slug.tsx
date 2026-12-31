@@ -90,7 +90,7 @@ const REAL_SAVOIR: Record<
   "cour-allee-privee": {
     heading:
       "Goudronner une cour ou une allée de maison : les questions qui se posent avant le devis",
-    lead: "Une cour privée s'arrête rarement à la limite de la propriété : elle se raccorde à une route, traverse parfois un fossé, et dessert quelquefois plusieurs maisons. Ces trois points relèvent de textes précis, et ce sont eux qui décident du calendrier du chantier bien plus que la météo. Voici sept questions à trancher avant de signer, avec les textes applicables — les deux dernières portent sur les arbres qui bordent l'allée et sur la part de terrain que le plan local d'urbanisme peut interdire de goudronner.",
+    lead: "Une cour privée s'arrête rarement à la limite de la propriété : elle se raccorde à une route, traverse parfois un fossé, et dessert quelquefois plusieurs maisons. Ces trois points relèvent de textes précis, et ce sont eux qui décident du calendrier du chantier bien plus que la météo. Voici huit questions à trancher avant de signer, avec les textes applicables — les trois dernières portent sur les arbres qui bordent l'allée, sur la part de terrain que le plan local d'urbanisme peut interdire de goudronner, et sur les gaines à passer sous la cour avant l'enrobé.",
     updated: PAGE_UPDATED["/realisations/cour-allee-privee"],
     qa: [
       {
@@ -120,6 +120,10 @@ const REAL_SAVOIR: Record<
       {
         q: "Le plan local d'urbanisme peut-il limiter la surface goudronnée d'une cour ?",
         a: "Oui. Même quand aucune autorisation n'est à déposer, le règlement du plan local d'urbanisme (PLU) de la commune s'applique, et il peut réserver une part du terrain à des surfaces qui laissent passer l'eau. L'article L151-22 du code de l'urbanisme permet au règlement d'« imposer une part minimale de surfaces non imperméabilisées ou éco-aménageables, éventuellement pondérées en fonction de leur nature » ; selon l'article R151-43, cette part se calcule en proportion de l'unité foncière, c'est-à-dire de l'ensemble du terrain. La dispense d'autorisation n'est pas une dispense de règles : la fiche de justice.fr sur les terrasses de plain-pied, mise à jour le 20 novembre 2025, rappelle que « dans tous les cas, vous devez respecter les règles du PLU de votre commune », et qu'en secteur protégé (abords d'un monument historique, site patrimonial remarquable, site classé) une terrasse de plain-pied est soumise à déclaration préalable quelle que soit sa surface. Exemple concret dans le Jura : le règlement du PLU de Lons-le-Saunier, dans la version publiée par la ville (modification simplifiée n° 5 approuvée le 22 novembre 2021, relue le 4 décembre 2026), pose dans ses zones UB et UC que « toutes les surfaces doivent être perméables, sauf en cas d'incapacité technique ou pollution des sols à démontrer », recommande pour les espaces non végétalisés des « matériaux perméables type sable, graviers », et fixe une surface minimale d'espaces libres de 15 % de l'unité foncière en UB et de 30 % en UC, dont la moitié maintenue en pleine terre ; l'imperméabilisation n'y est admise sur les voiries d'accès que pour l'accessibilité des personnes à mobilité réduite, sur 1,40 m de large au plus. Toutes les communes n'ont pas de telles règles, et un règlement évolue : c'est celui de la zone où se trouve le terrain, consultable en mairie ou sur le Géoportail de l'urbanisme, qui fait foi. En pratique, avant de chiffrer un enrobé sur toute la surface d'une cour, ce règlement se lit à la visite ; s'il l'impose, on garde une bande de pleine terre ou une partie en matériau perméable, et le devis détaillé le dit noir sur blanc.",
+      },
+      {
+        q: "Faut-il passer des gaines sous la cour avant de la goudronner, et à quelle profondeur ?",
+        a: "Oui, dès qu'un câble devra un jour traverser la cour — portail motorisé, éclairage d'entrée, interphone, future borne de recharge. Au moment du décaissement, une gaine se pose dans une cour encore ouverte ; une fois l'enrobé compacté, il faut le scier, ouvrir une tranchée et reprendre le revêtement, avec un raccord qui restera visible. Pour la profondeur, la fiche technique « Conseils pose des câbles enterrés » du fabricant de câbles Prysmian (V4, janvier 2018), qui renvoie à l'article 529.5.2 de la norme NF C 15-100, indique qu'un câble se pose « au moins à 0,50 m » de la surface en terrain normal, profondeur « portée à 0,85 m à la traversée des voies accessibles aux voitures et sous les trottoirs », avec un grillage plastifié « à une hauteur minimale de 20 cm au-dessus du câble ». Une cour où l'on roule relève du second cas : c'est 0,85 m qu'il faut viser sous la partie carrossable, ce qui demande une tranchée propre à la gaine, à décider avant que la pelle n'arrive. Le diamètre du fourreau compte aussi : la fiche « Conseils pose des câbles sous fourreau » du même fabricant (V2, janvier 2018) demande un fourreau d'au moins 1,5 fois le diamètre du câble pour un seul câble et 2,5 fois pour trois câbles unipolaires, valeurs « au moins doublées » si le tracé n'est pas rectiligne : une gaine laissée vide « en attente », trop juste ou trop coudée, ne servira pas le jour venu. Le raccordement électrique reste l'affaire d'un électricien ; côté terrassement, ce qui se joue, c'est le tracé, la profondeur et l'emplacement des sorties, à repérer sur un plan ou par des photos avant le compactage. Ces passages se signalent donc à la visite, pour figurer dans le devis détaillé.",
       },
     ],
     sources: [
@@ -169,6 +173,16 @@ const REAL_SAVOIR: Record<
         label:
           "Règlement du PLU de Lons-le-Saunier, modification simplifiée n° 5 — articles UB 13 et UC 13 (ville de Lons-le-Saunier)",
         url: "https://lonslesaunier.fr/wp-content/uploads/2024/07/4-Reglement-suite-approbation-modif-5.pdf",
+      },
+      {
+        label:
+          "Prysmian, fiche technique n° B « Conseils pose des câbles enterrés » (V4, janvier 2018) — profondeurs NF C 15-100 § 529.5.2",
+        url: "https://fr.prysmian.com/sites/fr.prysmian.com/files/media/documents/FT_N-B_conseils_cables_enterres_Avril%202017_Janvier_2018.pdf",
+      },
+      {
+        label:
+          "Prysmian, fiche technique n° C « Conseils pose des câbles sous fourreau » (V2, janvier 2018) — diamètre du fourreau",
+        url: "https://fr.prysmian.com/sites/fr.prysmian.com/files/media/documents/FT_N-C_conseil_posecablesousfoureau_Janvier_2018.pdf",
       },
     ],
   },

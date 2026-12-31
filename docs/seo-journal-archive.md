@@ -6769,3 +6769,35 @@ goudronnage / terrassement Jura) + « Performances IA ».
 
 Pas d'accès Search Console. **À relever par Yanis** : « Performances » 28 j (enrobé /
 goudronnage / terrassement Jura) + « Performances IA ».
+
+
+## Archivé le 31/12/2026 (entrées du 30/11/2026)
+
+> ✅ **30/11/2026 (lundi) — Déploiement OK** (`0b988bd` : statut GitHub `success`). Prod =
+> dernier commit (16/16 en 200, valeurs = banc 29/11). Veille (voir Techniques : **core update
+> de novembre terminée le 24/11**). Chantier (**contenu**, après un jour technique) :
+> **`/realisations/preparation-terrassement`** (lastmod 02/11, la plus ancienne) +1 Q/R
+> **« On tombe sur un trou ou une cavité en terrassant : que faut-il faire ? »** — art. L563-6
+> C. env. (informer le maire, qui transmet au préfet et au département ; cité via les plaquettes
+> DDTM Manche / FAQ Grand Arras, Légifrance refusé au fetch), SDES « Chiffres clés des risques
+> naturels » 2023 (173 800 cavités, Jura cité parmi les zones calcaires), **donnée propre :
+> API Géorisques relevée le 30/11 — 5 cavités naturelles à Cize (39153), 4 à Champagnole
+> (39097, dont 2 carrières), 134 dans 10 km du 40 av. Etienne Lamy**, INERIS NaTech n° 9 (juin
+> 2026 : fontis < 1 m à > 10 m). Rien affirmé sur une pratique d'HCE. **Écarté** : Q/R DT-DICT
+> (déjà sur `/services/preparation-terrain`). Lead « six » → « sept », +4 sources,
+> `PAGE_UPDATED` + `llms.txt` 30/11. Banc local : 11 124 → **13 779 car.**, FAQ 7/7, sitemap
+> lastmod 2026-11-30. Build OK, `check:fige` OK. Archive : état + positions du 30/10.
+> ✅ Vérifié en prod (`9406ef8`, `success`) : 13 756 car. (banc 13 779 : écart = bloc photos servi par la base en prod), FAQ 7/7, `llms.txt` 30/11, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 30/11/2026
+
+| Contrôle | 30/11/2026 | vs 29/11 |
+|---|---|---|
+| Déploiement `main` (`0b988bd`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 29/11 | = |
+| `/realisations/preparation-terrassement` | 11 124 → 13 779 au banc | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Core update finie le 24/11 → à partir du 01/12, Yanis peut
+relever** « Performances » (comparer 7 j après le 24/11 vs 7 j avant le 10/11 : enrobé /
+goudronnage / terrassement Jura) + « Performances IA ».

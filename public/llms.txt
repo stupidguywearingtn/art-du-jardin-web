@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 29 décembre 2026
+Dernière mise à jour : 31 décembre 2026
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -248,6 +248,20 @@ les personnes à mobilité réduite, 1,40 m de large au plus. Le règlement de l
 Sources : https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/fiche_plu_pleine_terre_vfinale.pdf ·
 https://www.justice.fr/fiche/autorisation-urbanisme-faut-deposer-faire-terrasse ·
 https://lonslesaunier.fr/wp-content/uploads/2024/07/4-Reglement-suite-approbation-modif-5.pdf
+Page : https://www.hcetp.com/realisations/cour-allee-privee
+
+### Faut-il passer des gaines sous la cour avant de la goudronner, et à quelle profondeur ?
+Oui, dès qu'un câble devra traverser la cour (portail motorisé, éclairage, interphone, future
+borne) : la gaine se pose au décaissement ; après l'enrobé, il faut scier, ouvrir une tranchée
+et reprendre le revêtement. Profondeur (fiche Prysmian « Conseils pose des câbles enterrés »,
+V4, 01/2018, renvoi NF C 15-100 § 529.5.2) : « au moins à 0,50 m » en terrain normal, « portée
+à 0,85 m à la traversée des voies accessibles aux voitures et sous les trottoirs », grillage
+plastifié au moins 20 cm au-dessus du câble. Fourreau (fiche Prysmian « sous fourreau », V2,
+01/2018) : au moins 1,5 × le diamètre du câble pour un câble, 2,5 × pour trois unipolaires,
+valeurs au moins doublées si le tracé n'est pas rectiligne. Le raccordement reste l'affaire d'un
+électricien ; tracé, profondeur et sorties se décident à la visite, avant le devis détaillé.
+Sources : https://fr.prysmian.com/sites/fr.prysmian.com/files/media/documents/FT_N-B_conseils_cables_enterres_Avril%202017_Janvier_2018.pdf ·
+https://fr.prysmian.com/sites/fr.prysmian.com/files/media/documents/FT_N-C_conseil_posecablesousfoureau_Janvier_2018.pdf
 Page : https://www.hcetp.com/realisations/cour-allee-privee
 
 ### Quelle pente faut-il pour qu'une cour en enrobé évacue l'eau ?

@@ -8,6 +8,22 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **31/12/2026 — Déploiement OK** (`f3a9845` : `success`). Prod = dernier commit (pages
+> clés en 200, `llms.txt` = dépôt). Chantier (**contenu**, après un jour technique) :
+> **`/realisations/cour-allee-privee`** (lastmod 04/12, la plus ancienne) +1 Q/R **« Faut-il
+> passer des gaines sous la cour avant de la goudronner, et à quelle profondeur ? »** (en
+> dernier). Angle absent du site (grep : « gaine » / « fourreau » seulement pour les réseaux
+> publics Enedis sur `preparation-terrain`). Sources lues : fiches techniques Prysmian n° B (V4,
+> 01/2018 : 0,50 m en terrain normal, 0,85 m sous voies accessibles aux voitures, grillage ≥ 20 cm
+> au-dessus, renvoi NF C 15-100 § 529.5.2) et n° C (V2, 01/2018 : fourreau ≥ 1,5 × Ø câble, 2,5 ×
+> pour 3 unipolaires, doublé si non rectiligne). Rien affirmé sur une pratique d'HCE ; raccordement
+> renvoyé à l'électricien. FAQ 7 → 8, lead « huit », +2 sources, lastmod + `llms.txt` 31/12.
+> Build OK, `check:fige` OK. Archive : état + positions du 30/11.
+> ⚠️ **Constat nouveau** : le runner reçoit par intermittence un **403 `x-vercel-mitigated:
+> challenge`** (≈ 1 requête sur 4-5, toutes UA confondues, y compris une UA Googlebot non
+> vérifiée). Probablement la protection anti-bot de Vercel sur une IP de datacenter ; les vrais
+> robots vérifiés (Googlebot, GPTBot…) sont en principe exemptés. Voir Hypothèses.
+
 > ✅ **30/12/2026 — Déploiement OK** (`d26bfc9` : `success`). Prod = dernier commit (16/16 en 200,
 > 1 H1 partout, JSON-LD 4/4 valides, `llms.txt` = dépôt). Chantier (**technique**, après un jour
 > contenu) : **poids des photos de l'accueil** (9 `<img>` = 3,41 Mo ; 6 fichiers > 300 Ko, dont
@@ -407,22 +423,6 @@ et à compléter en fin de run.
 > Build OK, `check:fige` OK. Archive : état + positions du 31/10.
 > ✅ Vérifié en prod (`f963c87`, `success`) : `<img>` 49/17/26/10 (inchangé), TTFB 0,24-0,98 s (médiane ~0,48 s, contre ~0,85 s avant). Pas d'IndexNow (texte inchangé).
 
-> ✅ **30/11/2026 (lundi) — Déploiement OK** (`0b988bd` : statut GitHub `success`). Prod =
-> dernier commit (16/16 en 200, valeurs = banc 29/11). Veille (voir Techniques : **core update
-> de novembre terminée le 24/11**). Chantier (**contenu**, après un jour technique) :
-> **`/realisations/preparation-terrassement`** (lastmod 02/11, la plus ancienne) +1 Q/R
-> **« On tombe sur un trou ou une cavité en terrassant : que faut-il faire ? »** — art. L563-6
-> C. env. (informer le maire, qui transmet au préfet et au département ; cité via les plaquettes
-> DDTM Manche / FAQ Grand Arras, Légifrance refusé au fetch), SDES « Chiffres clés des risques
-> naturels » 2023 (173 800 cavités, Jura cité parmi les zones calcaires), **donnée propre :
-> API Géorisques relevée le 30/11 — 5 cavités naturelles à Cize (39153), 4 à Champagnole
-> (39097, dont 2 carrières), 134 dans 10 km du 40 av. Etienne Lamy**, INERIS NaTech n° 9 (juin
-> 2026 : fontis < 1 m à > 10 m). Rien affirmé sur une pratique d'HCE. **Écarté** : Q/R DT-DICT
-> (déjà sur `/services/preparation-terrain`). Lead « six » → « sept », +4 sources,
-> `PAGE_UPDATED` + `llms.txt` 30/11. Banc local : 11 124 → **13 779 car.**, FAQ 7/7, sitemap
-> lastmod 2026-11-30. Build OK, `check:fige` OK. Archive : état + positions du 30/10.
-> ✅ Vérifié en prod (`9406ef8`, `success`) : 13 756 car. (banc 13 779 : écart = bloc photos servi par la base en prod), FAQ 7/7, `llms.txt` 30/11, IndexNow 16 URLs → 200.
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -589,6 +589,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 31/12/2026
+
+| Contrôle | 31/12/2026 | vs 30/12 |
+|---|---|---|
+| Déploiement `main` (`f3a9845`) | **`success`** (Vercel) | = |
+| Prod | pages clés en 200 (403 challenge intermittent au runner, voir état), `llms.txt` = dépôt | 🆕 403 |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis** : Performances, 7 j après le 18/12 contre 7 j avant le 02/12.
 
 ### Positions mesurées — 30/12/2026
 
@@ -906,20 +916,12 @@ Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 
 Pas d'accès Search Console. **Yanis, dès aujourd'hui** : « Performances » 7 j après le 24/11 vs
 7 j avant le 10/11 (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
 
-### Positions mesurées — 30/11/2026
-
-| Contrôle | 30/11/2026 | vs 29/11 |
-|---|---|---|
-| Déploiement `main` (`0b988bd`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 29/11 | = |
-| `/realisations/preparation-terrassement` | 11 124 → 13 779 au banc | 🆕 |
-| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
-
-Pas d'accès Search Console. **Core update finie le 24/11 → à partir du 01/12, Yanis peut
-relever** « Performances » (comparer 7 j après le 24/11 vs 7 j avant le 10/11 : enrobé /
-goudronnage / terrassement Jura) + « Performances IA ».
-
 ## Chantiers faits
+
+### 31/12/2026 — `/realisations/cour-allee-privee` : Q/R gaines sous la cour avant l'enrobé (0,85 m, NF C 15-100)
+Sources : fiches Prysmian n° B et n° C (fr.prysmian.com). Contrôle prod : `curl -s
+https://www.hcetp.com/realisations/cour-allee-privee | grep -c "passer des gaines"` ≥ 1, lastmod 2026-12-31.
+Ne pas refaire une Q/R couleurs de réseaux ni DT-DICT (déjà ailleurs).
 
 ### 30/12/2026 — Photos de l'accueil allégées en place (8 fichiers, −53 %)
 Pas de script ajouté (one-shot sharp : resize largeur, mozjpeg/webp q68-80, sans EXIF). Originaux
@@ -1099,6 +1101,12 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+> 🆕 **MISE À JOUR DU 31/12/2026 — prime sur tout ce qui suit.**
+> ✅ Q/R gaines sous la cour sur `cour-allee-privee` (à vérifier en prod, puis IndexNow).
+> 1. Technique demain (une seule chose). Contenu suivant : la plus ancienne = `chantier-en-cours` (07/12).
+> 2. Lundi 04/01 : veille (étape 6). Ralentisseurs : attendre le nouveau décret.
+> 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 4. Yanis : Search Console (positions + rapport IA par page + **Statistiques sur l'exploration** : pas de hausse de 403) ; GBP ; compteurs carte.
 > 🆕 **MISE À JOUR DU 30/12/2026 — prime sur tout ce qui suit.**
 > ✅ Photos de l'accueil allégées (à vérifier en prod : tailles servies, puis IndexNow inutile — texte inchangé).
 > 1. Contenu demain : la plus ancienne = `/realisations/cour-allee-privee` (04/12).
@@ -2522,6 +2530,14 @@ de suite.**
 ---
 
 ## Hypothèses à vérifier
+
+### 31/12/2026 — 403 « challenge » Vercel intermittent sur le runner
+`x-vercel-mitigated: challenge`, `retry-after: 30`, ≈ 1 requête sur 4-5 depuis le runner (cloud),
+quelle que soit l'UA. Hypothèse : protection anti-bot/DDoS automatique de Vercel sur une IP de
+datacenter, sans effet sur les robots vérifiés. **Non touché** (pare-feu = configuration de
+déploiement). À vérifier par Yanis : Vercel › Firewall (Attack Challenge Mode / Bot Protection
+désactivés ou robots IA vérifiés autorisés) et Search Console › Statistiques sur l'exploration
+(part de réponses 403). Dans les runs : un 403 isolé se relance avant d'être noté comme panne.
 
 ### 01/12/2026 — Fonctions servies depuis `iad1` (Washington), aucune mise en cache CDN
 `x-vercel-id: …::iad1::…` sur toutes les pages, `cache-control: public, max-age=0,

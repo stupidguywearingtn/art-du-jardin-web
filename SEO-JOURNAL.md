@@ -19,6 +19,7 @@ et à compléter en fin de run.
 > ⚠️ **403 challenge plus fréquent** : 7 pages sur 16 + 5 liens en 403 lors d'un audit en rafale
 > (≈ 40 %, contre 1/4-5 le 31/12). Lecture du pare-feu via l'intégration Vercel **refusée**
 > (« Seawall Config not found », accès pare-feu non accordé à la connexion). Voir Hypothèses.
+> ✅ Vérifié en prod (`86e736d`, `success`) : 2 nouveaux `<title>` servis ; IndexNow 16 URLs → 200.
 
 > ✅ **31/12/2026 — Déploiement OK** (`f3a9845` : `success`). Prod = dernier commit (pages
 > clés en 200, `llms.txt` = dépôt). Chantier (**contenu**, après un jour technique) :
@@ -1103,7 +1104,7 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
 > 🆕 **MISE À JOUR DU 01/01/2027 — prime sur tout ce qui suit.**
-> ✅ Titres trop longs (2 pages) raccourcis (à vérifier en prod, puis IndexNow 2 URLs).
+> ✅ Titres trop longs (2 pages) raccourcis (vérifiés en prod, IndexNow fait).
 > 1. Contenu demain : la plus ancienne = `/realisations/chantier-en-cours` (07/12).
 > 2. Lundi 04/01 : veille (étape 6). Ralentisseurs : attendre le nouveau décret.
 > 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.

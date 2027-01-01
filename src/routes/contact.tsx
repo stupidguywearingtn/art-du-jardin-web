@@ -33,7 +33,7 @@ import { PAGE_UPDATED } from "@/lib/lastmod";
 
 const URL_CONTACT = "https://www.hcetp.com/contact";
 
-const TITRE = "Contact HCE — enrobé et travaux publics à Cize (Jura) · 03 84 52 61 48";
+const TITRE = "Contact HCE — enrobé à Cize (Jura) · 03 84 52 61 48";
 const DESCRIPTION =
   "Coordonnées officielles de HCE : 40 avenue Etienne Lamy, 39300 Cize (Jura), 03 84 52 61 48, horaires, accès et préparation d'une demande de devis.";
 

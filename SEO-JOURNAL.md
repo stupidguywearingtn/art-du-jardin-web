@@ -8,6 +8,18 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **01/01/2027 — Déploiement OK** (`6c0b6c6` : `success`). Prod = dernier commit (pages
+> clés en 200, `llms.txt` = dépôt). Chantier (**technique**, après un jour contenu) : **2 balises
+> `<title>` trop longues** (Google coupe vers ~600 px ; mesure canvas Arial 20 px) :
+> `/arnaque-goudronnage` 74 car. / 679 px → « Arnaque au goudronnage : les signes d'alerte — Jura
+> & Ain » (57 / 526 px) ; `/contact` 70 / 643 px (le téléphone était coupé) → « Contact HCE — enrobé
+> à Cize (Jura) · 03 84 52 61 48 » (51 / 481 px). `og:title` suit (même constante). Les 14 autres
+> titres ≤ 58 car. / ≤ 541 px : inchangés. Texte de page inchangé → pas de lastmod ni `llms.txt`.
+> Build OK, `check:fige` OK. Archive : état + positions du 01/12.
+> ⚠️ **403 challenge plus fréquent** : 7 pages sur 16 + 5 liens en 403 lors d'un audit en rafale
+> (≈ 40 %, contre 1/4-5 le 31/12). Lecture du pare-feu via l'intégration Vercel **refusée**
+> (« Seawall Config not found », accès pare-feu non accordé à la connexion). Voir Hypothèses.
+
 > ✅ **31/12/2026 — Déploiement OK** (`f3a9845` : `success`). Prod = dernier commit (pages
 > clés en 200, `llms.txt` = dépôt). Chantier (**contenu**, après un jour technique) :
 > **`/realisations/cour-allee-privee`** (lastmod 04/12, la plus ancienne) +1 Q/R **« Faut-il
@@ -409,20 +421,6 @@ et à compléter en fin de run.
 > connu). Archive : positions du 01/11.
 > ✅ Vérifié en prod (`4f81a2f`, `success`) : 14 107 car. (banc 14 130 : écart = bloc photos servi par la base), FAQ 8/8, lastmod 2026-12-02, `llms.txt` 02/12, IndexNow 16 URLs → 200.
 
-> ✅ **01/12/2026 — Déploiement OK** (`bd0b6ab` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = banc 30/11 ; `preparation-terrassement` 13 756 ; `<img>`
-> servies 49/17/26/10). Chantier (**technique**, après un jour contenu) : **TTFB des
-> `/realisations/*`** — mesuré 0,55-1,48 s (3 essais × 4 dossiers) contre 0,19-0,46 s sur
-> `/services/enrobe-a-chaud`. `fetchServedPhotosBySlug` (`useGallery.tsx`) passe de **2 requêtes
-> en série à 1 requête jointe** (`gallery_photos` + `gallery_categories!inner(slug,active)`,
-> filtre sur le slug, clé étrangère `gallery_photos_category_id_fkey` présente dans `types.ts` et
-> les migrations). Si la jointure renvoie une erreur → **repli sur l'ancien chemin en 2 requêtes**
-> (jamais pire qu'avant). Aucun changement Supabase, dépendances ni texte (pas de lastmod /
-> `llms.txt`). Requête non testable au banc (base injoignable hors Vercel) → à vérifier en prod.
-> **Constat** : fonction servie depuis **`iad1` (Washington)** (`x-vercel-id`), pages en
-> `max-age=0, must-revalidate`, `x-vercel-cache: MISS` → voir Hypothèses (région, cache CDN).
-> Build OK, `check:fige` OK. Archive : état + positions du 31/10.
-> ✅ Vérifié en prod (`f963c87`, `success`) : `<img>` 49/17/26/10 (inchangé), TTFB 0,24-0,98 s (médiane ~0,48 s, contre ~0,85 s avant). Pas d'IndexNow (texte inchangé).
 
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
@@ -590,6 +588,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 01/01/2027
+
+| Contrôle | 01/01/2027 | vs 31/12 |
+|---|---|---|
+| Déploiement `main` (`6c0b6c6`) | **`success`** (Vercel) | = |
+| Prod | pages clés en 200 au 1er passage ; audit en rafale : 403 challenge ≈ 40 % | ⚠️ hausse |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis** : Performances, 7 j après le 18/12 contre 7 j avant le 02/12 ; Statistiques sur l'exploration (part de 403).
 
 ### Positions mesurées — 31/12/2026
 
@@ -905,19 +913,11 @@ Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 
 Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 vs 7 j avant le
 10/11 (enrobé / goudronnage / terrassement / réfection parking Jura) + « Performances IA ».
 
-### Positions mesurées — 01/12/2026
-
-| Contrôle | 01/12/2026 | vs 30/11 |
-|---|---|---|
-| Déploiement `main` (`bd0b6ab`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 30/11 | = |
-| TTFB `/realisations/*` (curl, 3 essais) | 0,55-1,48 s (`/services/enrobe-a-chaud` 0,19-0,46 s) | 🆕 base de comparaison |
-| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
-
-Pas d'accès Search Console. **Yanis, dès aujourd'hui** : « Performances » 7 j après le 24/11 vs
-7 j avant le 10/11 (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
-
 ## Chantiers faits
+
+### 01/01/2027 — `<title>` de `/arnaque-goudronnage` et `/contact` ramenés sous 600 px
+Constantes `TITRE` (title + og:title). Contrôle prod : `curl -s https://www.hcetp.com/contact | grep -o '<title>[^<]*'`
+= « Contact HCE — enrobé à Cize (Jura) · 03 84 52 61 48 ». Les 16 titres sont désormais ≤ 58 car.
 
 ### 31/12/2026 — `/realisations/cour-allee-privee` : Q/R gaines sous la cour avant l'enrobé (0,85 m, NF C 15-100)
 Sources : fiches Prysmian n° B et n° C (fr.prysmian.com). Contrôle prod : `curl -s
@@ -1102,6 +1102,12 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+> 🆕 **MISE À JOUR DU 01/01/2027 — prime sur tout ce qui suit.**
+> ✅ Titres trop longs (2 pages) raccourcis (à vérifier en prod, puis IndexNow 2 URLs).
+> 1. Contenu demain : la plus ancienne = `/realisations/chantier-en-cours` (07/12).
+> 2. Lundi 04/01 : veille (étape 6). Ralentisseurs : attendre le nouveau décret.
+> 3. Janvier-février 2027 : relire la Q/R MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 4. Yanis : **403 challenge Vercel en hausse** (Firewall › Bot Protection / Attack Challenge Mode ; autoriser les robots vérifiés) ; Search Console ; GBP ; compteurs carte.
 > 🆕 **MISE À JOUR DU 31/12/2026 — prime sur tout ce qui suit.**
 > ✅ Q/R gaines sous la cour sur `cour-allee-privee` (vérifiée en prod, IndexNow fait).
 > 1. Technique demain (une seule chose). Contenu suivant : la plus ancienne = `chantier-en-cours` (07/12).
@@ -2531,6 +2537,13 @@ de suite.**
 ---
 
 ## Hypothèses à vérifier
+
+### 01/01/2027 — 403 challenge : fréquence en hausse, pare-feu illisible d'ici
+Audit en rafale (16 pages + ~40 liens, requêtes en série) : ≈ 40 % de 403 `challenge`. L'intégration
+Vercel répond « Seawall Config not found » sur la config pare-feu et l'état d'attaque : accès non
+accordé (ou aucune règle personnalisée = pare-feu par défaut). **Yanis** : Vercel › Firewall, regarder
+si une règle / Attack Challenge Mode est active et si les robots vérifiés passent ; reconnecter
+l'intégration Vercel avec l'accès pare-feu pour que la routine puisse le lire.
 
 ### 31/12/2026 — 403 « challenge » Vercel intermittent sur le runner
 `x-vercel-mitigated: challenge`, `retry-after: 30`, ≈ 1 requête sur 4-5 depuis le runner (cloud),

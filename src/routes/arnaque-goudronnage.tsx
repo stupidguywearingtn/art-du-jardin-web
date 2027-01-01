@@ -44,7 +44,7 @@ import { PAGE_UPDATED } from "@/lib/lastmod";
 
 const URL_PAGE = "https://www.hcetp.com/arnaque-goudronnage";
 
-const TITRE = "Arnaque au goudronnage : les signes qui doivent alerter — Jura & Ain | HCE";
+const TITRE = "Arnaque au goudronnage : les signes d'alerte — Jura & Ain";
 const DESCRIPTION =
   "Arnaque au goudronnage (« il nous reste de l'enrobé ») : les signes, vérifier l'entreprise (SIRET, décennale) et que faire si vous avez déjà payé.";
 

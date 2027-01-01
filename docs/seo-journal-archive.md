@@ -6801,3 +6801,32 @@ goudronnage / terrassement Jura) + « Performances IA ».
 Pas d'accès Search Console. **Core update finie le 24/11 → à partir du 01/12, Yanis peut
 relever** « Performances » (comparer 7 j après le 24/11 vs 7 j avant le 10/11 : enrobé /
 goudronnage / terrassement Jura) + « Performances IA ».
+
+## Archivé le 01/01/2027
+
+> ✅ **01/12/2026 — Déploiement OK** (`bd0b6ab` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = banc 30/11 ; `preparation-terrassement` 13 756 ; `<img>`
+> servies 49/17/26/10). Chantier (**technique**, après un jour contenu) : **TTFB des
+> `/realisations/*`** — mesuré 0,55-1,48 s (3 essais × 4 dossiers) contre 0,19-0,46 s sur
+> `/services/enrobe-a-chaud`. `fetchServedPhotosBySlug` (`useGallery.tsx`) passe de **2 requêtes
+> en série à 1 requête jointe** (`gallery_photos` + `gallery_categories!inner(slug,active)`,
+> filtre sur le slug, clé étrangère `gallery_photos_category_id_fkey` présente dans `types.ts` et
+> les migrations). Si la jointure renvoie une erreur → **repli sur l'ancien chemin en 2 requêtes**
+> (jamais pire qu'avant). Aucun changement Supabase, dépendances ni texte (pas de lastmod /
+> `llms.txt`). Requête non testable au banc (base injoignable hors Vercel) → à vérifier en prod.
+> **Constat** : fonction servie depuis **`iad1` (Washington)** (`x-vercel-id`), pages en
+> `max-age=0, must-revalidate`, `x-vercel-cache: MISS` → voir Hypothèses (région, cache CDN).
+> Build OK, `check:fige` OK. Archive : état + positions du 31/10.
+> ✅ Vérifié en prod (`f963c87`, `success`) : `<img>` 49/17/26/10 (inchangé), TTFB 0,24-0,98 s (médiane ~0,48 s, contre ~0,85 s avant). Pas d'IndexNow (texte inchangé).
+
+### Positions mesurées — 01/12/2026
+
+| Contrôle | 01/12/2026 | vs 30/11 |
+|---|---|---|
+| Déploiement `main` (`bd0b6ab`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = banc 30/11 | = |
+| TTFB `/realisations/*` (curl, 3 essais) | 0,55-1,48 s (`/services/enrobe-a-chaud` 0,19-0,46 s) | 🆕 base de comparaison |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis, dès aujourd'hui** : « Performances » 7 j après le 24/11 vs
+7 j avant le 10/11 (enrobé / goudronnage / terrassement Jura) + « Performances IA ».

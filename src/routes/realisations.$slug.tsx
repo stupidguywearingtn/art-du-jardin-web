@@ -393,7 +393,7 @@ const REAL_SAVOIR: Record<
   "chantier-en-cours": {
     heading:
       "Le jour de la pose d'enrobé : les questions qu'on se pose quand l'équipe est devant chez soi",
-    lead: "Ce dossier est consacré à HCE au travail, pendant la pose. C'est le moment où un client découvre un chantier qu'il n'avait vu que sur un devis : une équipe qui ne s'arrête pas, une odeur de bitume, une cour qu'on ne peut pas utiliser tout de suite, puis, une fois la cour finie, une ligne visible entre deux bandes. Voici sept questions qui reviennent ce jour-là, avec les sources publiques qui y répondent.",
+    lead: "Ce dossier est consacré à HCE au travail, pendant la pose. C'est le moment où un client découvre un chantier qu'il n'avait vu que sur un devis : une équipe qui ne s'arrête pas, une odeur de bitume, une cour qu'on ne peut pas utiliser tout de suite, puis, une fois la cour finie, une ligne visible entre deux bandes. Voici huit questions qui reviennent ce jour-là, avec les sources publiques qui y répondent.",
     updated: PAGE_UPDATED["/realisations/chantier-en-cours"],
     qa: [
       {
@@ -411,6 +411,10 @@ const REAL_SAVOIR: Record<
       {
         q: "Que faut-il prévoir chez soi avant le jour de la pose ?",
         a: "Libérer la surface à enrober et l'accès des camions, et organiser l'usage de la cour pour les heures qui suivent. Concrètement : sortir les véhicules de l'emprise et les garer là où ils pourront repartir sans traverser l'enrobé neuf ; dégager l'entrée pour que les camions de livraison et le rouleau passent sans manœuvre hasardeuse ; prévenir les voisins quand l'accès est partagé, puisque le passage sera fermé pendant la pose — et, s'il s'agit d'un chemin grevé d'une servitude, savoir qui l'a commandé et qui le paie (voir le dossier « Cour et allée privée »). Les points propres à votre terrain — hauteur sous un portail, branche basse, regard à rehausser, seuil de garage à raccorder — se repèrent à la visite qui précède le devis, pas le matin de la pose : c'est à ce moment qu'ils se chiffrent et s'intègrent au planning.",
+      },
+      {
+        q: "Que se passe-t-il s'il se met à pleuvoir le jour de la pose de l'enrobé ?",
+        a: "Une averse courte suspend la pose, une pluie continue l'arrête : un enrobé à chaud ne se pose ni sous la pluie, ni sur un support détrempé, et un report décidé ce matin-là est une précaution normale, pas un contretemps. Le cahier des clauses techniques des voiries du département des Yvelines (livre 6, janvier 2012, art. 6-2-B.4) l'écrit sans détour : une « pluie violente mais de courte durée » entraîne un « arrêt momentané », une « pluie continue » un « arrêt total », et la pose s'arrête aussi sur un « support mouillé ne permettant pas la bonne mise en œuvre de la couche d'accrochage », sous 5 °C de température ambiante, ou par un vent de plus de 30 km/h quand il fait moins de 10 °C. Le Guide technique sur la mise en place des enrobés bitumineux du ministère des Transports du Québec (édition 2009) demande de son côté une surface « propre et non détrempée », et juge que le risque est le plus faible quand on travaille « par temps sec lorsque la température ambiante est supérieure à 10 °C ». La raison rejoint les deux premières questions de cette page : l'eau empêche la couche d'accrochage de coller, et elle refroidit l'enrobé, ce qui raccourcit encore la fenêtre de compactage. L'enrobé déjà fabriqué ne peut pas non plus attendre que l'averse passe aussi longtemps qu'on veut : le même cahier des Yvelines (art. 6-2-A.5) limite son séjour dans les camions bâchés, transport et attente compris, à moins de 2 heures, ou 4 heures en bennes isolées. Ce que cela change pour vous : une date de pose reste dépendante de la météo du jour, et un report par temps de pluie protège la tenue de votre cour ; une équipe qui tiendrait à poser sous une pluie battante mérite au contraire qu'on lui pose la question.",
       },
       {
         q: "Quand peut-on marcher et rouler sur une cour en enrobé neuve ?",
@@ -463,7 +467,7 @@ const REAL_SAVOIR: Record<
       },
       {
         label:
-          "CCTP Voiries, livre 6 « Matériaux traités aux liants hydrocarbonés à chaud », janvier 2012 — département des Yvelines (art. 6-2-A.4 et 6-3.2.3.2), copie archivée (document retiré du site du département)",
+          "CCTP Voiries, livre 6 « Matériaux traités aux liants hydrocarbonés à chaud », janvier 2012 — département des Yvelines (art. 6-2-A.4, 6-2-A.5, 6-2-B.4 et 6-3.2.3.2), copie archivée (document retiré du site du département)",
         url: "https://web.archive.org/web/20240515084845/https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf",
       },
       {

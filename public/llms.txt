@@ -5,7 +5,7 @@
 > dans le Jura et l'Ain. Entreprise créée en 2012, 14 années d'expérience, plus de
 > 1000 chantiers livrés, garantie décennale.
 
-Dernière mise à jour : 31 décembre 2026
+Dernière mise à jour : 2 janvier 2027
 Site officiel : https://www.hcetp.com
 
 ## L'entreprise en bref
@@ -733,6 +733,20 @@ C'est une moyenne (seul un carottage mesure l'épaisseur en un point) ; 3 cm au 
 Sources : https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/chaussees/Documents/guide-tech-enrobes-bitumineux.pdf ·
 https://web.archive.org/web/20240515084845/https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf ·
 https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/bulletin-technique-dglc/Documents/2004/04-01.pdf
+Page : https://www.hcetp.com/realisations/chantier-en-cours
+
+### Que se passe-t-il s'il se met à pleuvoir le jour de la pose de l'enrobé ?
+Une averse courte suspend la pose, une pluie continue l'arrête : un enrobé à chaud ne se pose
+ni sous la pluie ni sur un support détrempé. CCTP voiries des Yvelines (livre 6, janvier 2012,
+art. 6-2-B.4) : « pluie violente mais de courte durée » = arrêt momentané, « pluie continue » =
+arrêt total ; arrêt aussi sur support mouillé empêchant la couche d'accrochage, sous 5 °C
+ambiant, ou vent > 30 km/h sous 10 °C. Guide technique 2009 du ministère des Transports du
+Québec : surface « propre et non détrempée », risque le plus faible par temps sec au-dessus de
+10 °C. L'eau empêche l'accrochage et refroidit l'enrobé (fenêtre de compactage plus courte).
+Séjour de l'enrobé en camion bâché, attente comprise : moins de 2 h, 4 h en benne isolée
+(Yvelines, art. 6-2-A.5). Un report par temps de pluie est une précaution normale.
+Sources : https://web.archive.org/web/20240515084845/https://www.yvelines.fr/wp-content/uploads/2012/01/CCTP-LIVRE-6-2011-Visualisation1.pdf ·
+https://www.transports.gouv.qc.ca/fr/entreprises-partenaires/entreprises-reseaux-routier/chaussees/Documents/guide-tech-enrobes-bitumineux.pdf
 Page : https://www.hcetp.com/realisations/chantier-en-cours
 
 ## Pages

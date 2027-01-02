@@ -8,6 +8,19 @@ et à compléter en fin de run.
 
 ## État des lieux
 
+> ✅ **02/01/2027 — Déploiement OK** (`6784482` : `success`). Prod = dernier commit (pages
+> clés en 200, nouveaux `<title>` servis, `llms.txt` = dépôt ; pas de 403 sur 5 requêtes espacées
+> de 1 s). Chantier (**contenu**, après un jour technique) : **`/realisations/chantier-en-cours`**
+> (lastmod 07/12, la plus ancienne) +1 Q/R **« Que se passe-t-il s'il se met à pleuvoir le jour
+> de la pose de l'enrobé ? »** (5e, avant « marcher et rouler »). Angle absent du site (la pluie
+> n'y était traitée que pour l'écoulement ; la saison l'est sur `enrobe-a-chaud`). Sources lues,
+> **déjà citées sur la page** : CCTP Yvelines livre 6 (art. 6-2-B.4 : averse = arrêt momentané,
+> pluie continue = arrêt total, support mouillé, < 5 °C, vent > 30 km/h sous 10 °C ; art. 6-2-A.5 :
+> séjour en camion < 2 h, 4 h benne isolée) ; guide MTQ 2009 (§ 3.5 surface « non détrempée »,
+> § 8.2 temps sec > 10 °C). Rien affirmé sur une pratique d'HCE. FAQ 7 → 8, lead « huit »,
+> libellé source Yvelines complété, lastmod + `llms.txt` 02/01. Build OK, `check:fige` OK.
+> Archive : état + positions du 02/12.
+
 > ✅ **01/01/2027 — Déploiement OK** (`6c0b6c6` : `success`). Prod = dernier commit (pages
 > clés en 200, `llms.txt` = dépôt). Chantier (**technique**, après un jour contenu) : **2 balises
 > `<title>` trop longues** (Google coupe vers ~600 px ; mesure canvas Arial 20 px) :
@@ -404,25 +417,6 @@ et à compléter en fin de run.
 > fichiers, `check:fige` OK. Archive : état + positions du 02/11.
 > ✅ Vérifié en prod (`417c70e`, `success`) : 49/17/26/10 `<img>` servies, toutes en wsrv, 0 non-200 ; poids **61 → 7,0 Mo**, 21 → 2,4, 33 → 3,9, 11 → 1,5 Mo ; Playwright `parking` : 17/17 affichées, 0 repli, 0 erreur console.
 
-> ✅ **02/12/2026 — Déploiement OK** (`b28f9bf` : statut GitHub `success`). Prod = dernier
-> commit (16/16 en 200, valeurs = 01/12). Chantier (**contenu**, après un jour technique) :
-> **`/realisations/parking-voirie-pro`** (lastmod 04/11) +1 Q/R **« Comment se tracent les
-> places d'un parking en enrobé, et quand peut-on les marquer ? »** — IISR 7e partie (version
-> consolidée au 4 avril 2025, PDF Cerema relu le 02/12) : blanc = couleur des marquages
-> (art. 113-1), limites de places en lignes blanches continues de 2u (art. 118-2), u = 7,5 / 6 /
-> 5 cm selon la route, jaune = interdictions, bleu possible en zone bleue, pictogramme place
-> adaptée 0,50 × 0,60 / 0,25 × 0,30 / 1 × 1,2 m ; arrêté du 20/04/2017 art. 3 II 2° (marquage
-> au sol + signalisation verticale, texte intégral préfecture Drôme) ; fiche d'application d'un
-> enduit à froid (Vinci Construction) : support 5-40 °C, HR < 80 %, voile préalable « sur support
-> neuf » contre les remontées grasses. **Rien affirmé sur une pratique d'HCE** (le site ne propose
-> pas de marquage : renvoi au devis détaillé). **Écarté** : dimensions des places NF P91-100
-> (norme payante, sources secondaires seulement). Lead « sept » → « huit », +3 sources,
-> `PAGE_UPDATED` + `llms.txt` 02/12. Banc local : 11 644 → **14 130 car.**, FAQ 8/8. Build OK,
-> `check:fige` OK, `verif-lastmod` : seul écart = `/` sans date visible (décision client 22/10,
-> connu). Archive : positions du 01/11.
-> ✅ Vérifié en prod (`4f81a2f`, `success`) : 14 107 car. (banc 14 130 : écart = bloc photos servi par la base), FAQ 8/8, lastmod 2026-12-02, `llms.txt` 02/12, IndexNow 16 URLs → 200.
-
-
 > ⚠️ **Tout ce qui est écrit plus bas dans ce journal avant le 01/10/2026 nomme
 > l'ANCIEN domaine `hcebtp.com`.** Ces mentions sont des relevés datés, elles
 > n'ont pas été réécrites — **les lire comme de l'histoire, pas comme l'état
@@ -589,6 +583,16 @@ un extrait de SERP ne prouve pas ce que la page contient.
 > `verif.com` ont été jugées périmées **sur la seule foi d'extraits de recherche**
 > (403 au runner, contenu jamais lu). Leur statut « périmée » n'est donc pas
 > établi. Noté en chantier en attente.
+
+### Positions mesurées — 02/01/2027
+
+| Contrôle | 02/01/2027 | vs 01/01 |
+|---|---|---|
+| Déploiement `main` (`6784482`) | **`success`** (Vercel) | = |
+| Prod | pages clés en 200, `llms.txt` = dépôt, 0 × 403 sur 5 requêtes espacées | ✅ mieux |
+| `WebSearch` (US, indicatif), 7 requêtes | hcetp.com **absent des 7** ; fiche 118712 de HCE sur 3 (enrobé à chaud Jura, goudronnage cour Jura, terrassement Jura) ; « enrobé Ain » : liste 118712 seulement | = |
+
+Pas d'accès Search Console. **Yanis** : Performances, 7 j après le 18/12 contre 7 j avant le 02/12 ; Statistiques sur l'exploration (part de 403).
 
 ### Positions mesurées — 01/01/2027
 
@@ -902,19 +906,12 @@ Pas d'accès Search Console. **Yanis** : « Performances » requête « enrobé 
 Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 vs 7 j avant le
 10/11 + « Signaux Web essentiels » mobile (LCP des `/realisations/*` avant/après ce run).
 
-### Positions mesurées — 02/12/2026
-
-| Contrôle | 02/12/2026 | vs 01/12 |
-|---|---|---|
-| Déploiement `main` (`b28f9bf`) | **`success`** (Vercel) | = |
-| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = 01/12 | = |
-| `/realisations/parking-voirie-pro` | 11 644 → 14 130 au banc | 🆕 |
-| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
-
-Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 vs 7 j avant le
-10/11 (enrobé / goudronnage / terrassement / réfection parking Jura) + « Performances IA ».
-
 ## Chantiers faits
+
+### 02/01/2027 — `/realisations/chantier-en-cours` : Q/R pluie le jour de la pose (CCTP Yvelines 6-2-B.4)
+Contrôle prod : `curl -s https://www.hcetp.com/realisations/chantier-en-cours | grep -c "se met à pleuvoir"` ≥ 1,
+lastmod 2027-01-02. Ne pas refaire une Q/R « 45 °C avant circulation » sans la concilier avec la Q/R
+« marcher et rouler » (choix : pas de chiffre général).
 
 ### 01/01/2027 — `<title>` de `/arnaque-goudronnage` et `/contact` ramenés sous 600 px
 Constantes `TITRE` (title + og:title). Contrôle prod : `curl -s https://www.hcetp.com/contact | grep -o '<title>[^<]*'`
@@ -1103,6 +1100,11 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
+> 🆕 **MISE À JOUR DU 02/01/2027 — prime sur tout ce qui suit.**
+> ✅ Q/R pluie sur `chantier-en-cours` (à vérifier en prod, puis IndexNow).
+> 1. Lundi 04/01 : veille (étape 6) + un chantier technique. Contenu suivant : la plus ancienne = `/zone-intervention` (09/12).
+> 2. Ralentisseurs : attendre le nouveau décret. Janvier-février : relire MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
+> 3. Yanis : 403 challenge Vercel (Firewall › Bot Protection) ; Search Console ; GBP ; compteurs carte.
 > 🆕 **MISE À JOUR DU 01/01/2027 — prime sur tout ce qui suit.**
 > ✅ Titres trop longs (2 pages) raccourcis (vérifiés en prod, IndexNow fait).
 > 1. Contenu demain : la plus ancienne = `/realisations/chantier-en-cours` (07/12).

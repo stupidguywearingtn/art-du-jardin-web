@@ -6830,3 +6830,35 @@ goudronnage / terrassement Jura) + « Performances IA ».
 
 Pas d'accès Search Console. **Yanis, dès aujourd'hui** : « Performances » 7 j après le 24/11 vs
 7 j avant le 10/11 (enrobé / goudronnage / terrassement Jura) + « Performances IA ».
+
+## Archivé le 02/01/2027
+
+> ✅ **02/12/2026 — Déploiement OK** (`b28f9bf` : statut GitHub `success`). Prod = dernier
+> commit (16/16 en 200, valeurs = 01/12). Chantier (**contenu**, après un jour technique) :
+> **`/realisations/parking-voirie-pro`** (lastmod 04/11) +1 Q/R **« Comment se tracent les
+> places d'un parking en enrobé, et quand peut-on les marquer ? »** — IISR 7e partie (version
+> consolidée au 4 avril 2025, PDF Cerema relu le 02/12) : blanc = couleur des marquages
+> (art. 113-1), limites de places en lignes blanches continues de 2u (art. 118-2), u = 7,5 / 6 /
+> 5 cm selon la route, jaune = interdictions, bleu possible en zone bleue, pictogramme place
+> adaptée 0,50 × 0,60 / 0,25 × 0,30 / 1 × 1,2 m ; arrêté du 20/04/2017 art. 3 II 2° (marquage
+> au sol + signalisation verticale, texte intégral préfecture Drôme) ; fiche d'application d'un
+> enduit à froid (Vinci Construction) : support 5-40 °C, HR < 80 %, voile préalable « sur support
+> neuf » contre les remontées grasses. **Rien affirmé sur une pratique d'HCE** (le site ne propose
+> pas de marquage : renvoi au devis détaillé). **Écarté** : dimensions des places NF P91-100
+> (norme payante, sources secondaires seulement). Lead « sept » → « huit », +3 sources,
+> `PAGE_UPDATED` + `llms.txt` 02/12. Banc local : 11 644 → **14 130 car.**, FAQ 8/8. Build OK,
+> `check:fige` OK, `verif-lastmod` : seul écart = `/` sans date visible (décision client 22/10,
+> connu). Archive : positions du 01/11.
+> ✅ Vérifié en prod (`4f81a2f`, `success`) : 14 107 car. (banc 14 130 : écart = bloc photos servi par la base), FAQ 8/8, lastmod 2026-12-02, `llms.txt` 02/12, IndexNow 16 URLs → 200.
+
+### Positions mesurées — 02/12/2026
+
+| Contrôle | 02/12/2026 | vs 01/12 |
+|---|---|---|
+| Déploiement `main` (`b28f9bf`) | **`success`** (Vercel) | = |
+| Prod vs code (`mesure-texte-servi`) | 16/16 en 200 ; valeurs = 01/12 | = |
+| `/realisations/parking-voirie-pro` | 11 644 → 14 130 au banc | 🆕 |
+| SERP | non relevée (pas d'accès Search Console ; canal SERP non fiable) | — |
+
+Pas d'accès Search Console. **Yanis** : « Performances » 7 j après le 24/11 vs 7 j avant le
+10/11 (enrobé / goudronnage / terrassement / réfection parking Jura) + « Performances IA ».

@@ -20,6 +20,7 @@ et à compléter en fin de run.
 > § 8.2 temps sec > 10 °C). Rien affirmé sur une pratique d'HCE. FAQ 7 → 8, lead « huit »,
 > libellé source Yvelines complété, lastmod + `llms.txt` 02/01. Build OK, `check:fige` OK.
 > Archive : état + positions du 02/12.
+> ✅ Vérifié en prod (`52c2529`, `success`) : Q/R servie, FAQPage 8/8, lastmod 2027-01-02 (sitemap), `llms.txt` 02/01 ; IndexNow 16 URLs → 200.
 
 > ✅ **01/01/2027 — Déploiement OK** (`6c0b6c6` : `success`). Prod = dernier commit (pages
 > clés en 200, `llms.txt` = dépôt). Chantier (**technique**, après un jour contenu) : **2 balises
@@ -1101,7 +1102,7 @@ Châtillon 11/04/2024 ; Légifrance L113-2). Lien vers `cour-allee-privee`. 8 78
 Par ordre de priorité. **Alterner les angles, ne pas refaire le même deux jours
 de suite.**
 > 🆕 **MISE À JOUR DU 02/01/2027 — prime sur tout ce qui suit.**
-> ✅ Q/R pluie sur `chantier-en-cours` (à vérifier en prod, puis IndexNow).
+> ✅ Q/R pluie sur `chantier-en-cours` (vérifiée en prod, IndexNow fait).
 > 1. Lundi 04/01 : veille (étape 6) + un chantier technique. Contenu suivant : la plus ancienne = `/zone-intervention` (09/12).
 > 2. Ralentisseurs : attendre le nouveau décret. Janvier-février : relire MaPrimeAdapt'. Mi-janvier : NF P94-281, liens externes.
 > 3. Yanis : 403 challenge Vercel (Firewall › Bot Protection) ; Search Console ; GBP ; compteurs carte.
